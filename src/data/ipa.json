@@ -1,0 +1,628 @@
+[
+  {
+    "id": "i-long",
+    "symbol": "iː",
+    "category": "monophthong",
+    "pairId": "i-short",
+    "vietnameseHint": "Âm i dài — căng khóe miệng như đang mỉm cười",
+    "mouthTip": "Kéo hai khóe miệng sang ngang như khi mỉm cười, nâng phần thân lưỡi lên cao sát vòm miệng trên và kéo dài hơi âm “i” khoảng 1 giây.",
+    "commonMistake": "Đọc quá ngắn và thả lỏng miệng nên dễ nhầm thành âm /ɪ/ (ví dụ: sheep dễ bị nghe nhầm thành ship).",
+    "examples": [
+      { "word": "see", "ipa": "/siː/", "meaningVi": "nhìn thấy" },
+      { "word": "sheep", "ipa": "/ʃiːp/", "meaningVi": "con cừu" },
+      { "word": "team", "ipa": "/tiːm/", "meaningVi": "đội, nhóm" }
+    ]
+  },
+  {
+    "id": "i-short",
+    "symbol": "ɪ",
+    "category": "monophthong",
+    "pairId": "i-long",
+    "vietnameseHint": "Âm i ngắn, thả lỏng — hơi lai giữa i và ê",
+    "mouthTip": "Thả lỏng hoàn toàn môi và hàm (không kéo ngang miệng), hạ nhẹ hàm dưới một chút so với /iː/ rồi bật âm thật ngắn và dứt khoát.",
+    "commonMistake": "Đọc giống chữ “i” kéo dài của tiếng Việt làm mất sự khác biệt giữa live (/lɪv/) và leave (/liːv/).",
+    "examples": [
+      { "word": "sit", "ipa": "/sɪt/", "meaningVi": "ngồi" },
+      { "word": "ship", "ipa": "/ʃɪp/", "meaningVi": "con tàu" },
+      { "word": "live", "ipa": "/lɪv/", "meaningVi": "sống" }
+    ]
+  },
+  {
+    "id": "u-long",
+    "symbol": "uː",
+    "category": "monophthong",
+    "pairId": "u-short",
+    "vietnameseHint": "Âm u dài — chu môi tròn nhỏ về phía trước",
+    "mouthTip": "Chu môi tròn nhỏ và hơi đẩy ra trước như khi thổi sáo, kéo phần gốc lưỡi về sau và giữ hơi ngân dài âm “u”.",
+    "commonMistake": "Không chu môi đủ tròn hoặc ngắt âm quá sớm khiến âm nghe phẳng và ngắn.",
+    "examples": [
+      { "word": "food", "ipa": "/fuːd/", "meaningVi": "thức ăn" },
+      { "word": "blue", "ipa": "/bluː/", "meaningVi": "màu xanh dương" },
+      { "word": "school", "ipa": "/skuːl/", "meaningVi": "trường học" }
+    ]
+  },
+  {
+    "id": "u-short",
+    "symbol": "ʊ",
+    "category": "monophthong",
+    "pairId": "u-long",
+    "vietnameseHint": "Âm u ngắn, thả lỏng — hơi lai giữa u và ư",
+    "mouthTip": "Thả lỏng môi, chỉ hơi chụm nhẹ (không chu căng như /uː/), đẩy nhẹ hơi từ cuống họng ra thật ngắn và gọn.",
+    "commonMistake": "Chu môi quá chặt và kéo dài giống chữ “u” tiếng Việt (ví dụ: đọc “book” thành “búc” dài).",
+    "examples": [
+      { "word": "book", "ipa": "/bʊk/", "meaningVi": "quyển sách" },
+      { "word": "good", "ipa": "/ɡʊd/", "meaningVi": "tốt" },
+      { "word": "put", "ipa": "/pʊt/", "meaningVi": "đặt, để" }
+    ]
+  },
+  {
+    "id": "e-short",
+    "symbol": "e",
+    "category": "monophthong",
+    "pairId": "ae",
+    "vietnameseHint": "Âm e ngắn, mở miệng vừa phải",
+    "mouthTip": "Mở miệng tự nhiên theo chiều dọc ở mức vừa (nhỏ hơn âm /æ/), đầu lưỡi chạm nhẹ mặt sau răng cửa dưới và phát âm “e” gọn gàng.",
+    "commonMistake": "Đọc quá giống “ê” hoặc mở miệng quá rộng khiến “bed” dễ lẫn với “bad”.",
+    "examples": [
+      { "word": "bed", "ipa": "/bed/", "meaningVi": "cái giường" },
+      { "word": "pen", "ipa": "/pen/", "meaningVi": "cây bút mực" },
+      { "word": "friend", "ipa": "/frend/", "meaningVi": "người bạn" }
+    ]
+  },
+  {
+    "id": "schwa",
+    "symbol": "ə",
+    "category": "monophthong",
+    "pairId": "er-long",
+    "vietnameseHint": "Âm ơ lướt cực ngắn — âm phổ biến nhất tiếng Anh",
+    "mouthTip": "Thả lỏng hoàn toàn môi, hàm và lưỡi ở vị trí nghỉ tự nhiên, bật ra một tiếng “ơ” rất nhẹ và ngắn (thường nằm ở âm tiết không nhấn trọng âm).",
+    "commonMistake": "Đọc quá rõ và nặng theo mặt chữ (ví dụ đọc chữ “a” trong about thành “a” thay vì “ơ” nhẹ).",
+    "examples": [
+      { "word": "about", "ipa": "/əˈbaʊt/", "meaningVi": "về, khoảng" },
+      { "word": "teacher", "ipa": "/ˈtiːtʃər/", "meaningVi": "giáo viên" },
+      { "word": "banana", "ipa": "/bəˈnænə/", "meaningVi": "quả chuối" }
+    ]
+  },
+  {
+    "id": "er-long",
+    "symbol": "ɜː",
+    "category": "monophthong",
+    "pairId": "schwa",
+    "vietnameseHint": "Âm ơ dài (Anh-Mỹ có uốn nhẹ đầu lưỡi)",
+    "mouthTip": "Mở miệng vừa, thả lỏng môi, đặt lưỡi ở giữa khoang miệng rồi hơi cong đầu lưỡi về phía sau (giọng Anh-Mỹ) và kéo dài âm “ơ” rõ ràng.",
+    "commonMistake": "Đọc theo mặt chữ “i/o/e” thành “bớt/guốc” thay vì âm ơ dài uốn lưỡi.",
+    "examples": [
+      { "word": "bird", "ipa": "/bɜːrd/", "meaningVi": "con chim" },
+      { "word": "work", "ipa": "/wɜːrk/", "meaningVi": "công việc, làm việc" },
+      { "word": "learn", "ipa": "/lɜːrn/", "meaningVi": "học tập" }
+    ]
+  },
+  {
+    "id": "or-long",
+    "symbol": "ɔː",
+    "category": "monophthong",
+    "pairId": "o-short",
+    "vietnameseHint": "Âm o dài, tròn môi",
+    "mouthTip": "Tròn môi vừa phải theo hình bầu dục, hạ hàm dưới và kéo nhẹ gốc lưỡi về sau, ngân dài âm “o” trầm và chắc.",
+    "commonMistake": "Đọc quá ngắn hoặc không tròn môi khiến âm nghe bẹt như “a”.",
+    "examples": [
+      { "word": "door", "ipa": "/dɔːr/", "meaningVi": "cánh cửa" },
+      { "word": "talk", "ipa": "/tɔːk/", "meaningVi": "nói chuyện" },
+      { "word": "morning", "ipa": "/ˈmɔːrnɪŋ/", "meaningVi": "buổi sáng" }
+    ]
+  },
+  {
+    "id": "ae",
+    "symbol": "æ",
+    "category": "monophthong",
+    "pairId": "e-short",
+    "vietnameseHint": "Âm e-bẹt — lai giữa a và e, mở rộng miệng",
+    "mouthTip": "Hạ hàm dưới xuống thấp như khi nói “a”, đồng thời kéo nhẹ khóe miệng sang hai bên và đặt đầu lưỡi áp sát chân răng dưới, phát ra âm pha giữa “a” và “e”.",
+    "commonMistake": "Đọc thành chữ “e” hẹp của tiếng Việt làm “cat” nghe giống “két” và “bag” nghe giống “béc”.",
+    "examples": [
+      { "word": "cat", "ipa": "/kæt/", "meaningVi": "con mèo" },
+      { "word": "bag", "ipa": "/bæɡ/", "meaningVi": "cái túi" },
+      { "word": "happy", "ipa": "/ˈhæpi/", "meaningVi": "vui vẻ, hạnh phúc" }
+    ]
+  },
+  {
+    "id": "uh",
+    "symbol": "ʌ",
+    "category": "monophthong",
+    "pairId": "a-long",
+    "vietnameseHint": "Âm ă ngắn — gọn và dứt khoát từ cổ họng",
+    "mouthTip": "Mở miệng vừa phải, thả lỏng môi và lưỡi ở giữa khoang miệng, bật âm tương tự chữ “ă” tiếng Việt nhưng ngắn và gọn.",
+    "commonMistake": "Đọc thành “u” theo mặt chữ (như đọc cup thành cúp, bus thành bút) hoặc kéo quá dài thành “a”.",
+    "examples": [
+      { "word": "cup", "ipa": "/kʌp/", "meaningVi": "cái tách, cốc" },
+      { "word": "bus", "ipa": "/bʌs/", "meaningVi": "xe buýt" },
+      { "word": "love", "ipa": "/lʌv/", "meaningVi": "yêu thích, tình yêu" }
+    ]
+  },
+  {
+    "id": "a-long",
+    "symbol": "ɑː",
+    "category": "monophthong",
+    "pairId": "uh",
+    "vietnameseHint": "Âm a dài mở sâu trong cuống họng",
+    "mouthTip": "Mở rộng miệng theo chiều dọc, hạ thấp lưỡi và kéo nhẹ về phía sau như khi bác sĩ bảo nói “a…”, giữ âm ngân sâu và dài.",
+    "commonMistake": "Mở miệng quá nhỏ ở phía trước nên âm nghe nông và ngắn.",
+    "examples": [
+      { "word": "car", "ipa": "/kɑːr/", "meaningVi": "xe ô tô" },
+      { "word": "father", "ipa": "/ˈfɑːðər/", "meaningVi": "người cha" },
+      { "word": "start", "ipa": "/stɑːrt/", "meaningVi": "bắt đầu" }
+    ]
+  },
+  {
+    "id": "o-short",
+    "symbol": "ɒ",
+    "category": "monophthong",
+    "pairId": "or-long",
+    "vietnameseHint": "Âm o ngắn (giọng Anh-Mỹ mở rộng gần âm /ɑː/)",
+    "mouthTip": "Hạ hàm dưới xuống sâu, mở miệng thoáng. Trong giọng Anh-Anh hơi tròn môi nhẹ và đọc ngắn; trong giọng Anh-Mỹ (en-US) mở miệng tự nhiên giống âm “a” sâu.",
+    "commonMistake": "Đọc tròn môi quá chặt thành chữ “ô” tiếng Việt.",
+    "examples": [
+      { "word": "hot", "ipa": "/hɒt/", "meaningVi": "nóng" },
+      { "word": "stop", "ipa": "/stɒp/", "meaningVi": "dừng lại" },
+      { "word": "coffee", "ipa": "/ˈkɒfi/", "meaningVi": "cà phê" }
+    ]
+  },
+  {
+    "id": "ia",
+    "symbol": "ɪə",
+    "category": "diphthong",
+    "vietnameseHint": "Nguyên âm đôi i-ơ — trượt mượt từ /ɪ/ sang /ə/",
+    "mouthTip": "Bắt đầu ở khẩu hình âm /ɪ/ (môi hơi kéo nhẹ), sau đó thả lỏng hàm và trượt mượt sang âm /ə/ (giọng Anh-Mỹ thường cong nhẹ đầu lưỡi ở cuối do có chữ r).",
+    "commonMistake": "Tách rời thành 2 âm tiết đứt quãng thay vì nối liền trong một nhịp hơi.",
+    "examples": [
+      { "word": "near", "ipa": "/nɪər/", "meaningVi": "gần" },
+      { "word": "hear", "ipa": "/hɪər/", "meaningVi": "nghe thấy" },
+      { "word": "idea", "ipa": "/aɪˈdɪə/", "meaningVi": "ý tưởng" }
+    ]
+  },
+  {
+    "id": "ei",
+    "symbol": "eɪ",
+    "category": "diphthong",
+    "vietnameseHint": "Nguyên âm đôi ê-i — trượt từ /e/ lên /ɪ/",
+    "mouthTip": "Mở miệng ở vị trí âm /e/, sau đó nâng nhẹ hàm dưới và thu dần về khẩu hình /ɪ/ — nghe mượt như “ây” nhưng rõ phần khởi đầu “ê”.",
+    "commonMistake": "Đọc cứng thành “ê” đơn (bỏ mất đuôi /ɪ/), ví dụ đọc “make” thành “mếch” ngắn.",
+    "examples": [
+      { "word": "day", "ipa": "/deɪ/", "meaningVi": "ngày" },
+      { "word": "make", "ipa": "/meɪk/", "meaningVi": "làm, tạo ra" },
+      { "word": "name", "ipa": "/neɪm/", "meaningVi": "tên" }
+    ]
+  },
+  {
+    "id": "ua",
+    "symbol": "ʊə",
+    "category": "diphthong",
+    "vietnameseHint": "Nguyên âm đôi u-ơ — trượt từ /ʊ/ sang /ə/",
+    "mouthTip": "Hơi tròn môi ở khẩu hình /ʊ/, rồi mở lỏng môi dần để trượt êm sang âm /ə/ (và uốn nhẹ lưỡi khi có chữ r ở giọng Anh-Mỹ).",
+    "commonMistake": "Đọc thành chữ “ua” nặng của tiếng Việt mà không thả lỏng ở cuối âm.",
+    "examples": [
+      { "word": "tour", "ipa": "/tʊər/", "meaningVi": "chuyến du lịch" },
+      { "word": "poor", "ipa": "/pʊər/", "meaningVi": "nghèo, đáng thương" },
+      { "word": "sure", "ipa": "/ʃʊər/", "meaningVi": "chắc chắn" }
+    ]
+  },
+  {
+    "id": "oi",
+    "symbol": "ɔɪ",
+    "category": "diphthong",
+    "vietnameseHint": "Nguyên âm đôi oi — tròn môi rồi giãn nhẹ",
+    "mouthTip": "Tròn môi rõ ở âm /ɔː/, sau đó nhanh chóng giãn khóe miệng sang ngang và nâng lưỡi lên vị trí /ɪ/.",
+    "commonMistake": "Không tròn môi lúc bắt đầu nên âm nghe quá nông.",
+    "examples": [
+      { "word": "boy", "ipa": "/bɔɪ/", "meaningVi": "cậu bé" },
+      { "word": "voice", "ipa": "/vɔɪs/", "meaningVi": "giọng nói" },
+      { "word": "enjoy", "ipa": "/ɪnˈdʒɔɪ/", "meaningVi": "tận hưởng, thích thú" }
+    ]
+  },
+  {
+    "id": "ou",
+    "symbol": "əʊ",
+    "category": "diphthong",
+    "vietnameseHint": "Nguyên âm đôi ơ-u / ô-u — khép tròn môi dần về cuối",
+    "mouthTip": "Bắt đầu với miệng mở tự nhiên ở /ə/ (hoặc /o/ trong giọng Anh-Mỹ), sau đó thu tròn môi rõ rệt về phía trước kết thúc bằng /ʊ/.",
+    "commonMistake": "Đọc thành chữ “ô” tĩnh của tiếng Việt mà quên chu tròn môi ở cuối từ (như đọc “go” thành “gô”).",
+    "examples": [
+      { "word": "go", "ipa": "/ɡəʊ/", "meaningVi": "đi" },
+      { "word": "home", "ipa": "/həʊm/", "meaningVi": "nhà, tổ ấm" },
+      { "word": "phone", "ipa": "/fəʊn/", "meaningVi": "điện thoại" }
+    ]
+  },
+  {
+    "id": "ea",
+    "symbol": "eə",
+    "category": "diphthong",
+    "vietnameseHint": "Nguyên âm đôi e-ơ — mở miệng ở /e/ rồi lướt sang /ə/",
+    "mouthTip": "Mở miệng thoải mái ở âm /e/ (hơi rộng hơn tiếng Việt một chút), rồi thả lỏng hàm trượt nhẹ sang /ə/ (giọng Anh-Mỹ cong nhẹ đầu lưỡi ở cuối).",
+    "commonMistake": "Đọc thành “e” ngắn hoặc nhầm với âm /ɪə/ (ví dụ hair bị đọc gần giống hear).",
+    "examples": [
+      { "word": "hair", "ipa": "/heər/", "meaningVi": "mái tóc" },
+      { "word": "care", "ipa": "/keər/", "meaningVi": "quan tâm, chăm sóc" },
+      { "word": "where", "ipa": "/weər/", "meaningVi": "ở đâu" }
+    ]
+  },
+  {
+    "id": "ai",
+    "symbol": "aɪ",
+    "category": "diphthong",
+    "vietnameseHint": "Nguyên âm đôi ai — mở rộng miệng rồi nâng lên /ɪ/",
+    "mouthTip": "Mở rộng miệng tự nhiên ở âm “a”, sau đó nâng dần hàm dưới và thân lưỡi trượt mượt lên âm /ɪ/.",
+    "commonMistake": "Bỏ lửng phần đuôi /ɪ/ khi nói nhanh, nhất là trước phụ âm cuối (như time, night).",
+    "examples": [
+      { "word": "my", "ipa": "/maɪ/", "meaningVi": "của tôi" },
+      { "word": "time", "ipa": "/taɪm/", "meaningVi": "thời gian" },
+      { "word": "night", "ipa": "/naɪt/", "meaningVi": "ban đêm" }
+    ]
+  },
+  {
+    "id": "au",
+    "symbol": "aʊ",
+    "category": "diphthong",
+    "vietnameseHint": "Nguyên âm đôi ao — mở rộng miệng rồi chu tròn môi",
+    "mouthTip": "Bắt đầu với miệng mở rộng ở âm “a”, sau đó khép dần và chu tròn hai môi về phía trước kết thúc bằng /ʊ/.",
+    "commonMistake": "Quên chu môi ở cuối âm khiến từ như “house” hoặc “now” nghe thiếu độ tròn.",
+    "examples": [
+      { "word": "now", "ipa": "/naʊ/", "meaningVi": "bây giờ" },
+      { "word": "house", "ipa": "/haʊs/", "meaningVi": "ngôi nhà" },
+      { "word": "sound", "ipa": "/saʊnd/", "meaningVi": "âm thanh" }
+    ]
+  },
+  {
+    "id": "p",
+    "symbol": "p",
+    "category": "consonant",
+    "voicing": "voiceless",
+    "pairId": "b",
+    "vietnameseHint": "Phụ âm bật hơi vô thanh — mím hai môi rồi bật mạnh",
+    "mouthTip": "Mím chặt hai môi lại để nén hơi bên trong, sau đó mở môi đột ngột để luồng gió bật mạnh ra ngoài. Đặt tay lên cổ họng sẽ KHÔNG thấy rung.",
+    "commonMistake": "Đọc nhẹ giống chữ “p” không bật hơi của tiếng Việt khiến “pen” nghe giống “ben”. Mẹo: đặt tờ giấy trước miệng, tờ giấy phải bay nhẹ.",
+    "examples": [
+      { "word": "pen", "ipa": "/pen/", "meaningVi": "cây bút" },
+      { "word": "cup", "ipa": "/kʌp/", "meaningVi": "cái tách" },
+      { "word": "happy", "ipa": "/ˈhæpi/", "meaningVi": "vui vẻ" }
+    ]
+  },
+  {
+    "id": "b",
+    "symbol": "b",
+    "category": "consonant",
+    "voicing": "voiced",
+    "pairId": "p",
+    "vietnameseHint": "Phụ âm hữu thanh — mím hai môi, rung cổ họng",
+    "mouthTip": "Khẩu hình mím môi y hệt âm /p/, nhưng khi bật môi ra hãy phát tiếng từ thanh quản. Đặt tay lên cổ họng sẽ thấy rung rõ rệt và không bật luồng gió mạnh như /p/.",
+    "commonMistake": "Nuốt mất âm /b/ ở cuối từ (như job) hoặc bật gió quá mạnh thành /p/.",
+    "examples": [
+      { "word": "book", "ipa": "/bʊk/", "meaningVi": "quyển sách" },
+      { "word": "job", "ipa": "/dʒɒb/", "meaningVi": "công việc" },
+      { "word": "table", "ipa": "/ˈteɪbl/", "meaningVi": "cái bàn" }
+    ]
+  },
+  {
+    "id": "t",
+    "symbol": "t",
+    "category": "consonant",
+    "voicing": "voiceless",
+    "pairId": "d",
+    "vietnameseHint": "Âm t bật hơi vô thanh — đầu lưỡi chạm lợi trên",
+    "mouthTip": "Đặt đầu lưỡi chạm vào phần lợi gồ lên ngay sau răng cửa trên, giữ hơi 1 tích tắc rồi bật mạnh luồng gió ra. Cổ họng KHÔNG rung.",
+    "commonMistake": "Đọc giống chữ “t” tiếng Việt (không có gió bật ra) hoặc bỏ quên âm /t/ ở cuối từ như “cat”.",
+    "examples": [
+      { "word": "tea", "ipa": "/tiː/", "meaningVi": "trà" },
+      { "word": "time", "ipa": "/taɪm/", "meaningVi": "thời gian" },
+      { "word": "cat", "ipa": "/kæt/", "meaningVi": "con mèo" }
+    ]
+  },
+  {
+    "id": "d",
+    "symbol": "d",
+    "category": "consonant",
+    "voicing": "voiced",
+    "pairId": "t",
+    "vietnameseHint": "Âm đ hữu thanh — đầu lưỡi chạm lợi trên, rung họng",
+    "mouthTip": "Đặt đầu lưỡi ở đúng vị trí lợi trên như âm /t/, bật lưỡi xuống đồng thời làm rung dây thanh quản ở cổ họng.",
+    "commonMistake": "Quên phát âm nhẹ đuôi /d/ ở cuối từ (như good) làm người nghe khó phân biệt với các từ khác.",
+    "examples": [
+      { "word": "day", "ipa": "/deɪ/", "meaningVi": "ngày" },
+      { "word": "desk", "ipa": "/desk/", "meaningVi": "bàn làm việc" },
+      { "word": "good", "ipa": "/ɡʊd/", "meaningVi": "tốt" }
+    ]
+  },
+  {
+    "id": "ch",
+    "symbol": "tʃ",
+    "category": "consonant",
+    "voicing": "voiceless",
+    "pairId": "j-d3",
+    "vietnameseHint": "Âm ch bật hơi vô thanh — chu môi nhẹ",
+    "mouthTip": "Chu môi ra trước như âm /ʃ/, đặt đầu lưỡi áp sát lợi trên như /t/, sau đó bật mạnh luồng hơi qua khe răng. Cổ họng KHÔNG rung.",
+    "commonMistake": "Đọc phẳng giống chữ “ch” tiếng Việt mà không chu môi và không có tiếng gió bật dứt khoát.",
+    "examples": [
+      { "word": "chair", "ipa": "/tʃeər/", "meaningVi": "cái ghế" },
+      { "word": "watch", "ipa": "/wɒtʃ/", "meaningVi": "đồng hồ, xem" },
+      { "word": "teacher", "ipa": "/ˈtiːtʃər/", "meaningVi": "giáo viên" }
+    ]
+  },
+  {
+    "id": "j-d3",
+    "symbol": "dʒ",
+    "category": "consonant",
+    "voicing": "voiced",
+    "pairId": "ch",
+    "vietnameseHint": "Âm d-giờ hữu thanh — chu môi nhẹ, rung cổ họng",
+    "mouthTip": "Khẩu hình chu môi và đặt lưỡi giống hệt /tʃ/, nhưng bật ra cùng tiếng rung mạnh từ cổ họng (tưởng tượng nối nhanh /d/ với /ʒ/).",
+    "commonMistake": "Đọc thành chữ “gi” hoặc “d” mềm của tiếng Việt, thiếu lực bật và độ chu môi.",
+    "examples": [
+      { "word": "job", "ipa": "/dʒɒb/", "meaningVi": "công việc" },
+      { "word": "page", "ipa": "/peɪdʒ/", "meaningVi": "trang sách" },
+      { "word": "orange", "ipa": "/ˈɒrɪndʒ/", "meaningVi": "quả cam, màu cam" }
+    ]
+  },
+  {
+    "id": "k",
+    "symbol": "k",
+    "category": "consonant",
+    "voicing": "voiceless",
+    "pairId": "g",
+    "vietnameseHint": "Âm k bật hơi vô thanh — bật từ cuống lưỡi",
+    "mouthTip": "Nâng phần cuống lưỡi chạm lên vòm miệng mềm phía sau để chặn hơi, rồi thả nhanh tạo tiếng bật hơi gọn. Cổ họng KHÔNG rung.",
+    "commonMistake": "Không bật hơi khi ở đầu từ (key) hoặc bỏ mất âm /k/ ở cuối từ (work, cake).",
+    "examples": [
+      { "word": "key", "ipa": "/kiː/", "meaningVi": "chìa khóa" },
+      { "word": "cake", "ipa": "/keɪk/", "meaningVi": "bánh ngọt" },
+      { "word": "work", "ipa": "/wɜːrk/", "meaningVi": "làm việc" }
+    ]
+  },
+  {
+    "id": "g",
+    "symbol": "ɡ",
+    "category": "consonant",
+    "voicing": "voiced",
+    "pairId": "k",
+    "vietnameseHint": "Âm g hữu thanh — cuống lưỡi chạm vòm mềm, rung họng",
+    "mouthTip": "Đặt cuống lưỡi ở đúng vị trí của /k/, nhưng khi thả lưỡi hãy làm rung dây thanh quản để tạo âm “g” trầm và ấm.",
+    "commonMistake": "Bỏ quên âm /ɡ/ ở cuối từ (như bag) hoặc đọc quá mạnh thành /k/.",
+    "examples": [
+      { "word": "go", "ipa": "/ɡəʊ/", "meaningVi": "đi" },
+      { "word": "bag", "ipa": "/bæɡ/", "meaningVi": "cái túi" },
+      { "word": "green", "ipa": "/ɡriːn/", "meaningVi": "màu xanh lá" }
+    ]
+  },
+  {
+    "id": "f",
+    "symbol": "f",
+    "category": "consonant",
+    "voicing": "voiceless",
+    "pairId": "v",
+    "vietnameseHint": "Âm ph gió vô thanh — răng trên chạm nhẹ môi dưới",
+    "mouthTip": "Đặt nhẹ cạnh răng cửa trên lên mặt trong của môi dưới, sau đó thổi luồng hơi đều qua khe răng tạo tiếng gió “phì” mảnh. Cổ họng KHÔNG rung.",
+    "commonMistake": "Dùng hai môi để bật như chữ “ph” nhẹ mà quên đặt răng trên lên môi dưới, hoặc bỏ âm /f/ cuối từ (life).",
+    "examples": [
+      { "word": "fish", "ipa": "/fɪʃ/", "meaningVi": "con cá" },
+      { "word": "coffee", "ipa": "/ˈkɒfi/", "meaningVi": "cà phê" },
+      { "word": "life", "ipa": "/laɪf/", "meaningVi": "cuộc sống" }
+    ]
+  },
+  {
+    "id": "v",
+    "symbol": "v",
+    "category": "consonant",
+    "voicing": "voiced",
+    "pairId": "f",
+    "vietnameseHint": "Âm v hữu thanh — răng trên chạm môi dưới, rung họng",
+    "mouthTip": "Giữ nguyên vị trí răng cửa trên chạm nhẹ môi dưới giống hệt /f/, đẩy hơi qua khe răng đồng thời làm rung cổ họng rõ rệt.",
+    "commonMistake": "Đọc nhẹ thành “d” hoặc “b”, hoặc bỏ mất âm /v/ ở cuối từ như “love”, “live”.",
+    "examples": [
+      { "word": "very", "ipa": "/ˈveri/", "meaningVi": "rất" },
+      { "word": "voice", "ipa": "/vɔɪs/", "meaningVi": "giọng nói" },
+      { "word": "love", "ipa": "/lʌv/", "meaningVi": "tình yêu" }
+    ]
+  },
+  {
+    "id": "th-voiceless",
+    "symbol": "θ",
+    "category": "consonant",
+    "voicing": "voiceless",
+    "pairId": "th-voiced",
+    "vietnameseHint": "Âm th thổi gió — đặt đầu lưỡi giữa hai hàm răng",
+    "mouthTip": "Đưa đầu lưỡi nhô nhẹ ra giữa hai hàm răng trên và dưới (không cắn chặt), rồi thổi luồng hơi êm qua khe hở giữa lưỡi và răng trên. Cổ họng KHÔNG rung.",
+    "commonMistake": "Đọc thành chữ “th” tiếng Việt (ví dụ đọc thank thành thanh) vì ngại đưa đầu lưỡi ra giữa hai hàm răng.",
+    "examples": [
+      { "word": "think", "ipa": "/θɪŋk/", "meaningVi": "suy nghĩ" },
+      { "word": "thank", "ipa": "/θæŋk/", "meaningVi": "cảm ơn" },
+      { "word": "bath", "ipa": "/bæθ/", "meaningVi": "bồn tắm, tắm" }
+    ]
+  },
+  {
+    "id": "th-voiced",
+    "symbol": "ð",
+    "category": "consonant",
+    "voicing": "voiced",
+    "pairId": "th-voiceless",
+    "vietnameseHint": "Âm th rung họng — đầu lưỡi giữa hai răng, có rung",
+    "mouthTip": "Đặt đầu lưỡi giữa hai hàm răng giống hệt âm /θ/, đẩy hơi nhẹ ra ngoài đồng thời làm rung cổ họng (sờ cổ thấy rung rõ).",
+    "commonMistake": "Đọc thành chữ “d” hoặc “đ” tiếng Việt (như đọc this thành đít/dít) do không đưa đầu lưỡi chạm cạnh răng.",
+    "examples": [
+      { "word": "this", "ipa": "/ðɪs/", "meaningVi": "cái này" },
+      { "word": "mother", "ipa": "/ˈmʌðər/", "meaningVi": "người mẹ" },
+      { "word": "weather", "ipa": "/ˈweðər/", "meaningVi": "thời tiết" }
+    ]
+  },
+  {
+    "id": "s",
+    "symbol": "s",
+    "category": "consonant",
+    "voicing": "voiceless",
+    "pairId": "z",
+    "vietnameseHint": "Âm xì mảnh vô thanh — hai hàm răng khép hờ",
+    "mouthTip": "Khép hờ hai hàm răng gần sát nhau, kéo nhẹ khóe miệng, đặt đầu lưỡi gần lợi trên (không chạm hẳn) và xì hơi mảnh gọn như tiếng xì hơi. Cổ họng KHÔNG rung.",
+    "commonMistake": "Bỏ quên âm /s/ ở cuối từ (như bus, nice) — đây là lỗi phổ biến nhất khi mới học tiếng Anh.",
+    "examples": [
+      { "word": "sun", "ipa": "/sʌn/", "meaningVi": "mặt trời" },
+      { "word": "bus", "ipa": "/bʌs/", "meaningVi": "xe buýt" },
+      { "word": "nice", "ipa": "/naɪs/", "meaningVi": "tốt, dễ thương" }
+    ]
+  },
+  {
+    "id": "z",
+    "symbol": "z",
+    "category": "consonant",
+    "voicing": "voiced",
+    "pairId": "s",
+    "vietnameseHint": "Âm dờ-z rung họng — như tiếng ong bay",
+    "mouthTip": "Giữ nguyên vị trí răng và lưỡi như âm /s/, nhưng làm rung dây thanh quản để tạo tiếng vo ve giống tiếng ong bay “zzzz”.",
+    "commonMistake": "Đọc toàn bộ âm /z/ thành /s/ vô thanh (ví dụ đọc easy, music không có độ rung).",
+    "examples": [
+      { "word": "zoo", "ipa": "/zuː/", "meaningVi": "sở thú" },
+      { "word": "music", "ipa": "/ˈmjuːzɪk/", "meaningVi": "âm nhạc" },
+      { "word": "easy", "ipa": "/ˈiːzi/", "meaningVi": "dễ dàng" }
+    ]
+  },
+  {
+    "id": "sh",
+    "symbol": "ʃ",
+    "category": "consonant",
+    "voicing": "voiceless",
+    "pairId": "zh",
+    "vietnameseHint": "Âm sờ nặng chu môi — như khi ra hiệu suỵt im lặng",
+    "mouthTip": "Chu tròn hai môi về phía trước, hơi cong thân lưỡi lên gần vòm miệng rồi thổi luồng hơi rộng và êm như khi nói “suỵt…”. Cổ họng KHÔNG rung.",
+    "commonMistake": "Quên chu môi nên đọc /ʃ/ giống hệt /s/ (ví dụ “she” bị nghe nhầm thành “see”).",
+    "examples": [
+      { "word": "she", "ipa": "/ʃiː/", "meaningVi": "cô ấy" },
+      { "word": "shop", "ipa": "/ʃɒp/", "meaningVi": "cửa hàng" },
+      { "word": "fish", "ipa": "/fɪʃ/", "meaningVi": "con cá" }
+    ]
+  },
+  {
+    "id": "zh",
+    "symbol": "ʒ",
+    "category": "consonant",
+    "voicing": "voiced",
+    "pairId": "sh",
+    "vietnameseHint": "Âm giờ chu môi rung họng — cặp hữu thanh của /ʃ/",
+    "mouthTip": "Chu tròn môi và nâng lưỡi y hệt âm /ʃ/, nhưng đẩy hơi đi kèm tiếng rung êm ở cổ họng (nghe mượt hơn âm /z/).",
+    "commonMistake": "Đọc thành /s/ hoặc /dʒ/ mạnh tay; hãy nhớ âm này lướt mềm và không bật mạnh như /dʒ/.",
+    "examples": [
+      { "word": "vision", "ipa": "/ˈvɪʒn/", "meaningVi": "tầm nhìn" },
+      { "word": "measure", "ipa": "/ˈmeʒər/", "meaningVi": "đo lường" },
+      { "word": "usual", "ipa": "/ˈjuːʒuəl/", "meaningVi": "thông thường" }
+    ]
+  },
+  {
+    "id": "h",
+    "symbol": "h",
+    "category": "consonant",
+    "voicing": "voiceless",
+    "vietnameseHint": "Âm hờ nhẹ vô thanh — thở hơi ấm từ cổ họng",
+    "mouthTip": "Mở miệng theo sẵn khẩu hình của nguyên âm đứng ngay sau nó, rồi thở ra một luồng hơi nhẹ và êm từ họng như khi hà hơi vào kính. Cổ họng KHÔNG rung.",
+    "commonMistake": "Gồng cổ họng tạo tiếng khò khè quá mạnh; âm /h/ trong tiếng Anh rất nhẹ và tự nhiên.",
+    "examples": [
+      { "word": "hat", "ipa": "/hæt/", "meaningVi": "cái mũ" },
+      { "word": "home", "ipa": "/həʊm/", "meaningVi": "ngôi nhà" },
+      { "word": "hello", "ipa": "/həˈləʊ/", "meaningVi": "xin chào" }
+    ]
+  },
+  {
+    "id": "m",
+    "symbol": "m",
+    "category": "consonant",
+    "voicing": "voiced",
+    "vietnameseHint": "Âm mũi m — khép nhẹ hai môi, rung họng",
+    "mouthTip": "Khép nhẹ hai môi lại và để luồng âm thanh rung đi qua khoang mũi. Khi đứng ở cuối từ (như time), nhớ khép môi ở giây cuối cùng.",
+    "commonMistake": "Quên khép môi khi âm /m/ đứng cuối từ (ví dụ đọc “time” thành “tai”).",
+    "examples": [
+      { "word": "man", "ipa": "/mæn/", "meaningVi": "người đàn ông" },
+      { "word": "time", "ipa": "/taɪm/", "meaningVi": "thời gian" },
+      { "word": "summer", "ipa": "/ˈsʌmər/", "meaningVi": "mùa hè" }
+    ]
+  },
+  {
+    "id": "n",
+    "symbol": "n",
+    "category": "consonant",
+    "voicing": "voiced",
+    "vietnameseHint": "Âm mũi n — đầu lưỡi chạm lợi trên, rung họng",
+    "mouthTip": "Đặt đầu lưỡi chạm chắc lên phần lợi sau răng cửa trên, giữ miệng hơi mở và cho luồng âm thanh rung thoát ra bằng đường mũi.",
+    "commonMistake": "Bỏ sót âm /n/ cuối từ hoặc nhầm sang âm /l/ ở một số vùng phương ngữ.",
+    "examples": [
+      { "word": "name", "ipa": "/neɪm/", "meaningVi": "tên" },
+      { "word": "sun", "ipa": "/sʌn/", "meaningVi": "mặt trời" },
+      { "word": "dinner", "ipa": "/ˈdɪnər/", "meaningVi": "bữa tối" }
+    ]
+  },
+  {
+    "id": "ng",
+    "symbol": "ŋ",
+    "category": "consonant",
+    "voicing": "voiced",
+    "vietnameseHint": "Âm mũi ng — nâng cuống lưỡi lên vòm mềm",
+    "mouthTip": "Giữ đầu lưỡi nằm thấp ở dưới, nâng phần cuống lưỡi chạm lên vòm miệng mềm phía sau và ngân nhẹ âm mũi “ng” (tương tự đuôi “ng” trong tiếng Việt).",
+    "commonMistake": "Bật thêm âm /ɡ/ quá rõ ở cuối những từ như “sing” hoặc “long” (đọc thành sing-gờ).",
+    "examples": [
+      { "word": "sing", "ipa": "/sɪŋ/", "meaningVi": "hát" },
+      { "word": "long", "ipa": "/lɒŋ/", "meaningVi": "dài" },
+      { "word": "English", "ipa": "/ˈɪŋɡlɪʃ/", "meaningVi": "tiếng Anh" }
+    ]
+  },
+  {
+    "id": "l",
+    "symbol": "l",
+    "category": "consonant",
+    "voicing": "voiced",
+    "pairId": "r",
+    "vietnameseHint": "Âm l hữu thanh — đầu lưỡi chạm lợi trên, hơi thoát hai bên",
+    "mouthTip": "Đặt đầu lưỡi chạm nhẹ vào phần lợi ngay sau răng cửa trên để hơi thoát ra hai bên cạnh lưỡi. Khi đứng cuối từ (như call, table), giữ đầu lưỡi nâng lên nhẹ tạo tiếng “ồ” trầm.",
+    "commonMistake": "Bỏ qua âm /l/ cuối từ (ví dụ đọc “call” thành “co” hoặc “school” thành “sờ-cun”).",
+    "examples": [
+      { "word": "light", "ipa": "/laɪt/", "meaningVi": "ánh sáng, nhẹ" },
+      { "word": "call", "ipa": "/kɔːl/", "meaningVi": "gọi điện" },
+      { "word": "table", "ipa": "/ˈteɪbl/", "meaningVi": "cái bàn" }
+    ]
+  },
+  {
+    "id": "r",
+    "symbol": "r",
+    "category": "consonant",
+    "voicing": "voiced",
+    "pairId": "l",
+    "vietnameseHint": "Âm r tròn môi — cuộn nhẹ lưỡi, KHÔNG chạm vòm miệng",
+    "mouthTip": "Hơi chu tròn hai môi về phía trước, kéo đầu lưỡi cong nhẹ về phía sau nhưng tuyệt đối KHÔNG chạm vào vòm miệng trên, sau đó rung cổ họng lướt sang nguyên âm.",
+    "commonMistake": "Rung đầu lưỡi thành chữ “r” tiếng Việt hoặc không chu nhẹ môi khi bắt đầu từ (như red, read).",
+    "examples": [
+      { "word": "red", "ipa": "/red/", "meaningVi": "màu đỏ" },
+      { "word": "read", "ipa": "/riːd/", "meaningVi": "đọc" },
+      { "word": "sorry", "ipa": "/ˈsɒri/", "meaningVi": "xin lỗi" }
+    ]
+  },
+  {
+    "id": "w",
+    "symbol": "w",
+    "category": "consonant",
+    "voicing": "voiced",
+    "vietnameseHint": "Âm u-w lướt — chu môi tròn nhỏ rồi mở nhanh",
+    "mouthTip": "Chu tròn nhỏ hai môi giống khẩu hình âm /uː/, rung nhẹ cổ họng rồi mở nhanh môi để lướt sang nguyên âm kế tiếp.",
+    "commonMistake": "Đọc thành âm /v/ (ví dụ đọc “water” thành “vo-tơ” hoặc “week” thành “vích”).",
+    "examples": [
+      { "word": "water", "ipa": "/ˈwɔːtər/", "meaningVi": "nước" },
+      { "word": "week", "ipa": "/wiːk/", "meaningVi": "tuần lễ" },
+      { "word": "window", "ipa": "/ˈwɪndəʊ/", "meaningVi": "cửa sổ" }
+    ]
+  },
+  {
+    "id": "y-j",
+    "symbol": "j",
+    "category": "consonant",
+    "voicing": "voiced",
+    "vietnameseHint": "Âm y lướt (giống “i-ơ”) — KHÔNG phải chữ j",
+    "mouthTip": "Nâng phần thân lưỡi lên gần vòm miệng như khi chuẩn bị nói /iː/, rung cổ họng rồi lướt nhanh sang nguyên âm sau nó (đọc gần giống “i-ét” nối liền trong từ yes).",
+    "commonMistake": "Nhìn ký hiệu /j/ rồi đọc nhầm thành /dʒ/ như chữ “j” trong “job”. Lưu ý trong IPA, /j/ là âm “y” như trong yes, year!",
+    "examples": [
+      { "word": "yes", "ipa": "/jes/", "meaningVi": "vâng, có" },
+      { "word": "year", "ipa": "/jɪər/", "meaningVi": "năm" },
+      { "word": "yellow", "ipa": "/ˈjeləʊ/", "meaningVi": "màu vàng" }
+    ]
+  }
+]

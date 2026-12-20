@@ -1,10 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi" data-theme="warm-paper">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>english-hub</title>
+    <meta name="theme-color" content="#FAF8F5" />
+    <title>English Hub — Lộ trình từ Mất gốc đến TOEIC 4 Kỹ năng</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('english-hub:theme:v1')
+          var theme = stored === 'soft-dark' ? 'soft-dark' : 'warm-paper'
+          document.documentElement.dataset.theme = theme
+          document.documentElement.style.colorScheme =
+            theme === 'soft-dark' ? 'dark' : 'light'
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) {
+            meta.setAttribute(
+              'content',
+              theme === 'soft-dark' ? '#111827' : '#FAF8F5',
+            )
+          }
+        } catch (_) {
+          // Ignore storage access errors
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
