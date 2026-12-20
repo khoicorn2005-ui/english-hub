@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
+import { TOTAL_GRAMMAR_COUNT } from '../data/grammarLoader'
 import { IPA_SOUNDS, TOTAL_IPA_COUNT } from '../data/ipaLoader'
 import { db } from '../db/database'
 import { useLiveQuery } from '../hooks/useLiveQuery'
@@ -38,13 +39,13 @@ const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: 'module-1',
-    phaseLabel: 'Phase 1 · Bước 2',
-    title: 'Module 1: Ngữ pháp nền tảng (S-V-O & 12 thì)',
+    phaseLabel: 'Nền tảng · Ngữ pháp',
+    title: 'Ngữ pháp nền tảng (S-V-O & Thì cơ bản)',
     description:
-      'Tô màu cấu trúc câu đơn S-V-O, trục thời gian trực quan, bài tập điền từ – ghép câu và sổ tay lỗi sai.',
-    status: 'next',
+      'Tô màu cấu trúc câu đơn S-V-O, trục thời gian trực quan, bài tập điền từ – ghép câu và sổ tay lỗi sai tự động.',
+    status: 'active',
     to: '/grammar',
-    ctaLabel: 'Sắp mở',
+    ctaLabel: 'Mở bài ngữ pháp',
     icon: BookOpen,
   },
   {
@@ -80,6 +81,21 @@ const ROADMAP_ITEMS: readonly RoadmapItem[] = [
 
 export function DashboardPage() {
   const ipaProgressList = useLiveQuery(() => db.ipaProgress.toArray(), [], [])
+  const grammarProgressList = useLiveQuery(
+    () => db.grammarProgress.toArray(),
+    [],
+    [],
+  )
+  const unresolvedGrammarMistakes = useLiveQuery(
+    () =>
+      db.mistakes
+        .where('source')
+        .equals('grammar')
+        .filter((item) => !item.resolved)
+        .count(),
+    [],
+    0,
+  )
 
   const { masteredCount, nextSoundToLearn, ipaPercent } = useMemo(() => {
     const masteredIds = new Set<string>()
@@ -100,7 +116,13 @@ export function DashboardPage() {
     }
   }, [ipaProgressList])
 
+  const completedGrammarCount = useMemo(
+    () => grammarProgressList.filter((record) => record.completed).length,
+    [grammarProgressList],
+  )
+
   const allIpaMastered = masteredCount >= TOTAL_IPA_COUNT
+  const allGrammarCompleted = completedGrammarCount >= TOTAL_GRAMMAR_COUNT
 
   return (
     <div className="space-y-8">
@@ -248,7 +270,15 @@ export function DashboardPage() {
           {ROADMAP_ITEMS.map((item) => {
             const Icon = item.icon
             const isModule0 = item.id === 'module-0'
-            const isDone = isModule0 && allIpaMastered
+            const isModule1 = item.id === 'module-1'
+            const isDone = isModule0
+              ? allIpaMastered
+              : isModule1
+                ? allGrammarCompleted
+                : false
+            const activeProgressText = isModule0
+              ? `${masteredCount}/${TOTAL_IPA_COUNT}`
+              : `${completedGrammarCount}/${TOTAL_GRAMMAR_COUNT}`
 
             return (
               <li
@@ -283,17 +313,25 @@ export function DashboardPage() {
                           <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent tabular-nums">
                             {isDone
                               ? 'Đã hoàn thành'
-                              : `Đang học · ${masteredCount}/${TOTAL_IPA_COUNT}`}
+                              : `Sẵn sàng · ${activeProgressText}`}
                           </span>
                         ) : item.status === 'next' ? (
                           <span className="rounded-full bg-subtle px-2.5 py-0.5 text-xs font-medium text-ink-muted">
-                            Sắp mở ở bước tiếp theo
+                            Sắp mở ở chặng tiếp theo
                           </span>
                         ) : (
                           <span className="rounded-full bg-subtle px-2.5 py-0.5 text-xs font-medium text-ink-muted">
                             Kế hoạch
                           </span>
                         )}
+                        {isModule1 && unresolvedGrammarMistakes > 0 ? (
+                          <Link
+                            to="/grammar?tab=mistakes"
+                            className="rounded-full bg-wrong-bg px-2.5 py-0.5 text-xs font-semibold text-wrong tabular-nums transition-opacity duration-150 hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          >
+                            {unresolvedGrammarMistakes} câu cần ôn
+                          </Link>
+                        ) : null}
                       </div>
 
                       <h3 className="text-base font-semibold text-ink">

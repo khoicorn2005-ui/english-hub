@@ -1,0 +1,384 @@
+[
+  {
+    "id": "basic-pos-svo",
+    "order": 1,
+    "titleVi": "4 từ loại cơ bản & Cấu trúc câu đơn (S – V – O)",
+    "titleEn": "Parts of Speech & Simple Sentence (S – V – O)",
+    "summaryVi": "Nhận diện nhanh 4 từ loại cốt lõi (Danh – Động – Tính – Trạng) và ghép thành câu tiếng Anh đúng trật tự S – V – O ngay từ ngày đầu.",
+    "estimatedMinutes": 8,
+    "formula": "S (Chủ ngữ) + V (Động từ) + O (Tân ngữ)",
+    "formulaRows": [
+      {
+        "labelVi": "1. Danh từ (Noun – N)",
+        "formula": "Chỉ người, vật, nơi chốn, sự việc",
+        "noteVi": "Ví dụ: student (học sinh), book (quyển sách), coffee (cà phê). Thường đóng vai trò Chủ ngữ (S) hoặc Tân ngữ (O)."
+      },
+      {
+        "labelVi": "2. Động từ (Verb – V)",
+        "formula": "Chỉ hành động hoặc trạng thái",
+        "noteVi": "Ví dụ: learn (học), drink (uống), is / am / are (là, ở). Mọi câu tiếng Anh hoàn chỉnh đều bắt buộc phải có Động từ."
+      },
+      {
+        "labelVi": "3. Tính từ (Adjective – Adj)",
+        "formula": "Miêu tả đặc điểm, tính chất của Danh từ",
+        "noteVi": "Ví dụ: easy (dễ), warm (ấm), clear (rõ ràng). Đứng TRƯỚC danh từ (warm tea) hoặc SAU động từ to be (It is easy)."
+      },
+      {
+        "labelVi": "4. Trạng từ (Adverb – Adv)",
+        "formula": "Bổ sung cách thức, thời gian, nơi chốn",
+        "noteVi": "Ví dụ: slowly (chậm rãi), every morning (mỗi sáng), at night (vào buổi tối). Thường đứng ở cuối câu."
+      }
+    ],
+    "explanationVi": [
+      "Mỗi câu tiếng Anh hoàn chỉnh luôn cần ít nhất 2 phần cốt lõi: Chủ ngữ (S — ai hoặc cái gì thực hiện) và Động từ (V — làm gì hoặc ở trạng thái nào).",
+      "Khi hành động tác động lên một đối tượng cụ thể, ta đặt Tân ngữ (O) ngay sau Động từ: S + V + O. Trật tự này rất gần với tiếng Việt (Tôi + học + tiếng Anh).",
+      "Điểm khác quan trọng so với tiếng Việt: Tính từ luôn đứng TRƯỚC danh từ. Tiếng Việt nói “trà ấm”, còn tiếng Anh đảo lại là “warm tea”."
+    ],
+    "tipsVi": [
+      {
+        "titleVi": "Đừng bao giờ bỏ quên Động từ (V)",
+        "contentVi": "Người mới học hay dịch từng chữ “Cô ấy rất tốt bụng” thành “She very kind” (thiếu động từ). Khi không có động từ hành động, hãy thêm to be (am / is / are): “She is very kind.”"
+      },
+      {
+        "titleVi": "Mẹo ghép cụm Tính từ + Danh từ",
+        "contentVi": "Mỗi khi gặp cụm “Danh từ + Tính từ” trong tiếng Việt (như “truyện ngắn”, “bài học dễ”), chỉ cần đảo ngược thứ tự khi sang tiếng Anh: “short stories”, “an easy lesson”."
+      }
+    ],
+    "examples": [
+      {
+        "labelVi": "Câu đơn S – V – O",
+        "sentence": "I learn English.",
+        "meaningVi": "Tôi học tiếng Anh.",
+        "segments": [
+          { "text": "I", "role": "subject", "noteVi": "Chủ ngữ (Đại từ)" },
+          { "text": "learn", "role": "verb", "noteVi": "Động từ hành động" },
+          { "text": "English.", "role": "object", "noteVi": "Tân ngữ (Danh từ)" }
+        ]
+      },
+      {
+        "labelVi": "S – V – O có Tính từ & Trạng ngữ",
+        "sentence": "Lan drinks warm tea every morning.",
+        "meaningVi": "Lan uống trà ấm mỗi buổi sáng.",
+        "segments": [
+          { "text": "Lan", "role": "subject", "noteVi": "Chủ ngữ (Danh từ riêng)" },
+          { "text": "drinks", "role": "verb", "noteVi": "Động từ hành động" },
+          { "text": "warm tea", "role": "object", "noteVi": "Tân ngữ (Tính từ + Danh từ)" },
+          { "text": "every morning.", "role": "adverbial", "noteVi": "Trạng ngữ chỉ thời gian" }
+        ]
+      },
+      {
+        "labelVi": "Câu với động từ to be & Tính từ",
+        "sentence": "This lesson is very clear.",
+        "meaningVi": "Bài học này rất rõ ràng.",
+        "segments": [
+          { "text": "This lesson", "role": "subject", "noteVi": "Chủ ngữ (Cụm danh từ)" },
+          { "text": "is", "role": "verb", "noteVi": "Động từ to be" },
+          { "text": "very clear.", "role": "complement", "noteVi": "Bổ ngữ (Trạng từ + Tính từ)" }
+        ]
+      },
+      {
+        "labelVi": "S – V – O mở rộng",
+        "sentence": "They read short stories at night.",
+        "meaningVi": "Họ đọc truyện ngắn vào buổi tối.",
+        "segments": [
+          { "text": "They", "role": "subject", "noteVi": "Chủ ngữ (Số nhiều)" },
+          { "text": "read", "role": "verb", "noteVi": "Động từ hành động" },
+          { "text": "short stories", "role": "object", "noteVi": "Tân ngữ (Tính từ + Danh từ)" },
+          { "text": "at night.", "role": "adverbial", "noteVi": "Trạng ngữ chỉ thời gian" }
+        ]
+      },
+      {
+        "labelVi": "Trạng từ chỉ cách thức ở cuối câu",
+        "sentence": "My friend speaks English slowly.",
+        "meaningVi": "Bạn của tôi nói tiếng Anh chậm rãi.",
+        "segments": [
+          { "text": "My friend", "role": "subject", "noteVi": "Chủ ngữ (Cụm danh từ)" },
+          { "text": "speaks", "role": "verb", "noteVi": "Động từ hành động" },
+          { "text": "English", "role": "object", "noteVi": "Tân ngữ" },
+          { "text": "slowly.", "role": "adverbial", "noteVi": "Trạng từ chỉ cách thức" }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "l1-q1",
+        "type": "multiple-choice",
+        "promptVi": "Từ “coffee” trong câu dưới đây thuộc từ loại nào?",
+        "questionEn": "I drink coffee.",
+        "options": [
+          "Danh từ (Noun)",
+          "Động từ (Verb)",
+          "Tính từ (Adjective)",
+          "Trạng từ (Adverb)"
+        ],
+        "correctAnswer": "Danh từ (Noun)",
+        "explanationVi": "“coffee” (cà phê) là tên gọi của một đồ vật/thức uống và đứng làm Tân ngữ (O), nên đây là Danh từ."
+      },
+      {
+        "id": "l1-q2",
+        "type": "multiple-choice",
+        "promptVi": "Đâu là Động từ (V) trong câu sau?",
+        "questionEn": "Nam reads a book.",
+        "options": ["Nam", "reads", "a", "book"],
+        "correctAnswer": "reads",
+        "explanationVi": "“reads” (đọc) diễn tả hành động của chủ ngữ Nam, nên “reads” là Động từ (V)."
+      },
+      {
+        "id": "l1-q3",
+        "type": "multiple-choice",
+        "promptVi": "Chọn câu tiếng Anh đúng ngữ pháp cho nghĩa “Cô ấy rất tốt bụng.”",
+        "questionEn": "Cô ấy rất tốt bụng.",
+        "options": [
+          "She very kind.",
+          "She is very kind.",
+          "Very kind she is.",
+          "She kind very."
+        ],
+        "correctAnswer": "She is very kind.",
+        "explanationVi": "Mọi câu tiếng Anh đều cần Động từ. Trước tính từ “very kind”, ta phải có động từ to be “is” đi với chủ ngữ “She”."
+      },
+      {
+        "id": "l1-q4",
+        "type": "fill-blank",
+        "promptVi": "Điền Động từ phù hợp cho nghĩa “Tôi thích âm nhạc.”",
+        "questionEn": "I ___ music.",
+        "hintVi": "Gợi ý: điền động từ “thích” (like)",
+        "correctAnswer": "like",
+        "acceptedAnswers": ["like", "love"],
+        "explanationVi": "Theo cấu trúc S – V – O: Chủ ngữ “I” + Động từ “like” + Tân ngữ “music”."
+      },
+      {
+        "id": "l1-q5",
+        "type": "fill-blank",
+        "promptVi": "Điền động từ to be còn thiếu cho nghĩa “Quyển sách này mới.”",
+        "questionEn": "This book ___ new.",
+        "hintVi": "Gợi ý: chủ ngữ “This book” là số ít (am / is / are)",
+        "correctAnswer": "is",
+        "explanationVi": "“This book” là danh từ số ít (1 quyển sách), nên đi với động từ to be “is” trước tính từ “new”."
+      },
+      {
+        "id": "l1-q6",
+        "type": "word-order",
+        "promptVi": "Ghép các mảnh từ thành câu đúng cho nghĩa “Họ học tiếng Anh.”",
+        "questionEn": "Họ học tiếng Anh.",
+        "options": ["English", "They", "study"],
+        "correctAnswer": "They study English.",
+        "explanationVi": "Áp dụng đúng trật tự S – V – O: They (S) + study (V) + English (O)."
+      },
+      {
+        "id": "l1-q7",
+        "type": "word-order",
+        "promptVi": "Ghép các mảnh từ thành câu đúng cho nghĩa “Tôi uống trà nóng mỗi ngày.”",
+        "questionEn": "Tôi uống trà nóng mỗi ngày.",
+        "options": ["hot tea", "every day", "I", "drink"],
+        "correctAnswer": "I drink hot tea every day.",
+        "explanationVi": "Trật tự chuẩn là: I (S) + drink (V) + hot tea (O — tính từ đứng trước danh từ) + every day (Trạng ngữ thời gian ở cuối câu)."
+      }
+    ]
+  },
+  {
+    "id": "present-simple",
+    "order": 2,
+    "titleVi": "Thì Hiện tại đơn (Present Simple)",
+    "titleEn": "Present Simple Tense",
+    "summaryVi": "Nói về thói quen hằng ngày, lịch trình và sự thật hiển nhiên. Nắm gọn 3 thể Khẳng định – Phủ định – Nghi vấn và mẹo chia s/es không bị nhầm.",
+    "estimatedMinutes": 10,
+    "timelineType": "present-simple",
+    "timelineLabel": "Hành động lặp đi lặp lại đều đặn qua Quá khứ – Hiện tại – Tương lai, hoặc một sự thật luôn đúng.",
+    "formula": "(+) S + V(s/es)   |   (-) S + do/does + not + V   |   (?) Do/Does + S + V?",
+    "formulaRows": [
+      {
+        "labelVi": "Khẳng định (+)",
+        "formula": "I / You / We / They + V   ·   He / She / It + V-s/es",
+        "noteVi": "Nhóm số nhiều & I/You giữ nguyên động từ. Nhóm He / She / It / 1 người hoặc 1 vật thì thêm -s hoặc -es."
+      },
+      {
+        "labelVi": "Phủ định (-)",
+        "formula": "I / You / We / They + don't + V   ·   He / She / It + doesn't + V",
+        "noteVi": "don't = do not · doesn't = does not. Động từ chính đứng sau don't / doesn't luôn giữ NGUYÊN MẪU."
+      },
+      {
+        "labelVi": "Nghi vấn (?)",
+        "formula": "Do + I / you / we / they + V?   ·   Does + he / she / it + V?",
+        "noteVi": "Trả lời ngắn: Yes, I do / No, I don't · Yes, she does / No, she doesn't."
+      }
+    ],
+    "signalWords": [
+      "every day / week",
+      "always",
+      "usually",
+      "often",
+      "sometimes",
+      "rarely",
+      "never",
+      "on Mondays"
+    ],
+    "explanationVi": [
+      "Dùng Thì Hiện tại đơn khi diễn tả thói quen lặp lại (Tôi đi bộ đi làm mỗi ngày), sở thích lâu dài (Cô ấy thích trà xanh) hoặc sự thật hiển nhiên (Nước sôi ở 100 độ C).",
+      "Ở câu khẳng định, bạn chỉ cần chia làm 2 nhóm chủ ngữ: I / You / We / They giữ nguyên động từ; còn He / She / It (hoặc 1 tên riêng, 1 sự vật) thì thêm -s hoặc -es vào động từ.",
+      "Ở câu phủ định và câu hỏi với động từ thường, ta mượn trợ động từ do / does. Lưu ý quan trọng: đã dùng do / does thì động từ chính KHÔNG thêm s/es nữa."
+    ],
+    "tipsVi": [
+      {
+        "titleVi": "Mẹo nhớ đuôi -es: “Ông Sáu Chạy Xe SH Già”",
+        "contentVi": "Chỉ thêm -es khi động từ kết thúc bằng o, s, ch, x, sh, z (go → goes, watch → watches, wash → washes). Hầu hết các động từ còn lại chỉ thêm -s (work → works, drink → drinks)."
+      },
+      {
+        "titleVi": "Quy tắc với đuôi -y",
+        "contentVi": "Nếu trước y là phụ âm, đổi y → ies (study → studies, try → tries). Nếu trước y là nguyên âm (u, e, o, a, i), giữ nguyên y rồi thêm s (play → plays, enjoy → enjoys)."
+      },
+      {
+        "titleVi": "Tránh lỗi “thêm s hai lần”",
+        "contentVi": "Sai: “She doesn't likes coffee.” — Đúng: “She doesn't like coffee.” Vì chữ “s” đã nằm sẵn ở trợ động từ doesn't rồi, nên động từ “like” phải để nguyên mẫu."
+      }
+    ],
+    "examples": [
+      {
+        "labelVi": "Khẳng định · Chủ ngữ I",
+        "sentence": "I walk to work every day.",
+        "meaningVi": "Tôi đi bộ đi làm mỗi ngày.",
+        "segments": [
+          { "text": "I", "role": "subject", "noteVi": "Chủ ngữ I → giữ nguyên V" },
+          { "text": "walk", "role": "verb", "noteVi": "Động từ nguyên mẫu" },
+          { "text": "to work", "role": "adverbial", "noteVi": "Nơi chốn" },
+          { "text": "every day.", "role": "adverbial", "noteVi": "Dấu hiệu Hiện tại đơn" }
+        ]
+      },
+      {
+        "labelVi": "Khẳng định · Chủ ngữ She (+s)",
+        "sentence": "She drinks green tea in the morning.",
+        "meaningVi": "Cô ấy uống trà xanh vào buổi sáng.",
+        "segments": [
+          { "text": "She", "role": "subject", "noteVi": "Ngôi thứ 3 số ít" },
+          { "text": "drinks", "role": "verb", "noteVi": "drink + s" },
+          { "text": "green tea", "role": "object", "noteVi": "Tân ngữ" },
+          { "text": "in the morning.", "role": "adverbial", "noteVi": "Thời gian lặp lại" }
+        ]
+      },
+      {
+        "labelVi": "Khẳng định · Đổi y → ies",
+        "sentence": "He studies English every evening.",
+        "meaningVi": "Anh ấy học tiếng Anh mỗi buổi tối.",
+        "segments": [
+          { "text": "He", "role": "subject", "noteVi": "Ngôi thứ 3 số ít" },
+          { "text": "studies", "role": "verb", "noteVi": "study → studies (y sau phụ âm d)" },
+          { "text": "English", "role": "object", "noteVi": "Tân ngữ" },
+          { "text": "every evening.", "role": "adverbial", "noteVi": "Dấu hiệu Hiện tại đơn" }
+        ]
+      },
+      {
+        "labelVi": "Phủ định (-) với doesn't",
+        "sentence": "Minh does not eat fast food.",
+        "meaningVi": "Minh không ăn đồ ăn nhanh.",
+        "segments": [
+          { "text": "Minh", "role": "subject", "noteVi": "1 người (như He)" },
+          { "text": "does not", "role": "auxiliary", "noteVi": "Trợ động từ phủ định" },
+          { "text": "eat", "role": "verb", "noteVi": "Nguyên mẫu (không thêm s)" },
+          { "text": "fast food.", "role": "object", "noteVi": "Tân ngữ" }
+        ]
+      },
+      {
+        "labelVi": "Nghi vấn (?) với Do",
+        "sentence": "Do you work on Sundays?",
+        "meaningVi": "Bạn có làm việc vào các ngày Chủ nhật không?",
+        "segments": [
+          { "text": "Do", "role": "auxiliary", "noteVi": "Trợ động từ đảo lên đầu" },
+          { "text": "you", "role": "subject", "noteVi": "Chủ ngữ" },
+          { "text": "work", "role": "verb", "noteVi": "Động từ nguyên mẫu" },
+          { "text": "on Sundays?", "role": "adverbial", "noteVi": "Thời gian lặp lại" }
+        ]
+      },
+      {
+        "labelVi": "Nghi vấn (?) với Does",
+        "sentence": "Does she live near the office?",
+        "meaningVi": "Cô ấy có sống gần văn phòng không?",
+        "segments": [
+          { "text": "Does", "role": "auxiliary", "noteVi": "Trợ động từ cho She" },
+          { "text": "she", "role": "subject", "noteVi": "Chủ ngữ" },
+          { "text": "live", "role": "verb", "noteVi": "Nguyên mẫu (không thêm s)" },
+          { "text": "near the office?", "role": "adverbial", "noteVi": "Trạng ngữ nơi chốn" }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "l2-q1",
+        "type": "multiple-choice",
+        "promptVi": "Chọn dạng động từ đúng cho câu khẳng định sau:",
+        "questionEn": "She ___ coffee every morning.",
+        "options": ["drink", "drinks", "drinking", "to drink"],
+        "correctAnswer": "drinks",
+        "explanationVi": "Chủ ngữ là “She” (ngôi thứ 3 số ít) và có dấu hiệu “every morning” → thêm -s vào động từ thành “drinks”."
+      },
+      {
+        "id": "l2-q2",
+        "type": "multiple-choice",
+        "promptVi": "Chọn cách chia đúng của động từ “watch” với chủ ngữ “He”:",
+        "questionEn": "He ___ the news on TV at 7 PM.",
+        "options": ["watch", "watchs", "watches", "watching"],
+        "correctAnswer": "watches",
+        "explanationVi": "Động từ “watch” kết thúc bằng đuôi “-ch” (trong mẹo Ông Sáu Chạy Xe SH Già) → phải thêm -es thành “watches”."
+      },
+      {
+        "id": "l2-q3",
+        "type": "multiple-choice",
+        "promptVi": "Chọn câu phủ định ĐÚNG ngữ pháp:",
+        "questionEn": "Lan không thích trà.",
+        "options": [
+          "Lan doesn't likes tea.",
+          "Lan don't like tea.",
+          "Lan doesn't like tea.",
+          "Lan not like tea."
+        ],
+        "correctAnswer": "Lan doesn't like tea.",
+        "explanationVi": "Lan là 1 người nên dùng trợ động từ “doesn't”, và động từ chính “like” phải quay về nguyên mẫu (không thêm -s)."
+      },
+      {
+        "id": "l2-q4",
+        "type": "multiple-choice",
+        "promptVi": "Chọn trợ động từ phù hợp cho câu hỏi sau:",
+        "questionEn": "___ they work in Hanoi?",
+        "options": ["Do", "Does", "Is", "Are"],
+        "correctAnswer": "Do",
+        "explanationVi": "Câu có động từ thường “work” và chủ ngữ số nhiều “they”, nên ta mượn trợ động từ “Do” ở đầu câu."
+      },
+      {
+        "id": "l2-q5",
+        "type": "fill-blank",
+        "promptVi": "Chia động từ “study” vào chỗ trống cho câu khẳng định sau:",
+        "questionEn": "My brother ___ English every night.",
+        "hintVi": "Gợi ý: chủ ngữ số ít, nhớ quy tắc đuôi -y sau phụ âm",
+        "correctAnswer": "studies",
+        "explanationVi": "“My brother” là số ít (như He). Động từ “study” có phụ âm “d” đứng trước “y” nên đổi y → ies thành “studies”."
+      },
+      {
+        "id": "l2-q6",
+        "type": "fill-blank",
+        "promptVi": "Điền trợ động từ phủ định đúng cho nghĩa “Nam không thích thời tiết lạnh.”",
+        "questionEn": "Nam ___ like cold weather.",
+        "hintVi": "Gợi ý: điền doesn't hoặc does not",
+        "correctAnswer": "doesn't",
+        "acceptedAnswers": ["doesn't", "does not"],
+        "explanationVi": "“Nam” là ngôi thứ 3 số ít nên dùng “doesn't” (hoặc “does not”) trước động từ nguyên mẫu “like”."
+      },
+      {
+        "id": "l2-q7",
+        "type": "word-order",
+        "promptVi": "Ghép các mảnh từ thành câu đúng cho nghĩa “Tôi luôn thức dậy sớm.”",
+        "questionEn": "Tôi luôn thức dậy sớm.",
+        "options": ["early", "always", "I", "wake up"],
+        "correctAnswer": "I always wake up early.",
+        "explanationVi": "Trạng từ tần suất “always” đứng TRƯỚC động từ thường “wake up”: I + always + wake up + early."
+      },
+      {
+        "id": "l2-q8",
+        "type": "word-order",
+        "promptVi": "Ghép các mảnh từ thành câu hỏi đúng cho nghĩa “Anh ấy có đi làm bằng xe buýt không?”",
+        "questionEn": "Anh ấy có đi làm bằng xe buýt không?",
+        "options": ["he", "go to work", "by bus", "Does"],
+        "correctAnswer": "Does he go to work by bus?",
+        "explanationVi": "Công thức câu hỏi: Does + S (he) + V nguyên mẫu (go to work) + by bus?"
+      }
+    ]
+  }
+]

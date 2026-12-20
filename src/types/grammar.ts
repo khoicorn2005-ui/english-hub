@@ -15,6 +15,7 @@ export interface SvoSegment {
 export interface GrammarExample {
   sentence: string
   meaningVi: string
+  labelVi?: string
   segments: SvoSegment[]
 }
 
@@ -25,10 +26,25 @@ export interface GrammarExercise {
   type: GrammarExerciseType
   promptVi: string
   questionEn: string
+  hintVi?: string
   options?: string[]
   correctAnswer: string
+  acceptedAnswers?: string[]
   explanationVi: string
 }
+
+export interface GrammarFormulaRow {
+  labelVi: string
+  formula: string
+  noteVi?: string
+}
+
+export interface GrammarTip {
+  titleVi: string
+  contentVi: string
+}
+
+export type GrammarTimelineType = 'present-simple'
 
 export interface GrammarLesson {
   id: string
@@ -36,9 +52,14 @@ export interface GrammarLesson {
   titleVi: string
   titleEn: string
   summaryVi: string
+  estimatedMinutes?: number
+  timelineType?: GrammarTimelineType
   timelineLabel?: string
   formula: string
+  formulaRows?: GrammarFormulaRow[]
+  signalWords?: string[]
   explanationVi: string[]
+  tipsVi?: GrammarTip[]
   examples: GrammarExample[]
   exercises: GrammarExercise[]
 }

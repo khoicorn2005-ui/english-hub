@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import { TOTAL_GRAMMAR_COUNT } from '../data/grammarLoader'
 import { TOTAL_IPA_COUNT } from '../data/ipaLoader'
 import { db } from '../db/database'
 import { useLiveQuery } from '../hooks/useLiveQuery'
@@ -30,6 +31,12 @@ export function AppLayout({ children }: { children: ReactNode }) {
 
   const masteredIpaCount = useLiveQuery(
     () => db.ipaProgress.filter((item) => item.mastered).count(),
+    [],
+    0,
+  )
+
+  const completedGrammarCount = useLiveQuery(
+    () => db.grammarProgress.filter((item) => item.completed).count(),
     [],
     0,
   )
@@ -62,7 +69,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
       to: '/grammar',
       label: 'Ngữ pháp',
       icon: BookOpen,
-      badge: 'Sắp mở',
+      badge: `${completedGrammarCount}/${TOTAL_GRAMMAR_COUNT}`,
     },
     {
       to: '/vocabulary',

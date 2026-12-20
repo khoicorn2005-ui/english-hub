@@ -1,0 +1,101 @@
+/* Calm S-V-O role tints for Warm Paper & Soft Dark (WCAG AA >= 4.5:1) */
+
+:root,
+:root[data-theme="warm-paper"] {
+  --svo-subject-bg: #e0f2fe;
+  --svo-subject-text: #075985;
+  --svo-subject-border: #bae6fd;
+
+  --svo-verb-bg: #ccfbf1;
+  --svo-verb-text: #115e59;
+  --svo-verb-border: #99f6e4;
+
+  --svo-object-bg: #fef3c7;
+  --svo-object-text: #92400e;
+  --svo-object-border: #fde68a;
+
+  --svo-auxiliary-bg: #ede9fe;
+  --svo-auxiliary-text: #5b21b6;
+  --svo-auxiliary-border: #ddd6fe;
+
+  --svo-complement-bg: #fce7f3;
+  --svo-complement-text: #9d174d;
+  --svo-complement-border: #fbcfe8;
+
+  --svo-adverbial-bg: #f3f0ea;
+  --svo-adverbial-text: #44403c;
+  --svo-adverbial-border: #d6d3d1;
+}
+
+:root[data-theme="soft-dark"] {
+  --svo-subject-bg: rgba(56, 189, 248, 0.16);
+  --svo-subject-text: #7dd3fc;
+  --svo-subject-border: rgba(56, 189, 248, 0.34);
+
+  --svo-verb-bg: rgba(45, 212, 191, 0.16);
+  --svo-verb-text: #5eead4;
+  --svo-verb-border: rgba(45, 212, 191, 0.34);
+
+  --svo-object-bg: rgba(251, 191, 36, 0.16);
+  --svo-object-text: #fcd34d;
+  --svo-object-border: rgba(251, 191, 36, 0.34);
+
+  --svo-auxiliary-bg: rgba(167, 139, 250, 0.16);
+  --svo-auxiliary-text: #c4b5fd;
+  --svo-auxiliary-border: rgba(167, 139, 250, 0.34);
+
+  --svo-complement-bg: rgba(244, 114, 182, 0.16);
+  --svo-complement-text: #f9a8d4;
+  --svo-complement-border: rgba(244, 114, 182, 0.34);
+
+  --svo-adverbial-bg: rgba(148, 163, 184, 0.16);
+  --svo-adverbial-text: #cbd5e1;
+  --svo-adverbial-border: rgba(148, 163, 184, 0.32);
+}
+
+.svo-chip {
+  background-color: var(--svo-chip-bg);
+  color: var(--svo-chip-text);
+  border-color: var(--svo-chip-border);
+}
+
+.svo-segment-card {
+  background-color: color-mix(in srgb, var(--svo-chip-bg) 32%, var(--bg-card));
+  border-color: var(--svo-chip-border);
+}
+
+.svo-role-subject {
+  --svo-chip-bg: var(--svo-subject-bg);
+  --svo-chip-text: var(--svo-subject-text);
+  --svo-chip-border: var(--svo-subject-border);
+}
+
+.svo-role-verb {
+  --svo-chip-bg: var(--svo-verb-bg);
+  --svo-chip-text: var(--svo-verb-text);
+  --svo-chip-border: var(--svo-verb-border);
+}
+
+.svo-role-object {
+  --svo-chip-bg: var(--svo-object-bg);
+  --svo-chip-text: var(--svo-object-text);
+  --svo-chip-border: var(--svo-object-border);
+}
+
+.svo-role-auxiliary {
+  --svo-chip-bg: var(--svo-auxiliary-bg);
+  --svo-chip-text: var(--svo-auxiliary-text);
+  --svo-chip-border: var(--svo-auxiliary-border);
+}
+
+.svo-role-complement {
+  --svo-chip-bg: var(--svo-complement-bg);
+  --svo-chip-text: var(--svo-complement-text);
+  --svo-chip-border: var(--svo-complement-border);
+}
+
+.svo-role-adverbial {
+  --svo-chip-bg: var(--svo-adverbial-bg);
+  --svo-chip-text: var(--svo-adverbial-text);
+  --svo-chip-border: var(--svo-adverbial-border);
+}

@@ -1,7 +1,7 @@
 import Dexie, { type EntityTable } from 'dexie'
 import type { GrammarProgressRecord } from '../types/grammar'
 import type { IpaProgressRecord } from '../types/ipa'
-import type { MistakeEntry } from '../types/mistake'
+import type { MistakeEntry, MistakeSource } from '../types/mistake'
 import type {
   BackupPayload,
   ImportSummary,
@@ -380,4 +380,99 @@ export async function resetAllProgress(): Promise<void> {
       ])
     },
   )
+}
+
+export async function recordGrammarLessonResult(
+  lessonId: string,
+  correctCount: number,
+  totalCount: number,
+): Promise<GrammarProgressRecord> {
+  const now = new Date().toISOString()
+  const existing = await db.grammarProgress.get(lessonId)
+  const score =
+    totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0
+  const next: GrammarProgressRecord = {
+    lessonId,
+    completed: Boolean(existing?.completed) || score >= 60,
+    score: existing ? Math.max(existing.score, score) : score,
+    attempts: (existing?.attempts ?? 0) + 1,
+    lastStudiedAt: now,
+  }
+  await db.grammarProgress.put(next)
+  return next
+}
+
+export interface SaveMistakeInput {
+  source: MistakeSource
+  itemId: string
+  prompt: string
+  userAnswer: string
+  correctAnswer: string
+  noteVi: string
+}
+
+export async function saveMistakeIfNew(
+  input: SaveMistakeInput,
+): Promise<MistakeEntry> {
+  const now = new Date().toISOString()
+
+  return db.transaction('rw', db.mistakes, async () => {
+    const existing = await db.mistakes
+      .where('itemId')
+      .equals(input.itemId)
+      .filter((entry) => entry.source === input.source)
+      .first()
+
+    if (existing && existing.id !== undefined) {
+      const updated: MistakeEntry = {
+        ...existing,
+        prompt: input.prompt,
+        userAnswer: input.userAnswer,
+        correctAnswer: input.correctAnswer,
+        noteVi: input.noteVi,
+        createdAt: now,
+        resolved: false,
+      }
+      await db.mistakes.put(updated)
+      return updated
+    }
+
+    const created: MistakeEntry = {
+      source: input.source,
+      itemId: input.itemId,
+      prompt: input.prompt,
+      userAnswer: input.userAnswer,
+      correctAnswer: input.correctAnswer,
+      noteVi: input.noteVi,
+      createdAt: now,
+      resolved: false,
+      reviewCount: 0,
+    }
+    const id = await db.mistakes.add(created)
+    return { ...created, id }
+  })
+}
+
+export async function resolveMistake(id: number): Promise<void> {
+  const existing = await db.mistakes.get(id)
+  if (!existing) return
+  await db.mistakes.put({
+    ...existing,
+    resolved: true,
+    reviewCount: existing.reviewCount + 1,
+  })
+}
+
+export async function recordMistakeRetryWrong(
+  id: number,
+  userAnswer: string,
+): Promise<void> {
+  const existing = await db.mistakes.get(id)
+  if (!existing) return
+  await db.mistakes.put({
+    ...existing,
+    userAnswer,
+    resolved: false,
+    reviewCount: existing.reviewCount + 1,
+  })
 }
