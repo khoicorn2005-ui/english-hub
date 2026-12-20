@@ -2,7 +2,6 @@ import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppLayout } from './components/AppLayout'
 import { ThemeProvider } from './context/ThemeProvider'
-import { ComingSoonPage } from './pages/ComingSoonPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { IpaChartPage } from './pages/IpaChartPage'
 import { IpaFocusPage } from './pages/IpaFocusPage'
@@ -21,6 +20,16 @@ const GrammarFocusPage = lazy(() =>
 const MistakeReviewFocusPage = lazy(() =>
   import('./pages/MistakeReviewFocusPage').then((m) => ({
     default: m.MistakeReviewFocusPage,
+  })),
+)
+const VocabularyPage = lazy(() =>
+  import('./pages/VocabularyPage').then((m) => ({
+    default: m.VocabularyPage,
+  })),
+)
+const VocabularyFocusPage = lazy(() =>
+  import('./pages/VocabularyFocusPage').then((m) => ({
+    default: m.VocabularyFocusPage,
   })),
 )
 
@@ -45,6 +54,7 @@ export function App() {
               element={<MistakeReviewFocusPage />}
             />
             <Route path="/grammar/:lessonId" element={<GrammarFocusPage />} />
+            <Route path="/vocabulary/study" element={<VocabularyFocusPage />} />
 
             {/* Standard App Shell routes */}
             <Route
@@ -75,12 +85,7 @@ export function App() {
               path="/vocabulary"
               element={
                 <AppLayout>
-                  <ComingSoonPage
-                    moduleCode="Module 2 · Phase 1"
-                    title="Từ vựng cốt lõi & SRS (SM-2)"
-                    description="Hệ thống thẻ học từ vựng theo chủ đề thực tế kết hợp lịch ôn lặp lại ngắt quãng (Quên / Khó / Tốt / Dễ) sẽ được mở sau Module 1."
-                    icon="vocabulary"
-                  />
+                  <VocabularyPage />
                 </AppLayout>
               }
             />

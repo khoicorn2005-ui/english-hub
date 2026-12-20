@@ -11,8 +11,11 @@ import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { TOTAL_GRAMMAR_COUNT } from '../data/grammarLoader'
 import { IPA_SOUNDS, TOTAL_IPA_COUNT } from '../data/ipaLoader'
+import { TOTAL_VOCAB_COUNT, VOCAB_CARDS } from '../data/vocabLoader'
 import { db } from '../db/database'
 import { useLiveQuery } from '../hooks/useLiveQuery'
+import type { SrsReviewState } from '../types/vocab'
+import { getCardDisplayBucket } from '../utils/srs'
 
 interface RoadmapItem {
   id: string
@@ -50,13 +53,13 @@ const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   },
   {
     id: 'module-2',
-    phaseLabel: 'Phase 1 · Bước 3',
-    title: 'Module 2: Từ vựng cốt lõi kèm SRS (SM-2)',
+    phaseLabel: 'Nền tảng · Từ vựng',
+    title: 'Từ vựng cốt lõi & Ôn tập thông minh',
     description:
-      'Học từ vựng theo chủ đề thực tế kết hợp lịch ôn lặp lại ngắt quãng SM-2 (Quên / Khó / Tốt / Dễ).',
-    status: 'next',
+      'Học từ vựng theo chủ đề thực tế kèm phát âm Anh-Mỹ và lịch nhắc ôn tự động đúng lúc bạn sắp quên.',
+    status: 'active',
     to: '/vocabulary',
-    ctaLabel: 'Sắp mở',
+    ctaLabel: 'Mở từ vựng',
     icon: Layers,
   },
   {
@@ -96,6 +99,14 @@ export function DashboardPage() {
     [],
     0,
   )
+  const vocabSnapshot = useLiveQuery(
+    async () => ({
+      items: await db.srsStates.toArray(),
+      nowMs: Date.now(),
+    }),
+    [],
+    { items: [] as SrsReviewState[], nowMs: 0 },
+  )
 
   const { masteredCount, nextSoundToLearn, ipaPercent } = useMemo(() => {
     const masteredIds = new Set<string>()
@@ -121,8 +132,36 @@ export function DashboardPage() {
     [grammarProgressList],
   )
 
+  const { rememberedVocabCount, dueVocabCount, vocabPercent } = useMemo(() => {
+    const stateMap = new Map<string, SrsReviewState>()
+    for (const record of vocabSnapshot.items) {
+      stateMap.set(record.cardId, record)
+    }
+    let remembered = 0
+    let due = 0
+    for (const card of VOCAB_CARDS) {
+      const bucket = getCardDisplayBucket(
+        stateMap.get(card.id),
+        vocabSnapshot.nowMs,
+      )
+      if (bucket === 'remembered') remembered += 1
+      else if (bucket === 'due') due += 1
+    }
+    const percent =
+      TOTAL_VOCAB_COUNT > 0
+        ? Math.round((remembered / TOTAL_VOCAB_COUNT) * 100)
+        : 0
+    return {
+      rememberedVocabCount: remembered,
+      dueVocabCount: due,
+      vocabPercent: percent,
+    }
+  }, [vocabSnapshot])
+
   const allIpaMastered = masteredCount >= TOTAL_IPA_COUNT
   const allGrammarCompleted = completedGrammarCount >= TOTAL_GRAMMAR_COUNT
+  const allVocabRemembered =
+    rememberedVocabCount >= TOTAL_VOCAB_COUNT && dueVocabCount === 0
 
   return (
     <div className="space-y-8">
@@ -193,7 +232,7 @@ export function DashboardPage() {
       </section>
 
       {/* Progress Stats */}
-      <section aria-label="Thống kê tiến độ" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <section aria-label="Thống kê tiến độ" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-line bg-card p-5 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <span className="text-sm font-medium text-ink-muted">
@@ -222,6 +261,44 @@ export function DashboardPage() {
               style={{ width: `${ipaPercent}%` }}
             />
           </div>
+        </div>
+
+        <div className="rounded-2xl border border-line bg-card p-5 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm font-medium text-ink-muted">
+              Từ vựng cốt lõi
+            </span>
+            <span className="text-xs font-semibold text-accent tabular-nums">
+              {vocabPercent}%
+            </span>
+          </div>
+          <p className="text-2xl font-bold text-ink tabular-nums">
+            {rememberedVocabCount}{' '}
+            <span className="text-base font-normal text-ink-muted">
+              / {TOTAL_VOCAB_COUNT} từ
+            </span>
+          </p>
+          <div
+            role="progressbar"
+            aria-label="Tiến độ ghi nhớ từ vựng cốt lõi"
+            aria-valuenow={vocabPercent}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            className="h-2 w-full overflow-hidden rounded-full bg-subtle"
+          >
+            <div
+              className="h-full rounded-full bg-accent transition-[width] duration-200"
+              style={{ width: `${vocabPercent}%` }}
+            />
+          </div>
+          {dueVocabCount > 0 ? (
+            <Link
+              to="/vocabulary/study?mode=review"
+              className="inline-flex text-xs font-semibold text-wrong hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+            >
+              {dueVocabCount} từ cần ôn hôm nay →
+            </Link>
+          ) : null}
         </div>
 
         <div className="rounded-2xl border border-line bg-card p-5 space-y-2">
@@ -271,14 +348,19 @@ export function DashboardPage() {
             const Icon = item.icon
             const isModule0 = item.id === 'module-0'
             const isModule1 = item.id === 'module-1'
+            const isModule2 = item.id === 'module-2'
             const isDone = isModule0
               ? allIpaMastered
               : isModule1
                 ? allGrammarCompleted
-                : false
+                : isModule2
+                  ? allVocabRemembered
+                  : false
             const activeProgressText = isModule0
               ? `${masteredCount}/${TOTAL_IPA_COUNT}`
-              : `${completedGrammarCount}/${TOTAL_GRAMMAR_COUNT}`
+              : isModule1
+                ? `${completedGrammarCount}/${TOTAL_GRAMMAR_COUNT}`
+                : `${rememberedVocabCount}/${TOTAL_VOCAB_COUNT}`
 
             return (
               <li
@@ -330,6 +412,14 @@ export function DashboardPage() {
                             className="rounded-full bg-wrong-bg px-2.5 py-0.5 text-xs font-semibold text-wrong tabular-nums transition-opacity duration-150 hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                           >
                             {unresolvedGrammarMistakes} câu cần ôn
+                          </Link>
+                        ) : null}
+                        {isModule2 && dueVocabCount > 0 ? (
+                          <Link
+                            to="/vocabulary/study?mode=review"
+                            className="rounded-full bg-wrong-bg px-2.5 py-0.5 text-xs font-semibold text-wrong tabular-nums transition-opacity duration-150 hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          >
+                            {dueVocabCount} từ cần ôn
                           </Link>
                         ) : null}
                       </div>

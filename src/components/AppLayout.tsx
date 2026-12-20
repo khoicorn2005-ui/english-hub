@@ -8,12 +8,15 @@ import {
   Settings,
   X,
 } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { TOTAL_GRAMMAR_COUNT } from '../data/grammarLoader'
 import { TOTAL_IPA_COUNT } from '../data/ipaLoader'
+import { TOTAL_VOCAB_COUNT, VOCAB_CARDS } from '../data/vocabLoader'
 import { db } from '../db/database'
 import { useLiveQuery } from '../hooks/useLiveQuery'
+import type { SrsReviewState } from '../types/vocab'
+import { getCardDisplayBucket } from '../utils/srs'
 import { ThemeToggleButton } from './ThemeToggleButton'
 
 interface NavItemConfig {
@@ -21,6 +24,7 @@ interface NavItemConfig {
   label: string
   icon: typeof LayoutDashboard
   badge?: string
+  badgeTone?: 'default' | 'attention'
   end?: boolean
 }
 
@@ -40,6 +44,33 @@ export function AppLayout({ children }: { children: ReactNode }) {
     [],
     0,
   )
+
+  const vocabSnapshot = useLiveQuery(
+    async () => ({
+      items: await db.srsStates.toArray(),
+      nowMs: Date.now(),
+    }),
+    [],
+    { items: [] as SrsReviewState[], nowMs: 0 },
+  )
+
+  const { dueVocabCount, rememberedVocabCount } = useMemo(() => {
+    const stateMap = new Map<string, SrsReviewState>()
+    for (const record of vocabSnapshot.items) {
+      stateMap.set(record.cardId, record)
+    }
+    let due = 0
+    let remembered = 0
+    for (const card of VOCAB_CARDS) {
+      const bucket = getCardDisplayBucket(
+        stateMap.get(card.id),
+        vocabSnapshot.nowMs,
+      )
+      if (bucket === 'due') due += 1
+      else if (bucket === 'remembered') remembered += 1
+    }
+    return { dueVocabCount: due, rememberedVocabCount: remembered }
+  }, [vocabSnapshot])
 
   useEffect(() => {
     if (!mobileMenuOpen) return
@@ -73,9 +104,13 @@ export function AppLayout({ children }: { children: ReactNode }) {
     },
     {
       to: '/vocabulary',
-      label: 'Từ vựng SRS',
+      label: 'Từ vựng',
       icon: Layers,
-      badge: 'Sắp mở',
+      badge:
+        dueVocabCount > 0
+          ? `${dueVocabCount} cần ôn`
+          : `${rememberedVocabCount}/${TOTAL_VOCAB_COUNT}`,
+      badgeTone: dueVocabCount > 0 ? 'attention' : 'default',
     },
     {
       to: '/settings',
@@ -118,8 +153,8 @@ export function AppLayout({ children }: { children: ReactNode }) {
                   <span
                     className={[
                       'shrink-0 rounded-full px-2 py-0.5 text-xs font-medium tabular-nums',
-                      item.badge === 'Sắp mở'
-                        ? 'bg-subtle text-ink-muted'
+                      item.badgeTone === 'attention'
+                        ? 'bg-wrong-bg text-wrong font-semibold'
                         : isActive
                           ? 'bg-card text-accent'
                           : 'bg-subtle text-ink-muted',

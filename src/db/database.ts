@@ -476,3 +476,10 @@ export async function recordMistakeRetryWrong(
     reviewCount: existing.reviewCount + 1,
   })
 }
+
+export async function saveVocabReviewState(
+  nextState: SrsReviewState,
+): Promise<SrsReviewState> {
+  await db.srsStates.put(nextState)
+  return nextState
+}
