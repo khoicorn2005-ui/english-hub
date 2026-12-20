@@ -371,8 +371,8 @@ function GrammarFocusContent({ lesson, nextLesson }: GrammarFocusContentProps) {
                   Dấu hiệu nhận biết thường gặp
                 </h2>
                 <p className="text-sm text-ink-muted">
-                  Thấy những cụm từ chỉ tần suất / thói quen này trong câu, hãy
-                  nghĩ ngay tới Thì Hiện tại đơn:
+                  Thấy những cụm từ này trong câu, hãy nghĩ ngay tới{' '}
+                  {lesson.titleVi}:
                 </p>
                 <div className="flex flex-wrap gap-2 pt-1">
                   {lesson.signalWords.map((word) => (

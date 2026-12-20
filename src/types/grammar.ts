@@ -44,7 +44,13 @@ export interface GrammarTip {
   contentVi: string
 }
 
-export type GrammarTimelineType = 'present-simple'
+export type GrammarTimelineType =
+  | 'present-simple'
+  | 'present-continuous'
+  | 'past-simple'
+  | 'present-perfect'
+  | 'future-simple'
+  | 'be-going-to'
 
 export interface GrammarLesson {
   id: string

@@ -380,5 +380,1006 @@
         "explanationVi": "Công thức câu hỏi: Does + S (he) + V nguyên mẫu (go to work) + by bus?"
       }
     ]
+  },
+  {
+    "id": "present-continuous",
+    "order": 3,
+    "titleVi": "Thì Hiện tại tiếp diễn (Present Continuous)",
+    "titleEn": "Present Continuous Tense",
+    "summaryVi": "Diễn tả hành động đang diễn ra ngay lúc nói hoặc kế hoạch đã chốt sẵn trong tương lai gần. Nắm chắc công thức am/is/are + V-ing và tránh nhầm động từ trạng thái.",
+    "estimatedMinutes": 10,
+    "timelineType": "present-continuous",
+    "timelineLabel": "Hành động bắt đầu trước thời điểm nói một chút, đang tiếp diễn ngay lúc này và chưa kết thúc.",
+    "formula": "(+) S + am/is/are + V-ing   |   (-) S + am/is/are + not + V-ing   |   (?) Am/Is/Are + S + V-ing?",
+    "formulaRows": [
+      {
+        "labelVi": "Khẳng định (+)",
+        "formula": "I + am + V-ing   ·   He / She / It + is + V-ing   ·   You / We / They + are + V-ing",
+        "noteVi": "Viết tắt tự nhiên khi nói: I'm, He's, She's, We're, They're. Luôn cần đủ cả 2 phần: to be (am/is/are) + V-ing."
+      },
+      {
+        "labelVi": "Phủ định (-)",
+        "formula": "S + am not / isn't / aren't + V-ing",
+        "noteVi": "Chỉ cần thêm not ngay sau am / is / are (KHÔNG mượn don't / doesn't). Lưu ý: am not không viết tắt thành amn't."
+      },
+      {
+        "labelVi": "Nghi vấn (?)",
+        "formula": "Am / Is / Are + S + V-ing?",
+        "noteVi": "Đảo Am / Is / Are lên đầu câu. Trả lời ngắn: Yes, I am / No, I'm not · Yes, she is / No, she isn't."
+      },
+      {
+        "labelVi": "Quy tắc thêm đuôi -ing",
+        "formula": "tận cùng -e → bỏ e + ing   ·   1 nguyên âm + 1 phụ âm → gấp đôi phụ âm",
+        "noteVi": "write → writing, make → making, prepare → preparing (bỏ e); sit → sitting, plan → planning (gấp đôi phụ âm cuối); đa số từ còn lại thêm -ing thẳng (work → working, check → checking)."
+      }
+    ],
+    "signalWords": [
+      "now",
+      "right now",
+      "at the moment",
+      "at present",
+      "Look!",
+      "Listen!",
+      "today",
+      "this week"
+    ],
+    "explanationVi": [
+      "Dùng Thì Hiện tại tiếp diễn khi diễn tả hành động ĐANG xảy ra ngay tại thời điểm nói (Tôi đang kiểm tra email ngay lúc này) hoặc diễn ra tạm thời xung quanh hiện tại (Tuần này anh ấy đang làm việc tại nhà).",
+      "Trong đời sống và công sở (rất hay gặp trong TOEIC), thì này còn dùng để nói về kế hoạch/lịch hẹn ĐÃ CHỐT chắc chắn trong tương lai gần, thường đi kèm giờ giấc cụ thể (We are meeting the client at 2 PM).",
+      "Lưu ý quan trọng về động từ trạng thái (Stative verbs): các động từ chỉ suy nghĩ, cảm xúc, mong muốn hay sở hữu như know (biết), want (muốn), like (thích), need (cần), understand (hiểu) KHÔNG chia ở dạng V-ing. Dù đang nói ngay lúc này, vẫn chia Hiện tại đơn: “I know the answer now.”"
+    ],
+    "tipsVi": [
+      {
+        "titleVi": "Đừng bao giờ bỏ quên am / is / are trước V-ing",
+        "contentVi": "Người Việt hay dịch “Tôi đang làm việc” thành “I working” (thiếu to be). Hãy luôn kiểm tra đủ cặp đôi am / is / are + V-ing: “I am working.”"
+      },
+      {
+        "titleVi": "Không chia tiếp diễn với know, want, like, need",
+        "contentVi": "Sai: “She is wanting a cup of coffee now.” — Đúng: “She wants a cup of coffee now.” Những động từ diễn tả trạng thái/nhu cầu này luôn dùng ở Hiện tại đơn."
+      },
+      {
+        "titleVi": "Câu phủ định KHÔNG mượn don't / doesn't",
+        "contentVi": "Sai: “He doesn't working today.” — Đúng: “He isn't working today.” Đã có động từ to be (am/is/are) thì chỉ việc thêm not ngay phía sau."
+      }
+    ],
+    "examples": [
+      {
+        "labelVi": "Khẳng định · Đang xảy ra ngay lúc nói",
+        "sentence": "I am checking my email right now.",
+        "meaningVi": "Tôi đang kiểm tra email ngay lúc này.",
+        "segments": [
+          { "text": "I", "role": "subject", "noteVi": "Chủ ngữ I → đi với am" },
+          { "text": "am", "role": "auxiliary", "noteVi": "Động từ to be" },
+          { "text": "checking", "role": "verb", "noteVi": "check + ing" },
+          { "text": "my email", "role": "object", "noteVi": "Tân ngữ" },
+          { "text": "right now.", "role": "adverbial", "noteVi": "Dấu hiệu ngay lúc nói" }
+        ]
+      },
+      {
+        "labelVi": "Khẳng định · Ngữ cảnh công sở (bỏ e + ing)",
+        "sentence": "She is preparing the monthly report.",
+        "meaningVi": "Cô ấy đang chuẩn bị bản báo cáo tháng.",
+        "segments": [
+          { "text": "She", "role": "subject", "noteVi": "Ngôi thứ 3 số ít → is" },
+          { "text": "is", "role": "auxiliary", "noteVi": "Động từ to be" },
+          { "text": "preparing", "role": "verb", "noteVi": "prepare → bỏ e + ing" },
+          { "text": "the monthly report.", "role": "object", "noteVi": "Tân ngữ (Cụm danh từ)" }
+        ]
+      },
+      {
+        "labelVi": "Kế hoạch đã chốt trong tương lai gần",
+        "sentence": "We are meeting the new client at 2 PM.",
+        "meaningVi": "Chúng tôi sẽ gặp khách hàng mới lúc 2 giờ chiều nay (đã hẹn trước).",
+        "segments": [
+          { "text": "We", "role": "subject", "noteVi": "Chủ ngữ số nhiều → are" },
+          { "text": "are", "role": "auxiliary", "noteVi": "Động từ to be" },
+          { "text": "meeting", "role": "verb", "noteVi": "meet + ing" },
+          { "text": "the new client", "role": "object", "noteVi": "Tân ngữ" },
+          { "text": "at 2 PM.", "role": "adverbial", "noteVi": "Lịch hẹn cụ thể" }
+        ]
+      },
+      {
+        "labelVi": "Phủ định (-) với is not",
+        "sentence": "Nam is not working in the office today.",
+        "meaningVi": "Hôm nay Nam không làm việc ở văn phòng.",
+        "segments": [
+          { "text": "Nam", "role": "subject", "noteVi": "1 người → is" },
+          { "text": "is not", "role": "auxiliary", "noteVi": "Phủ định (viết tắt: isn't)" },
+          { "text": "working", "role": "verb", "noteVi": "work + ing" },
+          { "text": "in the office", "role": "adverbial", "noteVi": "Nơi chốn" },
+          { "text": "today.", "role": "adverbial", "noteVi": "Thời gian hiện tại" }
+        ]
+      },
+      {
+        "labelVi": "Nghi vấn (?) với Are",
+        "sentence": "Are you reviewing the contract now?",
+        "meaningVi": "Bạn có đang xem lại hợp đồng ngay lúc này không?",
+        "segments": [
+          { "text": "Are", "role": "auxiliary", "noteVi": "Đảo to be lên đầu câu" },
+          { "text": "you", "role": "subject", "noteVi": "Chủ ngữ" },
+          { "text": "reviewing", "role": "verb", "noteVi": "review + ing" },
+          { "text": "the contract", "role": "object", "noteVi": "Tân ngữ" },
+          { "text": "now?", "role": "adverbial", "noteVi": "Dấu hiệu Hiện tại tiếp diễn" }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "l3-q1",
+        "type": "multiple-choice",
+        "promptVi": "Chọn dạng động từ đúng cho hành động đang xảy ra ngay lúc nói:",
+        "questionEn": "Look! The bus ___ right now.",
+        "options": ["comes", "is coming", "coming", "are coming"],
+        "correctAnswer": "is coming",
+        "explanationVi": "Có dấu hiệu “Look!” và “right now” → dùng Hiện tại tiếp diễn. “The bus” là số ít nên đi với “is”, động từ “come” bỏ e thêm -ing thành “is coming”."
+      },
+      {
+        "id": "l3-q2",
+        "type": "multiple-choice",
+        "promptVi": "Chọn đáp án đúng cho ngữ cảnh công sở sau:",
+        "questionEn": "They ___ a meeting in Room 202 at the moment.",
+        "options": ["have", "is having", "are having", "having"],
+        "correctAnswer": "are having",
+        "explanationVi": "“at the moment” là dấu hiệu Hiện tại tiếp diễn và chủ ngữ số nhiều “They” đi với “are”. Ở đây “have a meeting” mang nghĩa hành động “đang họp” nên chia “are having”."
+      },
+      {
+        "id": "l3-q3",
+        "type": "multiple-choice",
+        "promptVi": "Chọn câu ĐÚNG ngữ pháp cho nghĩa “Bây giờ tôi biết câu trả lời rồi.” (chú ý động từ trạng thái)",
+        "questionEn": "Bây giờ tôi biết câu trả lời rồi.",
+        "options": [
+          "I am knowing the answer now.",
+          "I know the answer now.",
+          "I knowing the answer now.",
+          "I am know the answer now."
+        ],
+        "correctAnswer": "I know the answer now.",
+        "explanationVi": "“know” (biết) là động từ chỉ trạng thái nhận thức, KHÔNG chia ở dạng tiếp diễn (V-ing). Dù có “now”, ta vẫn dùng Hiện tại đơn: “I know the answer now.”"
+      },
+      {
+        "id": "l3-q4",
+        "type": "fill-blank",
+        "promptVi": "Chia động từ “write” ở Thì Hiện tại tiếp diễn vào chỗ trống:",
+        "questionEn": "She ___ an email to the customer right now.",
+        "hintVi": "Gợi ý: nhớ đủ to be (is) + V-ing, và bỏ chữ e cuối của “write”",
+        "correctAnswer": "is writing",
+        "acceptedAnswers": ["is writing", "'s writing"],
+        "explanationVi": "Chủ ngữ “She” đi với “is”; động từ “write” kết thúc bằng -e nên bỏ e rồi thêm -ing → “is writing”."
+      },
+      {
+        "id": "l3-q5",
+        "type": "fill-blank",
+        "promptVi": "Điền dạng phủ định của to be cho nghĩa “Hôm nay chúng tôi không làm việc vì là ngày lễ.”",
+        "questionEn": "We ___ working today because it is a holiday.",
+        "hintVi": "Gợi ý: điền aren't hoặc are not",
+        "correctAnswer": "aren't",
+        "acceptedAnswers": ["aren't", "are not"],
+        "explanationVi": "Chủ ngữ “We” đi với “are”; câu phủ định ở Hiện tại tiếp diễn chỉ cần thêm not sau to be → “aren't” (hoặc “are not”)."
+      },
+      {
+        "id": "l3-q6",
+        "type": "word-order",
+        "promptVi": "Ghép các mảnh từ thành câu đúng cho nghĩa “Anh ấy đang đọc bản báo cáo ngay lúc này.”",
+        "questionEn": "Anh ấy đang đọc bản báo cáo ngay lúc này.",
+        "options": ["reading", "the report", "He", "is", "now"],
+        "correctAnswer": "He is reading the report now.",
+        "explanationVi": "Trật tự chuẩn của câu khẳng định: He (S) + is (Aux) + reading (V-ing) + the report (O) + now (Adv)."
+      },
+      {
+        "id": "l3-q7",
+        "type": "word-order",
+        "promptVi": "Ghép các mảnh từ thành câu hỏi đúng cho nghĩa “Bạn có đang chờ xe buýt không?”",
+        "questionEn": "Bạn có đang chờ xe buýt không?",
+        "options": ["waiting", "you", "for the bus", "Are"],
+        "correctAnswer": "Are you waiting for the bus?",
+        "explanationVi": "Công thức câu hỏi Hiện tại tiếp diễn: Are + S (you) + V-ing (waiting) + for the bus?"
+      }
+    ]
+  },
+  {
+    "id": "past-simple",
+    "order": 4,
+    "titleVi": "Thì Quá khứ đơn (Past Simple)",
+    "titleEn": "Past Simple Tense",
+    "summaryVi": "Kể lại sự việc đã xảy ra và chấm dứt hẳn trong quá khứ. Nắm gọn cách dùng was/were, quy tắc thêm -ed và bảng 15 động từ bất quy tắc gặp nhiều nhất.",
+    "estimatedMinutes": 12,
+    "timelineType": "past-simple",
+    "timelineLabel": "Hành động đã xảy ra tại một mốc thời gian xác định trong quá khứ và kết thúc hoàn toàn, tách rời khỏi hiện tại.",
+    "formula": "(+) S + V2/V-ed (hoặc was/were)   |   (-) S + didn't + V   |   (?) Did + S + V?",
+    "formulaRows": [
+      {
+        "labelVi": "Với động từ to be (was / were)",
+        "formula": "I / He / She / It + was   ·   You / We / They + were",
+        "noteVi": "Phủ định thêm not: wasn't / weren't. Nghi vấn đảo Was / Were lên đầu câu (KHÔNG mượn did). Ví dụ: The office was quiet yesterday. / Were you busy?"
+      },
+      {
+        "labelVi": "Động từ thường · Khẳng định (+)",
+        "formula": "S + V-ed (có quy tắc) hoặc V2 (bất quy tắc)",
+        "noteVi": "Rất tiện: MỌI chủ ngữ (I, You, We, They, He, She, It) đều chia GIỐNG NHAU. Ví dụ: I worked · She worked · They sent."
+      },
+      {
+        "labelVi": "Động từ thường · Phủ định (-)",
+        "formula": "S + did not (didn't) + V nguyên mẫu",
+        "noteVi": "Dùng chung didn't cho mọi chủ ngữ. Động từ chính sau didn't PHẢI quay về nguyên mẫu (didn't go — KHÔNG viết didn't went)."
+      },
+      {
+        "labelVi": "Động từ thường · Nghi vấn (?)",
+        "formula": "Did + S + V nguyên mẫu?",
+        "noteVi": "Đảo Did lên đầu câu, động từ chính giữ nguyên mẫu. Trả lời ngắn: Yes, I did / No, I didn't."
+      },
+      {
+        "labelVi": "Quy tắc thêm đuôi -ed",
+        "formula": "tận cùng -e → +d   ·   phụ âm + y → ied   ·   1 nguyên âm + 1 phụ âm → gấp đôi",
+        "noteVi": "arrive → arrived, live → lived (+d); study → studied, reply → replied (y → ied); stop → stopped, plan → planned (gấp đôi phụ âm); còn lại thêm -ed (work → worked, finish → finished)."
+      },
+      {
+        "labelVi": "Bảng 15 động từ bất quy tắc · Nhóm 1 (V1 → V2)",
+        "formula": "be → was/were  ·  go → went  ·  do → did  ·  have → had  ·  make → made  ·  get → got  ·  take → took  ·  see → saw",
+        "noteVi": "Nghĩa nhanh: là/ở · đi · làm · có · tạo ra · nhận/lấy · cầm/mất (thời gian) · nhìn thấy."
+      },
+      {
+        "labelVi": "Bảng 15 động từ bất quy tắc · Nhóm 2 (V1 → V2)",
+        "formula": "come → came  ·  give → gave  ·  buy → bought  ·  send → sent  ·  write → wrote  ·  meet → met  ·  pay → paid",
+        "noteVi": "Nghĩa nhanh: đến · đưa/tặng · mua · gửi · viết · gặp · thanh toán. (Lưu ý phân biệt: “work” là động từ có quy tắc → worked, còn “pay” bất quy tắc → paid.)"
+      }
+    ],
+    "signalWords": [
+      "yesterday",
+      "last night / week / month",
+      "two days ago",
+      "in 2023",
+      "this morning (đã qua)",
+      "when I was young"
+    ],
+    "explanationVi": [
+      "Dùng Thì Quá khứ đơn để kể lại sự việc ĐÃ XẢY RA và KẾT THÚC HẲN trong quá khứ, thường đi kèm mốc thời gian cụ thể như hôm qua (yesterday), tuần trước (last week), cách đây 2 ngày (two days ago).",
+      "Với động từ thường, bạn chia động từ theo 2 nhóm: có quy tắc (thêm đuôi -ed như worked, finished) và bất quy tắc (dùng cột V2 như went, sent, met, paid). Điểm dễ nhớ là mọi chủ ngữ đều dùng chung 1 dạng duy nhất.",
+      "Với động từ to be, ta KHÔNG dùng did/didn't mà chia trực tiếp thành was (cho I, He, She, It, danh từ số ít) và were (cho You, We, They, danh từ số nhiều)."
+    ],
+    "tipsVi": [
+      {
+        "titleVi": "Đã dùng “did / didn't” thì động từ PHẢI về nguyên mẫu",
+        "contentVi": "Lỗi người Việt hay gặp nhất: “I didn't went” hoặc “Did you sent the file?”. Vì chữ “did” đã mang nghĩa quá khứ rồi, động từ sau nó phải trở về nguyên mẫu: “I didn't go”, “Did you send the file?”."
+      },
+      {
+        "titleVi": "Không bao giờ ghép “did” với “was / were”",
+        "contentVi": "Sai: “Did you were at the office yesterday?” hay “I didn't was late.” — Đúng: “Were you at the office yesterday?” và “I wasn't late.”"
+      },
+      {
+        "titleVi": "Nhìn thấy yesterday / last ... / ... ago → chọn ngay Quá khứ đơn",
+        "contentVi": "Trong cả giao tiếp lẫn đề TOEIC, hễ câu có mốc thời gian quá khứ đã khép lại (yesterday, last Monday, 3 days ago, in 2022), đáp án gần như chắc chắn là Quá khứ đơn."
+      }
+    ],
+    "examples": [
+      {
+        "labelVi": "Động từ có quy tắc (+ed)",
+        "sentence": "I finished the report yesterday.",
+        "meaningVi": "Tôi đã hoàn thành bản báo cáo ngày hôm qua.",
+        "segments": [
+          { "text": "I", "role": "subject", "noteVi": "Chủ ngữ" },
+          { "text": "finished", "role": "verb", "noteVi": "finish + ed (có quy tắc)" },
+          { "text": "the report", "role": "object", "noteVi": "Tân ngữ" },
+          { "text": "yesterday.", "role": "adverbial", "noteVi": "Mốc quá khứ rõ ràng" }
+        ]
+      },
+      {
+        "labelVi": "Động từ bất quy tắc (V2)",
+        "sentence": "She sent the invoice last Monday.",
+        "meaningVi": "Cô ấy đã gửi hóa đơn vào thứ Hai tuần trước.",
+        "segments": [
+          { "text": "She", "role": "subject", "noteVi": "Chủ ngữ" },
+          { "text": "sent", "role": "verb", "noteVi": "send → sent (V2 bất quy tắc)" },
+          { "text": "the invoice", "role": "object", "noteVi": "Tân ngữ" },
+          { "text": "last Monday.", "role": "adverbial", "noteVi": "Dấu hiệu Quá khứ đơn" }
+        ]
+      },
+      {
+        "labelVi": "Động từ to be (was / were)",
+        "sentence": "The office was very quiet yesterday.",
+        "meaningVi": "Văn phòng ngày hôm qua rất yên tĩnh.",
+        "segments": [
+          { "text": "The office", "role": "subject", "noteVi": "Số ít → đi với was" },
+          { "text": "was", "role": "verb", "noteVi": "to be ở quá khứ" },
+          { "text": "very quiet", "role": "complement", "noteVi": "Bổ ngữ tính từ" },
+          { "text": "yesterday.", "role": "adverbial", "noteVi": "Trạng ngữ thời gian" }
+        ]
+      },
+      {
+        "labelVi": "Phủ định (-) với did not",
+        "sentence": "We did not meet the client last week.",
+        "meaningVi": "Tuần trước chúng tôi đã không gặp khách hàng.",
+        "segments": [
+          { "text": "We", "role": "subject", "noteVi": "Chủ ngữ" },
+          { "text": "did not", "role": "auxiliary", "noteVi": "Trợ động từ phủ định (didn't)" },
+          { "text": "meet", "role": "verb", "noteVi": "Nguyên mẫu (không dùng met)" },
+          { "text": "the client", "role": "object", "noteVi": "Tân ngữ" },
+          { "text": "last week.", "role": "adverbial", "noteVi": "Mốc quá khứ" }
+        ]
+      },
+      {
+        "labelVi": "Nghi vấn (?) với Did",
+        "sentence": "Did you pay the electricity bill?",
+        "meaningVi": "Bạn đã thanh toán hóa đơn tiền điện chưa?",
+        "segments": [
+          { "text": "Did", "role": "auxiliary", "noteVi": "Đảo Did lên đầu câu" },
+          { "text": "you", "role": "subject", "noteVi": "Chủ ngữ" },
+          { "text": "pay", "role": "verb", "noteVi": "Nguyên mẫu (không dùng paid)" },
+          { "text": "the electricity bill?", "role": "object", "noteVi": "Tân ngữ" }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "l4-q1",
+        "type": "multiple-choice",
+        "promptVi": "Chọn dạng quá khứ đúng của động từ “go”:",
+        "questionEn": "She ___ to the office by bus yesterday.",
+        "options": ["go", "goes", "went", "going"],
+        "correctAnswer": "went",
+        "explanationVi": "Có dấu hiệu “yesterday” → chia Quá khứ đơn. Động từ bất quy tắc “go” có dạng V2 là “went”."
+      },
+      {
+        "id": "l4-q2",
+        "type": "multiple-choice",
+        "promptVi": "Chọn động từ to be ở quá khứ phù hợp với chủ ngữ “They”:",
+        "questionEn": "They ___ very tired after the long meeting.",
+        "options": ["was", "were", "did", "are"],
+        "correctAnswer": "were",
+        "explanationVi": "Chủ ngữ số nhiều “They” đi với động từ to be quá khứ “were” trước tính từ “very tired”."
+      },
+      {
+        "id": "l4-q3",
+        "type": "multiple-choice",
+        "promptVi": "Chọn câu phủ định ĐÚNG ngữ pháp cho nghĩa “Tôi đã không mua chiếc laptop đó.”",
+        "questionEn": "Tôi đã không mua chiếc laptop đó.",
+        "options": [
+          "I didn't bought that laptop.",
+          "I didn't buy that laptop.",
+          "I wasn't buy that laptop.",
+          "I not bought that laptop."
+        ],
+        "correctAnswer": "I didn't buy that laptop.",
+        "explanationVi": "Ở câu phủ định Quá khứ đơn với động từ thường, ta dùng “didn't” và đưa động từ chính về nguyên mẫu “buy” (không dùng “bought”)."
+      },
+      {
+        "id": "l4-q4",
+        "type": "multiple-choice",
+        "promptVi": "Chọn trợ động từ phù hợp cho câu hỏi quá khứ sau:",
+        "questionEn": "___ Minh write that email last night?",
+        "options": ["Do", "Does", "Did", "Was"],
+        "correctAnswer": "Did",
+        "explanationVi": "Có mốc thời gian “last night” và động từ thường nguyên mẫu “write”, nên ta mượn trợ động từ quá khứ “Did” ở đầu câu."
+      },
+      {
+        "id": "l4-q5",
+        "type": "fill-blank",
+        "promptVi": "Chia động từ bất quy tắc “meet” ở Thì Quá khứ đơn:",
+        "questionEn": "We ___ the new manager two days ago.",
+        "hintVi": "Gợi ý: xem bảng 15 động từ bất quy tắc (meet → ?)",
+        "correctAnswer": "met",
+        "explanationVi": "“two days ago” là dấu hiệu Quá khứ đơn. Động từ bất quy tắc “meet” chuyển sang V2 là “met”."
+      },
+      {
+        "id": "l4-q6",
+        "type": "fill-blank",
+        "promptVi": "Điền trợ động từ phủ định đúng cho nghĩa “Hôm qua anh ấy đã không đi làm vì bị ốm.”",
+        "questionEn": "He ___ go to work yesterday because he was sick.",
+        "hintVi": "Gợi ý: điền didn't hoặc did not",
+        "correctAnswer": "didn't",
+        "acceptedAnswers": ["didn't", "did not"],
+        "explanationVi": "Câu có “yesterday” và động từ thường “go” đang ở nguyên mẫu, nên điền trợ động từ phủ định quá khứ “didn't” (hoặc “did not”)."
+      },
+      {
+        "id": "l4-q7",
+        "type": "word-order",
+        "promptVi": "Ghép các mảnh từ thành câu đúng cho nghĩa “Cô ấy đã gửi bản báo cáo sáng nay.”",
+        "questionEn": "Cô ấy đã gửi bản báo cáo sáng nay.",
+        "options": ["the report", "sent", "She", "this morning"],
+        "correctAnswer": "She sent the report this morning.",
+        "explanationVi": "Trật tự chuẩn: She (S) + sent (V2) + the report (O) + this morning (Adv thời gian)."
+      },
+      {
+        "id": "l4-q8",
+        "type": "word-order",
+        "promptVi": "Ghép các mảnh từ thành câu hỏi đúng cho nghĩa “Bạn có làm việc cuối tuần trước không?”",
+        "questionEn": "Bạn có làm việc cuối tuần trước không?",
+        "options": ["last weekend", "Did", "work", "you"],
+        "correctAnswer": "Did you work last weekend?",
+        "explanationVi": "Công thức câu hỏi Quá khứ đơn: Did + S (you) + V nguyên mẫu (work) + last weekend?"
+      }
+    ]
+  },
+  {
+    "id": "present-perfect",
+    "order": 5,
+    "titleVi": "Thì Hiện tại hoàn thành (Present Perfect)",
+    "titleEn": "Present Perfect Tense",
+    "summaryVi": "Kết nối quá khứ với hiện tại: hành động kéo dài tới bây giờ hoặc vừa xong còn kết quả ở hiện tại. Phân biệt rõ since/for và hết nhầm với Quá khứ đơn.",
+    "estimatedMinutes": 12,
+    "timelineType": "present-perfect",
+    "timelineLabel": "Hành động bắt đầu trong quá khứ rồi kéo dài tới hiện tại, hoặc vừa hoàn tất và để lại kết quả ngay lúc này.",
+    "formula": "(+) S + have/has + V3/V-ed   |   (-) S + haven't/hasn't + V3/V-ed   |   (?) Have/Has + S + V3/V-ed?",
+    "formulaRows": [
+      {
+        "labelVi": "Khẳng định (+)",
+        "formula": "I / You / We / They + have + V3/V-ed   ·   He / She / It + has + V3/V-ed",
+        "noteVi": "Viết tắt tự nhiên: I've, We've, He's, She's. V3 là quá khứ phân từ (cột 3): work → worked, send → sent, write → written, see → seen, go → gone, be → been."
+      },
+      {
+        "labelVi": "Phủ định (-)",
+        "formula": "S + have not (haven't) / has not (hasn't) + V3/V-ed",
+        "noteVi": "Rất hay đi cùng “yet” (chưa) ở cuối câu: I haven't finished the report yet."
+      },
+      {
+        "labelVi": "Nghi vấn (?)",
+        "formula": "Have / Has + S + V3/V-ed?",
+        "noteVi": "Thường dùng với “ever” (đã từng chưa) hoặc “yet” (đã xong chưa). Trả lời ngắn: Yes, I have / No, I haven't."
+      },
+      {
+        "labelVi": "Phân biệt nhanh SINCE vs FOR",
+        "formula": "since + MỐC thời gian bắt đầu   ·   for + KHOẢNG thời gian kéo dài",
+        "noteVi": "since = từ khi nào (since 2021, since Monday, since 9 AM). for = được bao lâu (for three years, for two weeks, for 30 minutes)."
+      },
+      {
+        "labelVi": "So sánh Hiện tại hoàn thành vs Quá khứ đơn",
+        "formula": "Present Perfect: còn nối tới hiện tại / không nêu mốc cụ thể   ·   Past Simple: đã chấm dứt hẳn + có mốc thời gian",
+        "noteVi": "So sánh: “I have worked here for 3 years.” (vẫn đang làm ở đây) KHÁC với “I worked there in 2022.” (đã nghỉ, mốc 2022 kết thúc rồi). Hoặc: “She has sent the email.” (nhấn mạnh kết quả: giờ đã có email) vs “She sent the email yesterday.” (kể lại mốc hôm qua)."
+      }
+    ],
+    "signalWords": [
+      "since + mốc thời gian",
+      "for + khoảng thời gian",
+      "already",
+      "just",
+      "yet",
+      "ever",
+      "never",
+      "recently",
+      "so far"
+    ],
+    "explanationVi": [
+      "Hãy tưởng tượng Thì Hiện tại hoàn thành như một cây cầu nối Quá khứ với Hiện tại. Ta dùng thì này cho hành động BẮT ĐẦU TRONG QUÁ KHỨ và VẪN TIẾP DIỄN ĐẾN BÂY GIỜ (Ví dụ: Tôi đã làm ở công ty này được 3 năm — và hiện giờ vẫn đang làm).",
+      "Thì này còn dùng cho trải nghiệm tính đến lúc nói (đã từng / chưa từng làm gì) hoặc việc VỪA MỚI XONG và kết quả vẫn thấy rõ ở hiện tại (Chúng tôi vừa gửi tệp xong → bây giờ bạn mở hộp thư là thấy ngay).",
+      "Chìa khóa để hết nhầm với Quá khứ đơn: Hiện tại hoàn thành KHÔNG đi cùng mốc thời gian quá khứ đã chấm dứt như yesterday, last week, two days ago, in 2020. Hễ có mốc quá khứ cụ thể, hãy dùng Quá khứ đơn!"
+    ],
+    "tipsVi": [
+      {
+        "titleVi": "Mẹo nhớ since / for trong 1 giây",
+        "contentVi": "Chữ S trong Since = Start (điểm bắt đầu: since 2020, since May). Còn For luôn đi với khoảng đếm được độ dài (for 2 hours, for 5 years, for a long time)."
+      },
+      {
+        "titleVi": "Không dùng Hiện tại hoàn thành với yesterday / last week / ago",
+        "contentVi": "Sai: “I have met him yesterday.” — Đúng: “I met him yesterday.” (có yesterday → Quá khứ đơn) hoặc “I have already met him.” (không nêu mốc cụ thể → Hiện tại hoàn thành)."
+      },
+      {
+        "titleVi": "Đặt đúng vị trí just / already / yet",
+        "contentVi": "“just” (vừa mới) và “already” (đã rồi) đứng GIỮA have/has và V3 (I have just finished). Riêng “yet” (chưa) đứng CUỐI câu phủ định và câu hỏi (Have you replied yet?)."
+      }
+    ],
+    "examples": [
+      {
+        "labelVi": "Kéo dài từ quá khứ tới hiện tại (for)",
+        "sentence": "I have worked at this company for three years.",
+        "meaningVi": "Tôi đã làm việc ở công ty này được ba năm (và hiện vẫn đang làm).",
+        "segments": [
+          { "text": "I", "role": "subject", "noteVi": "Chủ ngữ I → have" },
+          { "text": "have", "role": "auxiliary", "noteVi": "Trợ động từ hoàn thành" },
+          { "text": "worked", "role": "verb", "noteVi": "V-ed (cột 3)" },
+          { "text": "at this company", "role": "adverbial", "noteVi": "Nơi chốn" },
+          { "text": "for three years.", "role": "adverbial", "noteVi": "for + khoảng thời gian" }
+        ]
+      },
+      {
+        "labelVi": "Kéo dài từ một mốc quá khứ (since)",
+        "sentence": "She has lived in Ho Chi Minh City since 2021.",
+        "meaningVi": "Cô ấy đã sống ở TP. Hồ Chí Minh từ năm 2021.",
+        "segments": [
+          { "text": "She", "role": "subject", "noteVi": "Ngôi thứ 3 số ít → has" },
+          { "text": "has", "role": "auxiliary", "noteVi": "Trợ động từ hoàn thành" },
+          { "text": "lived", "role": "verb", "noteVi": "live → lived (V3)" },
+          { "text": "in Ho Chi Minh City", "role": "adverbial", "noteVi": "Nơi chốn" },
+          { "text": "since 2021.", "role": "adverbial", "noteVi": "since + mốc bắt đầu" }
+        ]
+      },
+      {
+        "labelVi": "Vừa mới xong, còn kết quả ở hiện tại (just)",
+        "sentence": "We have just sent the final file.",
+        "meaningVi": "Chúng tôi vừa mới gửi tệp cuối cùng xong.",
+        "segments": [
+          { "text": "We", "role": "subject", "noteVi": "Số nhiều → have" },
+          { "text": "have", "role": "auxiliary", "noteVi": "Trợ động từ" },
+          { "text": "just", "role": "adverbial", "noteVi": "“vừa mới” đứng giữa" },
+          { "text": "sent", "role": "verb", "noteVi": "send → sent (V3)" },
+          { "text": "the final file.", "role": "object", "noteVi": "Tân ngữ" }
+        ]
+      },
+      {
+        "labelVi": "Phủ định (-) với has not ... yet",
+        "sentence": "He has not finished the weekly report yet.",
+        "meaningVi": "Anh ấy vẫn chưa làm xong báo cáo tuần.",
+        "segments": [
+          { "text": "He", "role": "subject", "noteVi": "Ngôi thứ 3 số ít" },
+          { "text": "has not", "role": "auxiliary", "noteVi": "Phủ định (viết tắt: hasn't)" },
+          { "text": "finished", "role": "verb", "noteVi": "V3/V-ed" },
+          { "text": "the weekly report", "role": "object", "noteVi": "Tân ngữ" },
+          { "text": "yet.", "role": "adverbial", "noteVi": "“chưa” đứng cuối câu" }
+        ]
+      },
+      {
+        "labelVi": "Nghi vấn (?) · Hỏi trải nghiệm (ever)",
+        "sentence": "Have you ever visited our branch in Hanoi?",
+        "meaningVi": "Bạn đã từng ghé chi nhánh của chúng tôi ở Hà Nội bao giờ chưa?",
+        "segments": [
+          { "text": "Have", "role": "auxiliary", "noteVi": "Đảo Have lên đầu câu" },
+          { "text": "you", "role": "subject", "noteVi": "Chủ ngữ" },
+          { "text": "ever", "role": "adverbial", "noteVi": "“đã từng” trong câu hỏi" },
+          { "text": "visited", "role": "verb", "noteVi": "V3/V-ed" },
+          { "text": "our branch in Hanoi?", "role": "object", "noteVi": "Tân ngữ" }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "l5-q1",
+        "type": "multiple-choice",
+        "promptVi": "Chọn dạng động từ đúng cho hành động bắt đầu từ quá khứ và kéo tới hiện tại:",
+        "questionEn": "She ___ in this department for five years.",
+        "options": ["worked", "has worked", "have worked", "is working"],
+        "correctAnswer": "has worked",
+        "explanationVi": "Cụm “for five years” (được 5 năm) là dấu hiệu kinh điển của Hiện tại hoàn thành. Chủ ngữ “She” (số ít) đi với “has worked”."
+      },
+      {
+        "id": "l5-q2",
+        "type": "multiple-choice",
+        "promptVi": "Chọn “since” hay “for” trước mốc thời gian “2020”:",
+        "questionEn": "We have known each other ___ 2020.",
+        "options": ["for", "since", "ago", "in"],
+        "correctAnswer": "since",
+        "explanationVi": "“2020” là một MỐC thời gian bắt đầu (không phải khoảng đếm độ dài), nên phải dùng “since 2020”."
+      },
+      {
+        "id": "l5-q3",
+        "type": "multiple-choice",
+        "promptVi": "Phân biệt Hiện tại hoàn thành & Quá khứ đơn — Chọn câu ĐÚNG cho nghĩa “Hôm qua tôi đã gửi báo cáo cho sếp.”",
+        "questionEn": "Hôm qua tôi đã gửi báo cáo cho sếp.",
+        "options": [
+          "I have sent the report to my boss yesterday.",
+          "I sent the report to my boss yesterday.",
+          "I has sent the report to my boss yesterday.",
+          "I send the report to my boss yesterday."
+        ],
+        "correctAnswer": "I sent the report to my boss yesterday.",
+        "explanationVi": "Câu có mốc quá khứ đã kết thúc rõ ràng là “yesterday”, nên BẮT BUỘC chia Quá khứ đơn (“sent”), không dùng Hiện tại hoàn thành (“have sent”)."
+      },
+      {
+        "id": "l5-q4",
+        "type": "multiple-choice",
+        "promptVi": "Chọn đáp án đúng cho câu phủ định có “yet” ở cuối câu:",
+        "questionEn": "I ___ the contract yet, so please wait a moment.",
+        "options": ["haven't read", "didn't read", "hasn't read", "don't read"],
+        "correctAnswer": "haven't read",
+        "explanationVi": "“yet” (vẫn chưa — tính đến hiện tại) đi với Thì Hiện tại hoàn thành phủ định. Chủ ngữ “I” dùng “haven't read”."
+      },
+      {
+        "id": "l5-q5",
+        "type": "fill-blank",
+        "promptVi": "Điền “since” hoặc “for” vào chỗ trống cho đúng:",
+        "questionEn": "Minh has studied English ___ two years.",
+        "hintVi": "Gợi ý: “two years” là KHOẢNG thời gian hay MỐC thời gian?",
+        "correctAnswer": "for",
+        "explanationVi": "“two years” (hai năm) là một KHOẢNG thời gian kéo dài, nên ta dùng “for”."
+      },
+      {
+        "id": "l5-q6",
+        "type": "fill-blank",
+        "promptVi": "Điền trợ động từ “have” hoặc “has” phù hợp với chủ ngữ:",
+        "questionEn": "They ___ already finished the project.",
+        "hintVi": "Gợi ý: chủ ngữ số nhiều “They” đi với have hay has?",
+        "correctAnswer": "have",
+        "explanationVi": "Nhóm chủ ngữ số nhiều (I / You / We / They) luôn đi với trợ động từ “have” trong Thì Hiện tại hoàn thành."
+      },
+      {
+        "id": "l5-q7",
+        "type": "word-order",
+        "promptVi": "Ghép các mảnh từ thành câu đúng cho nghĩa “Tôi vừa mới hoàn thành bài kiểm tra.”",
+        "questionEn": "Tôi vừa mới hoàn thành bài kiểm tra.",
+        "options": ["finished", "just", "the test", "I", "have"],
+        "correctAnswer": "I have just finished the test.",
+        "explanationVi": "Trạng từ “just” (vừa mới) đặt giữa “have” và V3 “finished”: I + have + just + finished + the test."
+      },
+      {
+        "id": "l5-q8",
+        "type": "word-order",
+        "promptVi": "Ghép các mảnh từ thành câu hỏi đúng cho nghĩa “Bạn đã gửi email chưa?”",
+        "questionEn": "Bạn đã gửi email chưa?",
+        "options": ["sent", "yet", "Have", "you", "the email"],
+        "correctAnswer": "Have you sent the email yet?",
+        "explanationVi": "Công thức câu hỏi: Have + S (you) + V3 (sent) + O (the email) + yet (đứng cuối câu)?"
+      }
+    ]
+  },
+  {
+    "id": "future-simple",
+    "order": 6,
+    "titleVi": "Thì Tương lai đơn (Future Simple — will)",
+    "titleEn": "Future Simple Tense (will)",
+    "summaryVi": "Dùng will cho quyết định ngay lúc nói, lời hứa, đề nghị giúp đỡ và dự đoán cá nhân. Công thức siêu gọn vì dùng chung cho mọi chủ ngữ.",
+    "estimatedMinutes": 8,
+    "timelineType": "future-simple",
+    "timelineLabel": "Quyết định nảy ra ngay tại thời điểm nói, lời hứa hoặc dự đoán về một việc sẽ xảy ra trong tương lai.",
+    "formula": "(+) S + will + V   |   (-) S + will not (won't) + V   |   (?) Will + S + V?",
+    "formulaRows": [
+      {
+        "labelVi": "Khẳng định (+)",
+        "formula": "S + will ('ll) + V nguyên mẫu",
+        "noteVi": "Dùng chung will cho MỌI chủ ngữ (I, You, We, They, He, She, It). Viết tắt tự nhiên: I'll, We'll, She'll, They'll. Động từ sau will luôn nguyên mẫu."
+      },
+      {
+        "labelVi": "Phủ định (-)",
+        "formula": "S + will not (won't) + V nguyên mẫu",
+        "noteVi": "Chú ý viết tắt đặc biệt: will not = won't (KHÔNG viết willn't). Ví dụ: I won't be late again."
+      },
+      {
+        "labelVi": "Nghi vấn (?)",
+        "formula": "Will + S + V nguyên mẫu?",
+        "noteVi": "Đảo Will lên đầu câu để hỏi về tương lai hoặc nhờ vả lịch sự (Will you help me?). Trả lời ngắn: Yes, I will / No, I won't."
+      }
+    ],
+    "signalWords": [
+      "tomorrow",
+      "next week / month / year",
+      "soon",
+      "in two days",
+      "I think ...",
+      "maybe / probably",
+      "I promise"
+    ],
+    "explanationVi": [
+      "Dùng Thì Tương lai đơn (will) khi bạn ĐƯA RA QUYẾT ĐỊNH NGAY LÚC ĐANG NÓI (chưa lên kế hoạch từ trước). Ví dụ: nghe chuông điện thoại reo, bạn nói ngay: “I will answer it.” (Để tôi nghe máy cho.)",
+      "“will” cũng là lựa chọn chuẩn cho LỜI HỨA, đề nghị giúp đỡ trong công việc (“I will send you the report tomorrow”) và DỰ ĐOÁN THEO CẢM NHẬN CÁ NHÂN không có bằng chứng cụ thể trước mắt (thường đi với I think, maybe, probably).",
+      "Ưu điểm lớn nhất của thì này là rất dễ chia: mọi chủ ngữ đều dùng chung “will”, và động từ theo sau luôn ở dạng nguyên mẫu thuần (will go, will be, will send)."
+    ],
+    "tipsVi": [
+      {
+        "titleVi": "Không thêm “to” hay “-s/-es” sau will",
+        "contentVi": "Sai: “She will to join the call” hoặc “He will sends the file.” — Đúng: “She will join the call” và “He will send the file.” Sau will luôn là V nguyên mẫu."
+      },
+      {
+        "titleVi": "Viết tắt phủ định là “won't”, đừng nhầm với “want”",
+        "contentVi": "“won't” là viết tắt của “will not” (sẽ không), khác hẳn động từ “want” (muốn). Ví dụ: “I won't forget” = Tôi sẽ không quên."
+      },
+      {
+        "titleVi": "Đừng quên “be” trước tính từ sau will",
+        "contentVi": "Sai: “He won't late.” — Đúng: “He won't be late.” Vì “late” là tính từ nên sau will/won't phải có động từ nguyên mẫu “be”."
+      }
+    ],
+    "examples": [
+      {
+        "labelVi": "Quyết định ngay tại lúc nói",
+        "sentence": "I will answer the phone right now.",
+        "meaningVi": "Để tôi nghe điện thoại ngay bây giờ.",
+        "segments": [
+          { "text": "I", "role": "subject", "noteVi": "Chủ ngữ" },
+          { "text": "will", "role": "auxiliary", "noteVi": "Quyết định ngay lúc nói" },
+          { "text": "answer", "role": "verb", "noteVi": "Động từ nguyên mẫu" },
+          { "text": "the phone", "role": "object", "noteVi": "Tân ngữ" },
+          { "text": "right now.", "role": "adverbial", "noteVi": "Thời điểm tức thì" }
+        ]
+      },
+      {
+        "labelVi": "Lời hứa trong công việc",
+        "sentence": "She will send the updated price list tomorrow.",
+        "meaningVi": "Cô ấy sẽ gửi bảng giá cập nhật vào ngày mai.",
+        "segments": [
+          { "text": "She", "role": "subject", "noteVi": "Ngôi thứ 3 số ít vẫn dùng will" },
+          { "text": "will", "role": "auxiliary", "noteVi": "Trợ động từ tương lai" },
+          { "text": "send", "role": "verb", "noteVi": "Nguyên mẫu (không thêm s)" },
+          { "text": "the updated price list", "role": "object", "noteVi": "Tân ngữ (Cụm danh từ)" },
+          { "text": "tomorrow.", "role": "adverbial", "noteVi": "Dấu hiệu tương lai" }
+        ]
+      },
+      {
+        "labelVi": "Dự đoán cá nhân (probably)",
+        "sentence": "The team will probably finish the task soon.",
+        "meaningVi": "Nhóm có lẽ sẽ hoàn thành nhiệm vụ sớm thôi.",
+        "segments": [
+          { "text": "The team", "role": "subject", "noteVi": "Chủ ngữ" },
+          { "text": "will", "role": "auxiliary", "noteVi": "Dự đoán cá nhân" },
+          { "text": "probably", "role": "adverbial", "noteVi": "“có lẽ” đứng sau will" },
+          { "text": "finish", "role": "verb", "noteVi": "Động từ nguyên mẫu" },
+          { "text": "the task", "role": "object", "noteVi": "Tân ngữ" },
+          { "text": "soon.", "role": "adverbial", "noteVi": "Thời gian tương lai" }
+        ]
+      },
+      {
+        "labelVi": "Phủ định (-) với will not",
+        "sentence": "We will not miss the deadline next week.",
+        "meaningVi": "Chúng tôi sẽ không trễ hạn vào tuần tới đâu.",
+        "segments": [
+          { "text": "We", "role": "subject", "noteVi": "Chủ ngữ" },
+          { "text": "will not", "role": "auxiliary", "noteVi": "Phủ định (viết tắt: won't)" },
+          { "text": "miss", "role": "verb", "noteVi": "Nguyên mẫu" },
+          { "text": "the deadline", "role": "object", "noteVi": "Tân ngữ" },
+          { "text": "next week.", "role": "adverbial", "noteVi": "Dấu hiệu tương lai" }
+        ]
+      },
+      {
+        "labelVi": "Nghi vấn (?) · Nhờ vả lịch sự",
+        "sentence": "Will you check this email for me?",
+        "meaningVi": "Bạn kiểm tra giúp tôi email này nhé?",
+        "segments": [
+          { "text": "Will", "role": "auxiliary", "noteVi": "Đảo Will lên đầu câu" },
+          { "text": "you", "role": "subject", "noteVi": "Chủ ngữ" },
+          { "text": "check", "role": "verb", "noteVi": "Động từ nguyên mẫu" },
+          { "text": "this email", "role": "object", "noteVi": "Tân ngữ" },
+          { "text": "for me?", "role": "adverbial", "noteVi": "Cụm bổ nghĩa “cho tôi”" }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "l6-q1",
+        "type": "multiple-choice",
+        "promptVi": "Chọn đáp án đúng cho quyết định nảy ra ngay lúc nói:",
+        "questionEn": "“The phone is ringing.” — “Don't worry, I ___ it.”",
+        "options": ["answer", "answered", "will answer", "will to answer"],
+        "correctAnswer": "will answer",
+        "explanationVi": "Quyết định tức thì ngay khi nghe chuông reo dùng “will + V nguyên mẫu” → “will answer” (không thêm “to”)."
+      },
+      {
+        "id": "l6-q2",
+        "type": "multiple-choice",
+        "promptVi": "Chọn từ đúng cho câu dự đoán cá nhân với “I think”:",
+        "questionEn": "I think it ___ rain tomorrow afternoon.",
+        "options": ["will", "is", "does", "was"],
+        "correctAnswer": "will",
+        "explanationVi": "Cụm “I think” kết hợp với “tomorrow afternoon” diễn tả dự đoán cá nhân về tương lai, nên dùng “will” trước động từ nguyên mẫu “rain”."
+      },
+      {
+        "id": "l6-q3",
+        "type": "multiple-choice",
+        "promptVi": "Chọn câu phủ định ĐÚNG ngữ pháp cho nghĩa “Anh ấy sẽ không đến muộn đâu.”",
+        "questionEn": "Anh ấy sẽ không đến muộn đâu.",
+        "options": [
+          "He won't late.",
+          "He willn't be late.",
+          "He won't be late.",
+          "He won't is late."
+        ],
+        "correctAnswer": "He won't be late.",
+        "explanationVi": "Viết tắt của “will not” là “won't”, và trước tính từ “late” phải có động từ nguyên mẫu “be” → “He won't be late.”"
+      },
+      {
+        "id": "l6-q4",
+        "type": "fill-blank",
+        "promptVi": "Chia động từ “send” vào chỗ trống sau “will”:",
+        "questionEn": "She will ___ the contract to you tomorrow.",
+        "hintVi": "Gợi ý: động từ sau will có cần thêm -s không?",
+        "correctAnswer": "send",
+        "explanationVi": "Sau “will”, động từ luôn giữ ở dạng nguyên mẫu bất kể chủ ngữ là “She” → điền “send”."
+      },
+      {
+        "id": "l6-q5",
+        "type": "fill-blank",
+        "promptVi": "Điền trợ động từ phủ định tương lai cho lời hứa “Tôi hứa tôi sẽ không quên sinh nhật bạn.”",
+        "questionEn": "I promise I ___ forget your birthday.",
+        "hintVi": "Gợi ý: điền won't hoặc will not",
+        "correctAnswer": "won't",
+        "acceptedAnswers": ["won't", "will not"],
+        "explanationVi": "Lời hứa trong tương lai dùng “will”, dạng phủ định là “won't” (hoặc “will not”) trước động từ nguyên mẫu “forget”."
+      },
+      {
+        "id": "l6-q6",
+        "type": "word-order",
+        "promptVi": "Ghép các mảnh từ thành câu đúng cho nghĩa “Tôi sẽ gọi lại cho bạn sớm thôi.”",
+        "questionEn": "Tôi sẽ gọi lại cho bạn sớm thôi.",
+        "options": ["call", "soon", "will", "you back", "I"],
+        "correctAnswer": "I will call you back soon.",
+        "explanationVi": "Trật tự chuẩn: I (S) + will (Aux) + call (V) + you back + soon (Adv thời gian ở cuối câu)."
+      },
+      {
+        "id": "l6-q7",
+        "type": "word-order",
+        "promptVi": "Ghép các mảnh từ thành câu hỏi đúng cho nghĩa “Ngày mai bạn có tham gia cuộc họp không?”",
+        "questionEn": "Ngày mai bạn có tham gia cuộc họp không?",
+        "options": ["join", "tomorrow", "Will", "the meeting", "you"],
+        "correctAnswer": "Will you join the meeting tomorrow?",
+        "explanationVi": "Công thức câu hỏi Tương lai đơn: Will + S (you) + V nguyên mẫu (join) + O (the meeting) + tomorrow?"
+      }
+    ]
+  },
+  {
+    "id": "be-going-to",
+    "order": 7,
+    "titleVi": "Thì Tương lai gần (be going to)",
+    "titleEn": "Near Future Tense (be going to)",
+    "summaryVi": "Diễn tả kế hoạch đã dự định từ trước và dự đoán có dấu hiệu rõ ràng trước mắt. Kèm bảng so sánh nhanh will vs be going to để không bao giờ chọn nhầm.",
+    "estimatedMinutes": 10,
+    "timelineType": "be-going-to",
+    "timelineLabel": "Dự định đã được lên kế hoạch từ trước (hoặc có dấu hiệu rõ ràng ngay lúc này) và hướng thẳng tới hành động sắp diễn ra.",
+    "formula": "(+) S + am/is/are + going to + V   |   (-) S + am/is/are + not + going to + V   |   (?) Am/Is/Are + S + going to + V?",
+    "formulaRows": [
+      {
+        "labelVi": "Khẳng định (+)",
+        "formula": "I am / He-She-It is / You-We-They are + going to + V nguyên mẫu",
+        "noteVi": "Chia to be theo chủ ngữ (am / is / are), theo sau “going to” là động từ nguyên mẫu (going to take, going to open)."
+      },
+      {
+        "labelVi": "Phủ định (-)",
+        "formula": "S + am not / isn't / aren't + going to + V nguyên mẫu",
+        "noteVi": "Chỉ cần thêm not ngay sau am / is / are. Ví dụ: We aren't going to change the schedule."
+      },
+      {
+        "labelVi": "Nghi vấn (?)",
+        "formula": "Am / Is / Are + S + going to + V nguyên mẫu?",
+        "noteVi": "Đảo Am / Is / Are lên đầu câu. Trả lời ngắn: Yes, I am / No, I'm not · Yes, they are / No, they aren't."
+      },
+      {
+        "labelVi": "So sánh nhanh · WILL vs BE GOING TO (Quyết định)",
+        "formula": "will: quyết định NGAY lúc nói   ·   be going to: đã DỰ ĐỊNH từ trước",
+        "noteVi": "Ví dụ: “Oh, we have no paper left. I will buy some.” (vừa thấy hết giấy, quyết định ngay) vs “I am going to buy a new laptop this weekend.” (đã tính trước, đã chuẩn bị tiền)."
+      },
+      {
+        "labelVi": "So sánh nhanh · WILL vs BE GOING TO (Dự đoán)",
+        "formula": "will: đoán cảm tính (I think / maybe)   ·   be going to: có DẤU HIỆU rõ ràng trước mắt",
+        "noteVi": "Ví dụ: “I think our team will win.” (cảm nhận cá nhân) vs “Look at those dark clouds! It is going to rain.” (nhìn thấy mây đen rành rành ngay trước mắt)."
+      }
+    ],
+    "signalWords": [
+      "tonight",
+      "tomorrow",
+      "this weekend",
+      "next month",
+      "Look at ...!",
+      "Watch out!",
+      "already bought / planned"
+    ],
+    "explanationVi": [
+      "Dùng “be going to + V” khi bạn nói về KẾ HOẠCH hoặc DỰ ĐỊNH ĐÃ SUY NGHĨ TỪ TRƯỚC lúc nói. Trong tiếng Việt, cụm này rất gần với cách nói “dự định sẽ… / tính sẽ…”.",
+      "Ta cũng dùng “be going to + V” cho DỰ ĐOÁN CÓ CĂN CỨ RÕ RÀNG ngay trước mắt: thấy mây đen kéo kín trời → “It is going to rain soon”; thấy đồng nghiệp ôm chồng hồ sơ chênh vênh → “He is going to drop those files.”",
+      "Lưu ý quan trọng: “going to” ở đây KHÔNG mang nghĩa “đang đi tới”. Nó là cụm chỉ ý định tương lai, vì vậy phía sau BẮT BUỘC phải có động từ nguyên mẫu (V)."
+    ],
+    "tipsVi": [
+      {
+        "titleVi": "Đừng bỏ quên “am / is / are” hoặc chữ “to”",
+        "contentVi": "Lỗi hay gặp: “I going to learn English” (thiếu am) hoặc “She is going buy a printer” (thiếu to). Hãy kiểm tra đủ 3 mắt xích: am/is/are + going to + V."
+      },
+      {
+        "titleVi": "Mẹo chọn nhanh will vs be going to trong 3 giây",
+        "contentVi": "Tự hỏi 2 câu: (1) Đã lên kế hoạch trước chưa? (2) Có bằng chứng thấy rõ ngay lúc này không? Nếu CÓ → dùng “be going to”; nếu quyết định bột phát, lời hứa hay đoán cảm tính → dùng “will”."
+      },
+      {
+        "titleVi": "Phân biệt “be going to + V” với “be going to + nơi chốn”",
+        "contentVi": "“I am going to study” (Tôi dự định học — Tương lai gần vì sau to là động từ) khác với “I am going to the office” (Tôi đang đi đến văn phòng — Hiện tại tiếp diễn vì sau to là nơi chốn)."
+      }
+    ],
+    "examples": [
+      {
+        "labelVi": "Kế hoạch đã dự định từ trước",
+        "sentence": "I am going to take the TOEIC test next month.",
+        "meaningVi": "Tôi dự định sẽ thi TOEIC vào tháng tới.",
+        "segments": [
+          { "text": "I", "role": "subject", "noteVi": "Chủ ngữ I → am" },
+          { "text": "am going to", "role": "auxiliary", "noteVi": "Cụm Tương lai gần" },
+          { "text": "take", "role": "verb", "noteVi": "Động từ nguyên mẫu" },
+          { "text": "the TOEIC test", "role": "object", "noteVi": "Tân ngữ" },
+          { "text": "next month.", "role": "adverbial", "noteVi": "Mốc tương lai" }
+        ]
+      },
+      {
+        "labelVi": "Kế hoạch trong doanh nghiệp",
+        "sentence": "The company is going to open a new office in Da Nang.",
+        "meaningVi": "Công ty dự định sẽ mở một văn phòng mới ở Đà Nẵng.",
+        "segments": [
+          { "text": "The company", "role": "subject", "noteVi": "Số ít → is" },
+          { "text": "is going to", "role": "auxiliary", "noteVi": "Dự định đã lên kế hoạch" },
+          { "text": "open", "role": "verb", "noteVi": "Động từ nguyên mẫu" },
+          { "text": "a new office", "role": "object", "noteVi": "Tân ngữ" },
+          { "text": "in Da Nang.", "role": "adverbial", "noteVi": "Nơi chốn" }
+        ]
+      },
+      {
+        "labelVi": "Dự đoán có dấu hiệu rõ ràng trước mắt",
+        "sentence": "Look at those dark clouds! It is going to rain soon.",
+        "meaningVi": "Nhìn những đám mây đen kia kìa! Trời sắp mưa rồi.",
+        "segments": [
+          { "text": "Look at those dark clouds!", "role": "adverbial", "noteVi": "Bằng chứng nhìn thấy rõ" },
+          { "text": "It", "role": "subject", "noteVi": "Chủ ngữ giả cho thời tiết" },
+          { "text": "is going to", "role": "auxiliary", "noteVi": "Dự đoán có căn cứ" },
+          { "text": "rain", "role": "verb", "noteVi": "Động từ nguyên mẫu" },
+          { "text": "soon.", "role": "adverbial", "noteVi": "Thời gian sắp tới" }
+        ]
+      },
+      {
+        "labelVi": "Phủ định (-) với are not going to",
+        "sentence": "We are not going to change the schedule.",
+        "meaningVi": "Chúng tôi sẽ không thay đổi lịch trình đâu.",
+        "segments": [
+          { "text": "We", "role": "subject", "noteVi": "Số nhiều → are" },
+          { "text": "are not going to", "role": "auxiliary", "noteVi": "Phủ định (viết tắt: aren't going to)" },
+          { "text": "change", "role": "verb", "noteVi": "Động từ nguyên mẫu" },
+          { "text": "the schedule.", "role": "object", "noteVi": "Tân ngữ" }
+        ]
+      },
+      {
+        "labelVi": "Nghi vấn (?) với Are",
+        "sentence": "Are you going to visit your parents this weekend?",
+        "meaningVi": "Cuối tuần này bạn có dự định về thăm bố mẹ không?",
+        "segments": [
+          { "text": "Are", "role": "auxiliary", "noteVi": "Đảo Are lên đầu câu" },
+          { "text": "you", "role": "subject", "noteVi": "Chủ ngữ" },
+          { "text": "going to", "role": "auxiliary", "noteVi": "Cụm ý định tương lai" },
+          { "text": "visit", "role": "verb", "noteVi": "Động từ nguyên mẫu" },
+          { "text": "your parents", "role": "object", "noteVi": "Tân ngữ" },
+          { "text": "this weekend?", "role": "adverbial", "noteVi": "Thời gian tương lai gần" }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "l7-q1",
+        "type": "multiple-choice",
+        "promptVi": "Chọn đáp án đúng cho dự đoán có dấu hiệu rõ ràng trước mắt:",
+        "questionEn": "Look at the dark sky! It ___ rain soon.",
+        "options": ["will", "is going to", "going to", "are going to"],
+        "correctAnswer": "is going to",
+        "explanationVi": "“Look at the dark sky!” là bằng chứng nhìn thấy rõ ràng ngay trước mắt, và chủ ngữ “It” đi với “is” → dùng “is going to”."
+      },
+      {
+        "id": "l7-q2",
+        "type": "multiple-choice",
+        "promptVi": "Chọn đáp án đúng cho kế hoạch đã chuẩn bị sẵn (đã mua vé):",
+        "questionEn": "We have already bought the tickets. We ___ visit Hue next Friday.",
+        "options": ["will", "am going to", "is going to", "are going to"],
+        "correctAnswer": "are going to",
+        "explanationVi": "Vì đã mua vé từ trước (kế hoạch đã dự định sẵn) và chủ ngữ là “We” (số nhiều), ta chọn “are going to”."
+      },
+      {
+        "id": "l7-q3",
+        "type": "multiple-choice",
+        "promptVi": "Phân biệt will vs be going to — Chọn đáp án đúng cho quyết định nảy ra NGAY lúc nói:",
+        "questionEn": "“My coffee cup is empty.” — “Wait here, I ___ get you another one.”",
+        "options": ["will", "am going to", "is going to", "going to"],
+        "correctAnswer": "will",
+        "explanationVi": "Người nói vừa nghe thấy cốc cà phê hết mới quyết định lấy cốc khác ngay tại lúc nói (không phải kế hoạch từ trước), nên dùng “will” thay vì “be going to”."
+      },
+      {
+        "id": "l7-q4",
+        "type": "fill-blank",
+        "promptVi": "Điền động từ to be còn thiếu vào cấu trúc Tương lai gần:",
+        "questionEn": "She ___ going to start her new job next Monday.",
+        "hintVi": "Gợi ý: chủ ngữ “She” đi với am / is / are?",
+        "correctAnswer": "is",
+        "explanationVi": "Chủ ngữ ngôi thứ 3 số ít “She” đi với động từ to be “is” trong cấu trúc “is going to + V”."
+      },
+      {
+        "id": "l7-q5",
+        "type": "fill-blank",
+        "promptVi": "Điền dạng phủ định của to be cho nghĩa “Họ không dự định tham dự buổi hội thảo vì họ bận.”",
+        "questionEn": "They ___ going to attend the workshop because they are busy.",
+        "hintVi": "Gợi ý: điền aren't hoặc are not",
+        "correctAnswer": "aren't",
+        "acceptedAnswers": ["aren't", "are not"],
+        "explanationVi": "Chủ ngữ “They” đi với “are”; câu phủ định ở Tương lai gần chỉ cần thêm not sau to be → “aren't” (hoặc “are not”)."
+      },
+      {
+        "id": "l7-q6",
+        "type": "word-order",
+        "promptVi": "Ghép các mảnh từ thành câu đúng cho nghĩa “Tôi dự định sẽ học tiếng Anh tối nay.”",
+        "questionEn": "Tôi dự định sẽ học tiếng Anh tối nay.",
+        "options": ["study", "tonight", "going to", "I", "am", "English"],
+        "correctAnswer": "I am going to study English tonight.",
+        "explanationVi": "Trật tự chuẩn: I (S) + am + going to + study (V nguyên mẫu) + English (O) + tonight (Adv)."
+      },
+      {
+        "id": "l7-q7",
+        "type": "word-order",
+        "promptVi": "Ghép các mảnh từ thành câu hỏi đúng cho nghĩa “Họ có dự định mua một chiếc máy in mới không?”",
+        "questionEn": "Họ có dự định mua một chiếc máy in mới không?",
+        "options": ["buy", "going to", "they", "a new printer", "Are"],
+        "correctAnswer": "Are they going to buy a new printer?",
+        "explanationVi": "Công thức câu hỏi Tương lai gần: Are + S (they) + going to + V nguyên mẫu (buy) + O (a new printer)?"
+      }
+    ]
   }
 ]
