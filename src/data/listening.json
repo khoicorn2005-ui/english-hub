@@ -1,0 +1,550 @@
+[
+  {
+    "id": "listen-dict-workplace-intro",
+    "order": 1,
+    "mode": "dictation",
+    "title": "Chào hỏi & Giới thiệu ở nơi làm việc",
+    "titleEn": "Workplace Greetings & Introductions",
+    "level": "A1",
+    "estimatedMinutes": 3,
+    "summaryVi": "Luyện nghe 4 câu ngắn quen thuộc khi chào hỏi đồng nghiệp và giới thiệu bản thân ngày đầu đi làm.",
+    "sentences": [
+      {
+        "id": "dict-1-s1",
+        "en": "Good morning, I am the new designer.",
+        "vi": "Chào buổi sáng, tôi là nhà thiết kế mới.",
+        "ipaKeywords": [
+          {
+            "word": "morning",
+            "ipa": "/ˈmɔːr.nɪŋ/",
+            "partOfSpeech": "n",
+            "meaningVi": "buổi sáng"
+          },
+          {
+            "word": "designer",
+            "ipa": "/dɪˈzaɪ.nər/",
+            "partOfSpeech": "n",
+            "meaningVi": "nhà thiết kế"
+          }
+        ]
+      },
+      {
+        "id": "dict-1-s2",
+        "en": "Please call me Anna during the meeting.",
+        "vi": "Xin hãy gọi tôi là Anna trong buổi họp.",
+        "ipaKeywords": [
+          {
+            "word": "during",
+            "ipa": "/ˈdʊr.ɪŋ/",
+            "partOfSpeech": "prep",
+            "meaningVi": "trong suốt (một khoảng thời gian)"
+          },
+          {
+            "word": "meeting",
+            "ipa": "/ˈmiː.tɪŋ/",
+            "partOfSpeech": "n",
+            "meaningVi": "cuộc họp"
+          }
+        ]
+      },
+      {
+        "id": "dict-1-s3",
+        "en": "My desk is near the front window.",
+        "vi": "Bàn làm việc của tôi ở gần cửa sổ phía trước.",
+        "ipaKeywords": [
+          {
+            "word": "desk",
+            "ipa": "/desk/",
+            "partOfSpeech": "n",
+            "meaningVi": "bàn làm việc"
+          },
+          {
+            "word": "window",
+            "ipa": "/ˈwɪn.doʊ/",
+            "partOfSpeech": "n",
+            "meaningVi": "cửa sổ"
+          }
+        ]
+      },
+      {
+        "id": "dict-1-s4",
+        "en": "It is very nice to work with your team.",
+        "vi": "Rất vui được làm việc cùng nhóm của bạn.",
+        "ipaKeywords": [
+          {
+            "word": "work",
+            "ipa": "/wɜːrk/",
+            "partOfSpeech": "v",
+            "meaningVi": "làm việc"
+          },
+          {
+            "word": "team",
+            "ipa": "/tiːm/",
+            "partOfSpeech": "n",
+            "meaningVi": "đội ngũ, nhóm làm việc"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "listen-dict-appointments",
+    "order": 2,
+    "mode": "dictation",
+    "title": "Đặt lịch hẹn & Giờ họp",
+    "titleEn": "Appointments & Meeting Schedules",
+    "level": "A1",
+    "estimatedMinutes": 3,
+    "summaryVi": "Rèn kỹ năng bắt giờ giấc, thứ trong tuần và các câu hẹn lịch phổ biến trong công việc.",
+    "sentences": [
+      {
+        "id": "dict-2-s1",
+        "en": "Our weekly meeting starts at nine thirty.",
+        "vi": "Cuộc họp hằng tuần của chúng ta bắt đầu lúc 9 giờ 30.",
+        "ipaKeywords": [
+          {
+            "word": "weekly",
+            "ipa": "/ˈwiːk.li/",
+            "partOfSpeech": "adj",
+            "meaningVi": "hằng tuần"
+          },
+          {
+            "word": "start",
+            "ipa": "/stɑːrt/",
+            "partOfSpeech": "v",
+            "meaningVi": "bắt đầu"
+          }
+        ]
+      },
+      {
+        "id": "dict-2-s2",
+        "en": "Can we move the call to Thursday afternoon?",
+        "vi": "Chúng ta có thể dời cuộc gọi sang chiều thứ Năm không?",
+        "ipaKeywords": [
+          {
+            "word": "move",
+            "ipa": "/muːv/",
+            "partOfSpeech": "v",
+            "meaningVi": "dời lịch, chuyển sang"
+          },
+          {
+            "word": "Thursday",
+            "ipa": "/ˈθɜːrz.deɪ/",
+            "partOfSpeech": "n",
+            "meaningVi": "thứ Năm"
+          },
+          {
+            "word": "afternoon",
+            "ipa": "/ˌæf.tərˈnuːn/",
+            "partOfSpeech": "n",
+            "meaningVi": "buổi chiều"
+          }
+        ]
+      },
+      {
+        "id": "dict-2-s3",
+        "en": "Please check your calendar before lunch.",
+        "vi": "Vui lòng kiểm tra lịch của bạn trước bữa trưa.",
+        "ipaKeywords": [
+          {
+            "word": "calendar",
+            "ipa": "/ˈkæl.ən.dər/",
+            "partOfSpeech": "n",
+            "meaningVi": "lịch trình, tờ lịch"
+          },
+          {
+            "word": "before",
+            "ipa": "/bɪˈfɔːr/",
+            "partOfSpeech": "prep",
+            "meaningVi": "trước khi"
+          }
+        ]
+      },
+      {
+        "id": "dict-2-s4",
+        "en": "The client will arrive in ten minutes.",
+        "vi": "Khách hàng sẽ đến trong mười phút nữa.",
+        "ipaKeywords": [
+          {
+            "word": "client",
+            "ipa": "/ˈklaɪ.ənt/",
+            "partOfSpeech": "n",
+            "meaningVi": "khách hàng"
+          },
+          {
+            "word": "arrive",
+            "ipa": "/əˈraɪv/",
+            "partOfSpeech": "v",
+            "meaningVi": "đến nơi"
+          },
+          {
+            "word": "minute",
+            "ipa": "/ˈmɪn.ɪt/",
+            "partOfSpeech": "n",
+            "meaningVi": "phút"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "listen-dict-office-delivery",
+    "order": 3,
+    "mode": "dictation",
+    "title": "Thông báo văn phòng & Giao nhận hàng",
+    "titleEn": "Office Notices & Deliveries",
+    "level": "A2",
+    "estimatedMinutes": 4,
+    "summaryVi": "Làm quen với thông báo ngắn ở văn phòng: nhận bưu kiện, ký biểu mẫu và nhắc nhở thiết bị.",
+    "sentences": [
+      {
+        "id": "dict-3-s1",
+        "en": "A small package arrived at the front desk.",
+        "vi": "Một kiện hàng nhỏ vừa đến quầy lễ tân.",
+        "ipaKeywords": [
+          {
+            "word": "package",
+            "ipa": "/ˈpæk.ɪdʒ/",
+            "partOfSpeech": "n",
+            "meaningVi": "kiện hàng, bưu kiện"
+          },
+          {
+            "word": "front desk",
+            "ipa": "/frʌnt desk/",
+            "partOfSpeech": "n",
+            "meaningVi": "quầy lễ tân"
+          }
+        ]
+      },
+      {
+        "id": "dict-3-s2",
+        "en": "Please sign this form to receive your order.",
+        "vi": "Vui lòng ký vào biểu mẫu này để nhận đơn hàng của bạn.",
+        "ipaKeywords": [
+          {
+            "word": "sign",
+            "ipa": "/saɪn/",
+            "partOfSpeech": "v",
+            "meaningVi": "ký tên"
+          },
+          {
+            "word": "receive",
+            "ipa": "/rɪˈsiːv/",
+            "partOfSpeech": "v",
+            "meaningVi": "nhận được"
+          },
+          {
+            "word": "order",
+            "ipa": "/ˈɔːr.dər/",
+            "partOfSpeech": "n",
+            "meaningVi": "đơn đặt hàng"
+          }
+        ]
+      },
+      {
+        "id": "dict-3-s3",
+        "en": "The office printer is out of paper today.",
+        "vi": "Máy in văn phòng hôm nay đã hết giấy.",
+        "ipaKeywords": [
+          {
+            "word": "printer",
+            "ipa": "/ˈprɪn.tər/",
+            "partOfSpeech": "n",
+            "meaningVi": "máy in"
+          },
+          {
+            "word": "paper",
+            "ipa": "/ˈpeɪ.pər/",
+            "partOfSpeech": "n",
+            "meaningVi": "giấy in"
+          }
+        ]
+      },
+      {
+        "id": "dict-3-s4",
+        "en": "All staff should lock their lockers before leaving.",
+        "vi": "Tất cả nhân viên nên khóa tủ cá nhân trước khi ra về.",
+        "ipaKeywords": [
+          {
+            "word": "staff",
+            "ipa": "/stæf/",
+            "partOfSpeech": "n",
+            "meaningVi": "nhân viên, đội ngũ"
+          },
+          {
+            "word": "locker",
+            "ipa": "/ˈlɑː.kər/",
+            "partOfSpeech": "n",
+            "meaningVi": "tủ cá nhân có khóa"
+          },
+          {
+            "word": "leave",
+            "ipa": "/liːv/",
+            "partOfSpeech": "v",
+            "meaningVi": "rời đi, ra về"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "listen-dict-directions-commute",
+    "order": 4,
+    "mode": "dictation",
+    "title": "Hỏi đường & Đi lại hằng ngày",
+    "titleEn": "Directions & Daily Commuting",
+    "level": "A2",
+    "estimatedMinutes": 4,
+    "summaryVi": "Nghe chép các câu chỉ đường, vị trí địa điểm và thời gian di chuyển bằng phương tiện công cộng.",
+    "sentences": [
+      {
+        "id": "dict-4-s1",
+        "en": "Turn left at the corner after the bank.",
+        "vi": "Rẽ trái ở góc đường ngay sau ngân hàng.",
+        "ipaKeywords": [
+          {
+            "word": "corner",
+            "ipa": "/ˈkɔːr.nər/",
+            "partOfSpeech": "n",
+            "meaningVi": "góc đường, góc phố"
+          },
+          {
+            "word": "bank",
+            "ipa": "/bæŋk/",
+            "partOfSpeech": "n",
+            "meaningVi": "ngân hàng"
+          }
+        ]
+      },
+      {
+        "id": "dict-4-s2",
+        "en": "The train station is across from the hotel.",
+        "vi": "Nhà ga tàu hỏa nằm đối diện khách sạn.",
+        "ipaKeywords": [
+          {
+            "word": "station",
+            "ipa": "/ˈsteɪ.ʃən/",
+            "partOfSpeech": "n",
+            "meaningVi": "nhà ga, trạm dừng"
+          },
+          {
+            "word": "across",
+            "ipa": "/əˈkrɔːs/",
+            "partOfSpeech": "prep",
+            "meaningVi": "đối diện, bên kia đường"
+          }
+        ]
+      },
+      {
+        "id": "dict-4-s3",
+        "en": "It takes twenty minutes by bus to get there.",
+        "vi": "Mất hai mươi phút đi xe buýt để tới đó.",
+        "ipaKeywords": [
+          {
+            "word": "take",
+            "ipa": "/teɪk/",
+            "partOfSpeech": "v",
+            "meaningVi": "mất (bao nhiêu thời gian)"
+          },
+          {
+            "word": "twenty",
+            "ipa": "/ˈtwen.ti/",
+            "partOfSpeech": "n",
+            "meaningVi": "số hai mươi"
+          }
+        ]
+      },
+      {
+        "id": "dict-4-s4",
+        "en": "The main entrance is next to the parking lot.",
+        "vi": "Lối vào chính nằm ngay cạnh bãi đỗ xe.",
+        "ipaKeywords": [
+          {
+            "word": "entrance",
+            "ipa": "/ˈen.trəns/",
+            "partOfSpeech": "n",
+            "meaningVi": "lối vào, cổng vào"
+          },
+          {
+            "word": "parking lot",
+            "ipa": "/ˈpɑːr.kɪŋ lɑːt/",
+            "partOfSpeech": "n",
+            "meaningVi": "bãi đỗ xe"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "listen-pic-laptop-desk",
+    "order": 5,
+    "mode": "picture",
+    "sceneId": "laptop-desk",
+    "title": "Nhân viên làm việc với laptop trên bàn gọn gàng",
+    "titleEn": "Working on a Laptop at a Tidy Desk",
+    "level": "A1",
+    "estimatedMinutes": 2,
+    "summaryVi": "Quan sát tư thế, hành động chính và các đồ vật trên bàn làm việc để chọn câu mô tả đúng nhất.",
+    "imageAlt": "Minh họa một nhân viên đang ngồi gõ máy tính xách tay tại bàn làm việc gọn gàng bên cửa sổ, có sổ tay, cốc cà phê, đèn bàn và chậu cây nhỏ.",
+    "correctIndex": 1,
+    "options": [
+      {
+        "label": "A",
+        "en": "The employee is talking on the phone.",
+        "vi": "Nhân viên đang nói chuyện điện thoại.",
+        "reasonLabel": "Sai hành động",
+        "reasonVi": "Nhân viên đang đặt tay gõ trên máy tính xách tay, không cầm điện thoại."
+      },
+      {
+        "label": "B",
+        "en": "She is typing on a laptop at a tidy desk.",
+        "vi": "Cô ấy đang gõ máy tính xách tay tại một chiếc bàn gọn gàng.",
+        "reasonLabel": "Mô tả chính xác",
+        "reasonVi": "Khớp hoàn toàn: cô ấy đang ngồi gõ laptop trên chiếc bàn ngăn nắp có sổ tay, cốc và đèn bàn."
+      },
+      {
+        "label": "C",
+        "en": "Several boxes are stacked on top of the desk.",
+        "vi": "Nhiều thùng hàng đang được xếp chồng lên mặt bàn.",
+        "reasonLabel": "Không có trong tranh",
+        "reasonVi": "Mặt bàn rất gọn gàng, chỉ có laptop, sổ tay, cốc và đèn bàn — không có thùng hàng."
+      },
+      {
+        "label": "D",
+        "en": "The woman is standing next to a whiteboard.",
+        "vi": "Người phụ nữ đang đứng cạnh bảng trắng.",
+        "reasonLabel": "Sai tư thế & đồ vật",
+        "reasonVi": "Cô ấy đang ngồi trên ghế làm việc gần cửa sổ, không đứng và không có bảng trắng."
+      }
+    ]
+  },
+  {
+    "id": "listen-pic-meeting-docs",
+    "order": 6,
+    "mode": "picture",
+    "sceneId": "meeting-docs",
+    "title": "Hai đồng nghiệp trao đổi tài liệu trong phòng họp",
+    "titleEn": "Colleagues Reviewing Documents in a Meeting Room",
+    "level": "A2",
+    "estimatedMinutes": 2,
+    "summaryVi": "Nghe kỹ chủ ngữ số nhiều và động từ chỉ hành động hợp tác trong khung cảnh phòng họp.",
+    "imageAlt": "Minh họa hai đồng nghiệp đang ngồi bên bàn họp, cùng xem và chỉ tay vào tập tài liệu mở giữa bàn, phía sau tường có bảng biểu đồ.",
+    "correctIndex": 0,
+    "options": [
+      {
+        "label": "A",
+        "en": "Two colleagues are reviewing documents at a meeting table.",
+        "vi": "Hai đồng nghiệp đang cùng xem tài liệu tại bàn họp.",
+        "reasonLabel": "Mô tả chính xác",
+        "reasonVi": "Cả hai đồng nghiệp đang ngồi quanh bàn họp và trao đổi trực tiếp trên bộ tài liệu đặt giữa bàn."
+      },
+      {
+        "label": "B",
+        "en": "The meeting room is completely empty.",
+        "vi": "Phòng họp hoàn toàn trống không.",
+        "reasonLabel": "Sai trạng thái",
+        "reasonVi": "Trong phòng họp đang có hai người ngồi làm việc, không phải phòng trống."
+      },
+      {
+        "label": "C",
+        "en": "A presenter is erasing notes from the board.",
+        "vi": "Một người thuyết trình đang xóa ghi chú trên bảng.",
+        "reasonLabel": "Sai hành động",
+        "reasonVi": "Trên tường có bảng biểu đồ nhưng không ai đứng lên lau hay xóa bảng."
+      },
+      {
+        "label": "D",
+        "en": "The colleagues are shaking hands near the doorway.",
+        "vi": "Các đồng nghiệp đang bắt tay nhau gần cửa ra vào.",
+        "reasonLabel": "Sai hành động & vị trí",
+        "reasonVi": "Cả hai đang ngồi tập trung vào giấy tờ trên bàn, không đứng bắt tay."
+      }
+    ]
+  },
+  {
+    "id": "listen-pic-cafe-reception",
+    "order": 7,
+    "mode": "picture",
+    "sceneId": "cafe-reception",
+    "title": "Quầy lễ tân / Cửa hàng cà phê có khách đang đứng",
+    "titleEn": "Customer Standing at a Coffee Counter",
+    "level": "A1",
+    "estimatedMinutes": 2,
+    "summaryVi": "Phân biệt hành động của khách hàng và nhân viên tại quầy phục vụ trong tình huống quen thuộc.",
+    "imageAlt": "Minh họa một quầy cà phê sáng sủa có bảng thực đơn trên tường, nhân viên mặc tạp dề đứng sau quầy phục vụ và một vị khách mang túi đang đứng trước quầy.",
+    "correctIndex": 2,
+    "options": [
+      {
+        "label": "A",
+        "en": "A customer is sitting alone at an outdoor table.",
+        "vi": "Một vị khách đang ngồi một mình ở bàn ngoài trời.",
+        "reasonLabel": "Sai tư thế & địa điểm",
+        "reasonVi": "Vị khách đang đứng bên trong cửa hàng ngay trước quầy, không ngồi bàn ngoài trời."
+      },
+      {
+        "label": "B",
+        "en": "The coffee counter is closed for cleaning.",
+        "vi": "Quầy cà phê đang đóng cửa để dọn dẹp.",
+        "reasonLabel": "Sai trạng thái",
+        "reasonVi": "Quầy đang mở phục vụ bình thường với nhân viên đứng đón khách phía sau."
+      },
+      {
+        "label": "C",
+        "en": "A customer is standing in front of the service counter.",
+        "vi": "Một vị khách đang đứng trước quầy phục vụ.",
+        "reasonLabel": "Mô tả chính xác",
+        "reasonVi": "Khớp chính xác hình ảnh vị khách mang túi đang đứng trước quầy trò chuyện cùng nhân viên."
+      },
+      {
+        "label": "D",
+        "en": "The staff member is sweeping the floor near the menu.",
+        "vi": "Nhân viên đang quét sàn gần bảng thực đơn.",
+        "reasonLabel": "Sai hành động",
+        "reasonVi": "Nhân viên đang đứng sau quầy pha chế và phục vụ khách, không quét sàn."
+      }
+    ]
+  },
+  {
+    "id": "listen-pic-office-storage",
+    "order": 8,
+    "mode": "picture",
+    "sceneId": "office-storage",
+    "title": "Góc kho văn phòng có thùng hàng xếp cạnh cửa",
+    "titleEn": "Boxes Stacked Next to an Office Storage Door",
+    "level": "A2",
+    "estimatedMinutes": 2,
+    "summaryVi": "Luyện dạng tranh tả vật không có người — chú ý bẫy thêm người và trạng thái đóng/mở của đồ vật.",
+    "imageAlt": "Minh họa góc kho văn phòng gọn gàng không có người: kệ vật tư bên trái xếp hồ sơ và hộp, bên phải là cánh cửa đóng kín có ba thùng bìa cứng xếp chồng ngay cạnh cửa.",
+    "correctIndex": 3,
+    "options": [
+      {
+        "label": "A",
+        "en": "A worker is carrying a box down the stairs.",
+        "vi": "Một nhân viên đang bê thùng hàng đi xuống cầu thang.",
+        "reasonLabel": "Không có người trong tranh",
+        "reasonVi": "Tranh chỉ có đồ vật trong góc kho, hoàn toàn không có người hay cầu thang."
+      },
+      {
+        "label": "B",
+        "en": "The storage door has been left wide open.",
+        "vi": "Cửa kho đang được để mở toang.",
+        "reasonLabel": "Sai trạng thái đồ vật",
+        "reasonVi": "Cánh cửa kho bên phải đang đóng kín, không hề mở."
+      },
+      {
+        "label": "C",
+        "en": "Empty shelves are being painted white.",
+        "vi": "Những chiếc kệ trống đang được sơn trắng.",
+        "reasonLabel": "Sai chi tiết",
+        "reasonVi": "Trên kệ đang xếp nhiều hộp và tệp hồ sơ, đồng thời không có ai đang sơn kệ."
+      },
+      {
+        "label": "D",
+        "en": "Cardboard boxes are stacked next to the closed door.",
+        "vi": "Các thùng bìa cứng được xếp chồng cạnh cánh cửa đóng.",
+        "reasonLabel": "Mô tả chính xác",
+        "reasonVi": "Khớp hoàn toàn với ba thùng bìa cứng xếp chồng gọn gàng ngay bên cạnh cánh cửa kho đang đóng."
+      }
+    ]
+  }
+]

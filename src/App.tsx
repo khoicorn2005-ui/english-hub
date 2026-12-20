@@ -47,6 +47,16 @@ const ReadingFocusPage = lazy(() =>
     default: m.ReadingFocusPage,
   })),
 )
+const ListeningListPage = lazy(() =>
+  import('./pages/ListeningListPage').then((m) => ({
+    default: m.ListeningListPage,
+  })),
+)
+const ListeningFocusPage = lazy(() =>
+  import('./pages/ListeningFocusPage').then((m) => ({
+    default: m.ListeningFocusPage,
+  })),
+)
 
 function RouteLoadingFallback() {
   return (
@@ -72,6 +82,10 @@ export function App() {
             <Route path="/vocabulary/study" element={<VocabularyFocusPage />} />
             <Route path="/vocabulary/match" element={<VocabularyMatchFocusPage />} />
             <Route path="/reading/:passageId" element={<ReadingFocusPage />} />
+            <Route
+              path="/listening/:exerciseId"
+              element={<ListeningFocusPage />}
+            />
 
             {/* Standard App Shell routes */}
             <Route
@@ -111,6 +125,14 @@ export function App() {
               element={
                 <AppLayout>
                   <ReadingListPage />
+                </AppLayout>
+              }
+            />
+            <Route
+              path="/listening"
+              element={
+                <AppLayout>
+                  <ListeningListPage />
                 </AppLayout>
               }
             />

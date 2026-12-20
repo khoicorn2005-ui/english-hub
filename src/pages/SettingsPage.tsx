@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { useRef, useState, type ChangeEvent } from 'react'
 import { TOTAL_IPA_COUNT } from '../data/ipaLoader'
+import { TOTAL_LISTENING_COUNT } from '../data/listeningLoader'
 import { TOTAL_READING_COUNT } from '../data/readingLoader'
 import {
   db,
@@ -51,6 +52,7 @@ export function SettingsPage() {
         srsCount,
         mistakeCount,
         readingCompleted,
+        listeningCompleted,
         savedVocabCount,
         activeDaysCount,
       ] = await Promise.all([
@@ -60,6 +62,7 @@ export function SettingsPage() {
         db.srsStates.count(),
         db.mistakes.count(),
         db.readingProgress.filter((item) => item.completed).count(),
+        db.listeningProgress.filter((item) => item.completed).count(),
         db.savedVocab.count(),
         db.dailyActivity.filter((item) => item.count > 0).count(),
       ])
@@ -70,6 +73,7 @@ export function SettingsPage() {
         srsCount,
         mistakeCount,
         readingCompleted,
+        listeningCompleted,
         savedVocabCount,
         activeDaysCount,
       }
@@ -82,6 +86,7 @@ export function SettingsPage() {
       srsCount: 0,
       mistakeCount: 0,
       readingCompleted: 0,
+      listeningCompleted: 0,
       savedVocabCount: 0,
       activeDaysCount: 0,
     },
@@ -148,7 +153,7 @@ export function SettingsPage() {
 
       setNotice({
         type: 'success',
-        text: `Đã tải về bản sao lưu thành công (${payload.data.ipaProgress.length} bản ghi IPA, ${payload.data.grammarProgress.length} bài ngữ pháp, ${payload.data.readingProgress.length} bài đọc hiểu, ${payload.data.savedVocab.length} từ đã lưu, ${payload.data.dailyActivity.length} ngày học).`,
+        text: `Đã tải về bản sao lưu thành công (${payload.data.ipaProgress.length} bản ghi IPA, ${payload.data.grammarProgress.length} bài ngữ pháp, ${payload.data.readingProgress.length} bài đọc hiểu, ${payload.data.listeningProgress.length} bài luyện nghe, ${payload.data.savedVocab.length} từ đã lưu, ${payload.data.dailyActivity.length} ngày học).`,
       })
     } catch {
       setNotice({
@@ -196,7 +201,7 @@ export function SettingsPage() {
       setPendingImport(null)
       setNotice({
         type: 'success',
-        text: `Khôi phục dữ liệu thành công: ${summary.ipaProgress} âm IPA, ${summary.grammarProgress} bài ngữ pháp, ${summary.srsStates} thẻ từ vựng, ${summary.readingProgress} bài đọc hiểu, ${summary.savedVocab} từ đã lưu, ${summary.dailyActivity} ngày học và ${summary.mistakes} lỗi sai.`,
+        text: `Khôi phục dữ liệu thành công: ${summary.ipaProgress} âm IPA, ${summary.grammarProgress} bài ngữ pháp, ${summary.srsStates} thẻ từ vựng, ${summary.readingProgress} bài đọc hiểu, ${summary.listeningProgress} bài luyện nghe, ${summary.savedVocab} từ đã lưu, ${summary.dailyActivity} ngày học và ${summary.mistakes} lỗi sai.`,
       })
     } catch (error) {
       const message =
@@ -455,7 +460,13 @@ export function SettingsPage() {
             </dd>
           </div>
           <div className="rounded-xl bg-page p-3.5">
-            <dt className="text-xs text-ink-muted">Từ đã lưu khi đọc</dt>
+            <dt className="text-xs text-ink-muted">Bài luyện nghe</dt>
+            <dd className="mt-1 text-lg font-bold text-ink tabular-nums">
+              {counts.listeningCompleted}/{TOTAL_LISTENING_COUNT}
+            </dd>
+          </div>
+          <div className="rounded-xl bg-page p-3.5">
+            <dt className="text-xs text-ink-muted">Từ đã lưu khi đọc &amp; nghe</dt>
             <dd className="mt-1 text-lg font-bold text-ink tabular-nums">
               {counts.savedVocabCount}
             </dd>
@@ -520,9 +531,10 @@ export function SettingsPage() {
                 IPA, {pendingImport.payload.data.grammarProgress.length} bài ngữ
                 pháp, {pendingImport.payload.data.srsStates.length} thẻ từ vựng,{' '}
                 {pendingImport.payload.data.readingProgress.length} bài đọc
-                hiểu, {pendingImport.payload.data.savedVocab.length} từ đã lưu,{' '}
-                {pendingImport.payload.data.dailyActivity.length} ngày học và{' '}
-                {pendingImport.payload.data.mistakes.length} lỗi sai. Dữ liệu
+                hiểu, {pendingImport.payload.data.listeningProgress.length} bài
+                luyện nghe, {pendingImport.payload.data.savedVocab.length} từ đã
+                lưu, {pendingImport.payload.data.dailyActivity.length} ngày học
+                và {pendingImport.payload.data.mistakes.length} lỗi sai. Dữ liệu
                 hiện tại sẽ được thay thế bằng bản sao lưu này.
               </p>
             </div>
@@ -570,9 +582,9 @@ export function SettingsPage() {
               </p>
               <p className="text-xs text-ink-muted">
                 Hành động này sẽ xóa tiến độ 44 âm IPA, ngữ pháp, thẻ từ vựng,
-                bài đọc hiểu, từ đã lưu khi đọc, lịch sử ngày học và sổ tay lỗi
-                sai trên trình duyệt hiện tại. Hãy tải tệp sao lưu trước nếu cần
-                giữ lại.
+                bài đọc hiểu, bài luyện nghe, từ đã lưu khi đọc &amp; nghe, lịch
+                sử ngày học và sổ tay lỗi sai trên trình duyệt hiện tại. Hãy tải
+                tệp sao lưu trước nếu cần giữ lại.
               </p>
               <div className="flex flex-wrap gap-2">
                 <button

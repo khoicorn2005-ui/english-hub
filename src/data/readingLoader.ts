@@ -54,6 +54,7 @@ export function countPassageWords(passage: ReadingPassage): number {
 }
 
 export function savedVocabToCard(record: SavedVocabRecord): VocabCard {
+  const isFromListening = record.sourcePassageId.startsWith('listen-')
   return {
     id: record.id,
     topicId: SAVED_READING_TOPIC_ID,
@@ -64,8 +65,10 @@ export function savedVocabToCard(record: SavedVocabRecord): VocabCard {
     exampleEn: record.exampleEn,
     exampleVi: record.exampleVi,
     memoryTipVi: record.sourcePassageTitle
-      ? `Đã lưu từ bài đọc: ${record.sourcePassageTitle}`
-      : 'Từ vựng cá nhân đã lưu khi luyện đọc hiểu.',
+      ? isFromListening
+        ? `Đã lưu từ bài nghe: ${record.sourcePassageTitle}`
+        : `Đã lưu từ bài đọc: ${record.sourcePassageTitle}`
+      : 'Từ vựng cá nhân đã lưu khi luyện đọc và nghe.',
     level: record.level,
   }
 }

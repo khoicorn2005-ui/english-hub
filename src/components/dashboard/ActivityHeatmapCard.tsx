@@ -66,7 +66,7 @@ export function ActivityHeatmapCard({ records }: ActivityHeatmapCardProps) {
     ? `Hôm nay bạn đã ghi nhận ${summary.todayCount} hoạt động — giữ nhịp rất tốt!`
     : summary.currentStreak > 0
       ? `Chuỗi ${summary.currentStreak} ngày đang chờ bạn nối tiếp hôm nay chỉ với 1 hoạt động nhỏ.`
-      : 'Hôm nay chưa có hoạt động nào. Mở 1 thẻ từ, 1 âm IPA hoặc 1 bài đọc để bắt đầu nhé!'
+      : 'Hôm nay chưa có hoạt động nào. Mở 1 thẻ từ, 1 âm IPA hoặc 1 bài nghe/đọc để bắt đầu nhé!'
 
   return (
     <section

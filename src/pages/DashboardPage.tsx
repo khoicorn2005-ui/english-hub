@@ -16,6 +16,10 @@ import { Link } from 'react-router-dom'
 import { ActivityHeatmapCard } from '../components/dashboard/ActivityHeatmapCard'
 import { GRAMMAR_LESSONS, TOTAL_GRAMMAR_COUNT } from '../data/grammarLoader'
 import { IPA_SOUNDS, TOTAL_IPA_COUNT } from '../data/ipaLoader'
+import {
+  LISTENING_EXERCISES,
+  TOTAL_LISTENING_COUNT,
+} from '../data/listeningLoader'
 import { READING_PASSAGES, TOTAL_READING_COUNT } from '../data/readingLoader'
 import { TOTAL_VOCAB_COUNT, VOCAB_CARDS } from '../data/vocabLoader'
 import { db } from '../db/database'
@@ -78,13 +82,6 @@ const STAGE_ONE_ITEMS: readonly StageOneItem[] = [
 
 const UPCOMING_STAGES: readonly UpcomingStage[] = [
   {
-    id: 'dictation',
-    title: 'Nghe chép chính tả',
-    description:
-      'Luyện nghe đoạn hội thoại ngắn và chép lại từng câu để nâng phản xạ nghe.',
-    icon: Headphones,
-  },
-  {
     id: 'stage-3',
     title: 'Chặng 3: Thực chiến TOEIC 4 kỹ năng',
     description:
@@ -107,6 +104,11 @@ export function DashboardPage() {
   )
   const readingProgressList = useLiveQuery(
     () => db.readingProgress.toArray(),
+    [],
+    [],
+  )
+  const listeningProgressList = useLiveQuery(
+    () => db.listeningProgress.toArray(),
     [],
     [],
   )
@@ -188,6 +190,22 @@ export function DashboardPage() {
     }
   }, [readingProgressList])
 
+  const { completedListeningCount, nextListeningExercise } = useMemo(() => {
+    const completedIds = new Set<string>()
+    for (const record of listeningProgressList) {
+      if (record.completed) {
+        completedIds.add(record.exerciseId)
+      }
+    }
+    const nextExercise =
+      LISTENING_EXERCISES.find((exercise) => !completedIds.has(exercise.id)) ??
+      null
+    return {
+      completedListeningCount: completedIds.size,
+      nextListeningExercise: nextExercise,
+    }
+  }, [listeningProgressList])
+
   const { rememberedVocabCount, dueVocabCount } = useMemo(() => {
     const stateMap = new Map<string, SrsReviewState>()
     for (const record of vocabSnapshot.items) {
@@ -218,6 +236,8 @@ export function DashboardPage() {
   const allVocabRemembered =
     rememberedVocabCount >= TOTAL_VOCAB_COUNT && dueVocabCount === 0
   const allReadingCompleted = completedReadingCount >= TOTAL_READING_COUNT
+  const allListeningCompleted =
+    completedListeningCount >= TOTAL_LISTENING_COUNT
 
   const targetToeicLR = userSettings?.targetToeicLR ?? 450
   const targetToeicSW = userSettings?.targetToeicSW ?? 185
@@ -311,14 +331,28 @@ export function DashboardPage() {
       }
     }
 
+    if (!allListeningCompleted && nextListeningExercise) {
+      return {
+        title: `Luyện nghe: ${nextListeningExercise.title}`,
+        description:
+          'Luyện nghe chép chính tả từng câu ngắn và nghe mô tả tranh quen thuộc để tăng phản xạ tai.',
+        primaryTo: `/listening/${nextListeningExercise.id}`,
+        primaryLabel: 'Bắt đầu luyện nghe',
+        secondaryTo: '/listening',
+        secondaryLabel: 'Xem danh sách bài nghe',
+        icon: Headphones,
+        tone: 'accent',
+      }
+    }
+
     return {
       title: 'Bạn đã hoàn thành tốt các mục đang mở!',
       description:
-        'Giữ nhịp học mỗi ngày bằng cách ôn lại nhanh bảng âm IPA, kho từ vựng hoặc đọc lại các tình huống thực tế.',
-      primaryTo: '/reading',
-      primaryLabel: 'Mở mục Đọc hiểu',
-      secondaryTo: '/vocabulary',
-      secondaryLabel: 'Xem kho từ vựng',
+        'Giữ nhịp học mỗi ngày bằng cách ôn lại nhanh bảng âm IPA, kho từ vựng hoặc luyện nghe và đọc lại các tình huống thực tế.',
+      primaryTo: '/listening',
+      primaryLabel: 'Mở mục Luyện nghe',
+      secondaryTo: '/reading',
+      secondaryLabel: 'Mở mục Đọc hiểu',
       icon: CheckCircle2,
       tone: 'correct',
     }
@@ -333,6 +367,8 @@ export function DashboardPage() {
     rememberedVocabCount,
     allReadingCompleted,
     nextReadingPassage,
+    allListeningCompleted,
+    nextListeningExercise,
   ])
 
   const HeroIcon = todayRecommendation.icon
@@ -612,10 +648,58 @@ export function DashboardPage() {
               />
             </Link>
           </li>
+          {/* Unlocked Listening Practice item */}
+          <li>
+            <Link
+              to="/listening"
+              className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors duration-150 hover:bg-subtle/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+            >
+              <div className="flex items-center gap-3.5 min-w-0">
+                <span
+                  className={[
+                    'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl',
+                    allListeningCompleted
+                      ? 'bg-correct-bg text-correct'
+                      : 'bg-accent-soft text-accent',
+                  ].join(' ')}
+                >
+                  {allListeningCompleted ? (
+                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Headphones className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </span>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-[15px] font-semibold text-ink">
+                      Luyện nghe tương tác
+                    </h3>
+                    {allListeningCompleted ? (
+                      <span className="rounded-full bg-correct-bg px-2 py-0.5 text-[11px] font-semibold text-correct">
+                        Hoàn thành
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-semibold text-accent tabular-nums">
+                        {completedListeningCount}/{TOTAL_LISTENING_COUNT} bài
+                      </span>
+                    )}
+                  </div>
+                  <p className="line-clamp-2 text-sm text-ink-muted sm:line-clamp-1">
+                    Nghe chép chính tả từng câu ngắn và nghe mô tả tranh chuẩn
+                    TOEIC Part 1 để nâng phản xạ nghe.
+                  </p>
+                </div>
+              </div>
+              <ChevronRight
+                className="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-ink"
+                aria-hidden="true"
+              />
+            </Link>
+          </li>
         </ul>
 
         {/* Upcoming modules preview */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3">
           {UPCOMING_STAGES.map((stage) => {
             const Icon = stage.icon
             return (

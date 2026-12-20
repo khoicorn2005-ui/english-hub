@@ -2,6 +2,7 @@ import Dexie, { type EntityTable } from 'dexie'
 import type { DailyActivityRecord } from '../types/activity'
 import type { GrammarProgressRecord } from '../types/grammar'
 import type { IpaProgressRecord } from '../types/ipa'
+import type { ListeningMode, ListeningProgressRecord } from '../types/listening'
 import type { MistakeEntry, MistakeSource } from '../types/mistake'
 import type {
   ReadingProgressRecord,
@@ -41,6 +42,7 @@ class EnglishHubDatabase extends Dexie {
   readingProgress!: EntityTable<ReadingProgressRecord, 'passageId'>
   savedVocab!: EntityTable<SavedVocabRecord, 'id'>
   dailyActivity!: EntityTable<DailyActivityRecord, 'date'>
+  listeningProgress!: EntityTable<ListeningProgressRecord, 'exerciseId'>
 
   constructor() {
     super('EnglishHubDB')
@@ -69,6 +71,17 @@ class EnglishHubDatabase extends Dexie {
       readingProgress: 'passageId, completed, lastReadAt',
       savedVocab: 'id, wordLower, sourcePassageId, savedAt',
       dailyActivity: 'date',
+    })
+    this.version(4).stores({
+      userSettings: 'id',
+      ipaProgress: 'soundId, mastered, lastPracticedAt',
+      grammarProgress: 'lessonId, completed, lastStudiedAt',
+      srsStates: 'cardId, dueDate, status',
+      mistakes: '++id, source, itemId, resolved, createdAt',
+      readingProgress: 'passageId, completed, lastReadAt',
+      savedVocab: 'id, wordLower, sourcePassageId, savedAt',
+      dailyActivity: 'date',
+      listeningProgress: 'exerciseId, mode, completed, lastPracticedAt',
     })
   }
 }
@@ -173,6 +186,7 @@ export async function exportAllData(): Promise<BackupPayload> {
     readingProgress,
     savedVocab,
     dailyActivity,
+    listeningProgress,
   ] = await Promise.all([
     db.userSettings.get('default'),
     db.ipaProgress.toArray(),
@@ -182,10 +196,11 @@ export async function exportAllData(): Promise<BackupPayload> {
     db.readingProgress.toArray(),
     db.savedVocab.toArray(),
     db.dailyActivity.toArray(),
+    db.listeningProgress.toArray(),
   ])
 
   return {
-    schemaVersion: 3,
+    schemaVersion: 4,
     appName: 'english-hub',
     exportedAt: new Date().toISOString(),
     data: {
@@ -197,6 +212,7 @@ export async function exportAllData(): Promise<BackupPayload> {
       readingProgress,
       savedVocab,
       dailyActivity,
+      listeningProgress,
     },
   }
 }
@@ -221,7 +237,8 @@ export function validateBackupPayload(input: unknown): BackupPayload {
     input.appName !== 'english-hub' ||
     (input.schemaVersion !== 1 &&
       input.schemaVersion !== 2 &&
-      input.schemaVersion !== 3)
+      input.schemaVersion !== 3 &&
+      input.schemaVersion !== 4)
   ) {
     throw new Error(
       'Tệp sao lưu không thuộc English Hub hoặc phiên bản dữ liệu chưa được hỗ trợ.',
@@ -257,6 +274,12 @@ export function validateBackupPayload(input: unknown): BackupPayload {
     !Array.isArray(rawData.dailyActivity)
   ) {
     throw new Error('Dữ liệu lịch sử ngày học trong tệp sao lưu không hợp lệ.')
+  }
+  if (
+    rawData.listeningProgress !== undefined &&
+    !Array.isArray(rawData.listeningProgress)
+  ) {
+    throw new Error('Dữ liệu tiến độ luyện nghe trong tệp sao lưu không hợp lệ.')
   }
 
   let normalizedSettings: UserSettings | null = null
@@ -488,9 +511,41 @@ export function validateBackupPayload(input: unknown): BackupPayload {
         }))
     : []
 
+  const listeningProgress: ListeningProgressRecord[] = Array.isArray(
+    rawData.listeningProgress,
+  )
+    ? rawData.listeningProgress
+        .filter(
+          (item): item is Record<string, unknown> =>
+            isObjectRecord(item) && typeof item.exerciseId === 'string',
+        )
+        .map((item) => ({
+          exerciseId: item.exerciseId as string,
+          mode: item.mode === 'picture' ? 'picture' : 'dictation',
+          completed: Boolean(item.completed),
+          bestScore:
+            typeof item.bestScore === 'number'
+              ? Math.max(0, Math.min(100, Math.round(item.bestScore)))
+              : 0,
+          attempts: typeof item.attempts === 'number' ? item.attempts : 0,
+          lastPracticedAt:
+            typeof item.lastPracticedAt === 'string'
+              ? item.lastPracticedAt
+              : new Date().toISOString(),
+          completedAt:
+            typeof item.completedAt === 'string' ? item.completedAt : undefined,
+        }))
+    : []
+
   return {
     schemaVersion:
-      input.schemaVersion === 3 ? 3 : input.schemaVersion === 2 ? 2 : 1,
+      input.schemaVersion === 4
+        ? 4
+        : input.schemaVersion === 3
+          ? 3
+          : input.schemaVersion === 2
+            ? 2
+            : 1,
     appName: 'english-hub',
     exportedAt:
       typeof input.exportedAt === 'string'
@@ -505,6 +560,7 @@ export function validateBackupPayload(input: unknown): BackupPayload {
       readingProgress,
       savedVocab,
       dailyActivity,
+      listeningProgress,
     },
   }
 }
@@ -523,6 +579,7 @@ export async function importAllData(rawInput: unknown): Promise<ImportSummary> {
       db.readingProgress,
       db.savedVocab,
       db.dailyActivity,
+      db.listeningProgress,
     ],
     async () => {
       await Promise.all([
@@ -533,6 +590,7 @@ export async function importAllData(rawInput: unknown): Promise<ImportSummary> {
         db.readingProgress.clear(),
         db.savedVocab.clear(),
         db.dailyActivity.clear(),
+        db.listeningProgress.clear(),
       ])
 
       if (validated.data.settings) {
@@ -559,6 +617,9 @@ export async function importAllData(rawInput: unknown): Promise<ImportSummary> {
       if (validated.data.dailyActivity.length > 0) {
         await db.dailyActivity.bulkPut(validated.data.dailyActivity)
       }
+      if (validated.data.listeningProgress.length > 0) {
+        await db.listeningProgress.bulkPut(validated.data.listeningProgress)
+      }
     },
   )
 
@@ -570,6 +631,7 @@ export async function importAllData(rawInput: unknown): Promise<ImportSummary> {
     readingProgress: validated.data.readingProgress.length,
     savedVocab: validated.data.savedVocab.length,
     dailyActivity: validated.data.dailyActivity.length,
+    listeningProgress: validated.data.listeningProgress.length,
     restoredSettings: validated.data.settings !== null,
   }
 }
@@ -585,6 +647,7 @@ export async function resetAllProgress(): Promise<void> {
       db.readingProgress,
       db.savedVocab,
       db.dailyActivity,
+      db.listeningProgress,
     ],
     async () => {
       await Promise.all([
@@ -595,6 +658,7 @@ export async function resetAllProgress(): Promise<void> {
         db.readingProgress.clear(),
         db.savedVocab.clear(),
         db.dailyActivity.clear(),
+        db.listeningProgress.clear(),
       ])
     },
   )
@@ -789,4 +853,26 @@ export async function deleteSavedVocab(id: string): Promise<void> {
   await db.transaction('rw', [db.savedVocab, db.srsStates], async () => {
     await Promise.all([db.savedVocab.delete(id), db.srsStates.delete(id)])
   })
+}
+
+export async function recordListeningResult(
+  exerciseId: string,
+  mode: ListeningMode,
+  score: number,
+): Promise<ListeningProgressRecord> {
+  const now = new Date().toISOString()
+  const clampedScore = Math.max(0, Math.min(100, Math.round(score)))
+  const existing = await db.listeningProgress.get(exerciseId)
+  const next: ListeningProgressRecord = {
+    exerciseId,
+    mode,
+    completed: true,
+    bestScore: Math.max(existing?.bestScore ?? 0, clampedScore),
+    attempts: (existing?.attempts ?? 0) + 1,
+    lastPracticedAt: now,
+    completedAt: existing?.completedAt ?? now,
+  }
+  await db.listeningProgress.put(next)
+  await recordDailyActivity(1)
+  return next
 }

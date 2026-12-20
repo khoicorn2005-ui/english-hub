@@ -466,7 +466,7 @@ export function VocabularyPage() {
                     <div className="min-w-0 space-y-0.5">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <p className="text-sm font-semibold text-ink">
-                          Từ đã lưu khi đọc
+                          Từ đã lưu khi đọc &amp; nghe
                         </p>
                         <span
                           className={[
@@ -527,13 +527,13 @@ export function VocabularyPage() {
           savedCards.length < 6 ? (
             <div className="flex flex-col gap-3 rounded-2xl border border-line bg-page px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-ink-muted">
-                Nhóm <strong className="text-ink">Từ đã lưu khi đọc</strong>{' '}
+                Nhóm <strong className="text-ink">Từ đã lưu khi đọc &amp; nghe</strong>{' '}
                 hiện mới có{' '}
                 <strong className="text-ink tabular-nums">
                   {savedCards.length}/6 từ
                 </strong>
-                . Hãy đọc thêm và lưu vài từ mới để mở chơi riêng nhóm này, hoặc
-                chọn một chủ đề phía trên nhé.
+                . Hãy đọc hoặc nghe thêm và lưu vài từ mới để mở chơi riêng nhóm
+                này, hoặc chọn một chủ đề phía trên nhé.
               </p>
               <Link
                 to="/reading"
@@ -693,7 +693,7 @@ export function VocabularyPage() {
           <span className="text-sm text-ink-muted tabular-nums">
             {VOCAB_TOPICS.length} chủ đề cốt lõi ({TOTAL_VOCAB_COUNT} từ)
             {savedCards.length > 0
-              ? ` · ${savedCards.length} từ đã lưu khi đọc`
+              ? ` · ${savedCards.length} từ đã lưu khi đọc & nghe`
               : ''}
           </span>
         </div>
@@ -856,7 +856,7 @@ export function VocabularyPage() {
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent">
-                          Từ đọc hiểu
+                          Đọc &amp; Nghe
                         </span>
                         <span className="rounded-full bg-subtle px-2.5 py-0.5 text-xs font-medium text-ink-muted tabular-nums">
                           {savedRememberedCount}/{savedCards.length} đã nhớ
@@ -869,26 +869,26 @@ export function VocabularyPage() {
                       </div>
 
                       <h3 className="text-base font-semibold text-ink leading-snug">
-                        Từ đã lưu khi đọc
+                        Từ đã lưu khi đọc &amp; nghe
                       </h3>
                       <p
                         translate="no"
                         className="text-xs font-medium text-ink-muted"
                       >
-                        Saved From Reading
+                        Saved From Reading &amp; Listening
                       </p>
                     </div>
                   </div>
 
                   <p className="text-sm leading-relaxed text-ink-muted">
                     {savedCards.length > 0
-                      ? 'Các từ mới bạn đã chọn lưu khi đọc hiểu. Tự động áp dụng lịch nhắc ôn giống hệt kho từ cốt lõi.'
-                      : 'Chưa có từ nào được lưu. Khi đọc bài ở mục Đọc hiểu, hãy bấm vào từ mới để lưu vào đây ôn dần.'}
+                      ? 'Các từ mới bạn đã chọn lưu khi đọc hiểu và luyện nghe. Tự động áp dụng lịch nhắc ôn giống hệt kho từ cốt lõi.'
+                      : 'Chưa có từ nào được lưu. Khi học ở mục Đọc hiểu hoặc Luyện nghe, hãy bấm lưu từ mới để ôn dần tại đây.'}
                   </p>
 
                   <div
                     role="progressbar"
-                    aria-label="Tiến độ từ đã lưu khi đọc"
+                    aria-label="Tiến độ từ đã lưu khi đọc và nghe"
                     aria-valuenow={savedPercent}
                     aria-valuemin={0}
                     aria-valuemax={100}
@@ -1048,7 +1048,7 @@ export function VocabularyPage() {
             ].join(' ')}
           >
             <BookOpenText className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Từ đã lưu khi đọc</span>
+            <span>Từ đã lưu khi đọc &amp; nghe</span>
             <span className="text-xs tabular-nums opacity-80">
               ({savedCards.length})
             </span>
@@ -1110,7 +1110,7 @@ export function VocabularyPage() {
             </span>
             <h3 className="text-lg font-semibold text-ink">
               {isSavedTopicSelected && savedCards.length === 0
-                ? 'Bạn chưa lưu từ nào từ bài Đọc hiểu'
+                ? 'Bạn chưa lưu từ nào từ bài Đọc hiểu hoặc Luyện nghe'
                 : activeFilter === 'due'
                   ? 'Không có từ nào cần ôn ngay lúc này!'
                   : activeFilter === 'unlearned'
@@ -1119,7 +1119,7 @@ export function VocabularyPage() {
             </h3>
             <p className="mx-auto max-w-md text-[15px] text-ink-muted">
               {isSavedTopicSelected && savedCards.length === 0
-                ? 'Hãy mở một bài đọc ngắn và bấm trực tiếp vào từ mới để tra nghĩa rồi chọn “Lưu vào Từ vựng”.'
+                ? 'Hãy mở một bài đọc ngắn hoặc bài nghe chép chính tả để lưu các từ mới vào kho ôn tập nhé.'
                 : activeFilter === 'due'
                   ? 'Khi đến lịch nhắc ôn tiếp theo, các từ sẽ tự động hiện ra ở đây.'
                   : activeFilter === 'unlearned'
@@ -1213,7 +1213,7 @@ export function VocabularyPage() {
                         </span>
                         {isSavedReadingCard ? (
                           <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">
-                            Từ đọc hiểu
+                            Từ đã lưu
                           </span>
                         ) : null}
 

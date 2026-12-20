@@ -3,6 +3,7 @@ import {
   BookOpen,
   BookOpenText,
   Compass,
+  Headphones,
   Layers,
   LayoutDashboard,
   Menu,
@@ -13,6 +14,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { TOTAL_GRAMMAR_COUNT } from '../data/grammarLoader'
 import { TOTAL_IPA_COUNT } from '../data/ipaLoader'
+import { TOTAL_LISTENING_COUNT } from '../data/listeningLoader'
 import { TOTAL_READING_COUNT } from '../data/readingLoader'
 import { TOTAL_VOCAB_COUNT, VOCAB_CARDS } from '../data/vocabLoader'
 import { db } from '../db/database'
@@ -107,6 +109,12 @@ export function AppLayout({ children }: { children: ReactNode }) {
 
   const completedReadingCount = useLiveQuery(
     () => db.readingProgress.filter((item) => item.completed).count(),
+    [],
+    0,
+  )
+
+  const completedListeningCount = useLiveQuery(
+    () => db.listeningProgress.filter((item) => item.completed).count(),
     [],
     0,
   )
@@ -208,6 +216,13 @@ export function AppLayout({ children }: { children: ReactNode }) {
         badgeTitle: `Đã hoàn thành ${completedReadingCount} trên ${TOTAL_READING_COUNT} bài đọc hiểu`,
       },
       {
+        to: '/listening',
+        label: 'Luyện nghe',
+        icon: Headphones,
+        badge: `${completedListeningCount}/${TOTAL_LISTENING_COUNT}`,
+        badgeTitle: `Đã hoàn thành ${completedListeningCount} trên ${TOTAL_LISTENING_COUNT} bài luyện nghe`,
+      },
+      {
         to: '/settings',
         label: 'Cài đặt',
         icon: Settings,
@@ -220,6 +235,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
       rememberedVocabCount,
       totalVocabCount,
       completedReadingCount,
+      completedListeningCount,
     ],
   )
 

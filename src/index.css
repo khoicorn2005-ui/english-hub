@@ -127,6 +127,28 @@
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes listening-eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  45% {
+    transform: scaleY(1);
+  }
+  70% {
+    transform: scaleY(0.54);
+  }
+}
+
+.listening-eq-bar {
+  transform-origin: center bottom;
+  transition: transform 180ms ease-out, opacity 180ms ease-out;
+}
+
+.listening-eq-bar-active {
+  animation: listening-eq-bar 1.05s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
