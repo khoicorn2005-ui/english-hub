@@ -220,6 +220,9 @@ function VocabularyFocusSession({
   const navigate = useNavigate()
   const settings = useLiveQuery(() => getOrInitSettings(), [], null)
 
+  const activeTopic = topicIdParam ? getVocabTopicById(topicIdParam) : undefined
+  const activePoolCount = activeTopic ? activeTopic.cards.length : VOCAB_CARDS.length
+
   const [initialSession] = useState(() =>
     buildInitialQueue(
       modeParam,
@@ -484,7 +487,11 @@ function VocabularyFocusSession({
                 className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                <span>Ôn luyện toàn bộ 20 từ</span>
+                <span>
+                  {activeTopic
+                    ? `Ôn luyện toàn bộ ${activePoolCount} từ của chủ đề`
+                    : `Ôn luyện toàn bộ ${activePoolCount} từ`}
+                </span>
               </button>
             )}
             <Link
@@ -615,6 +622,11 @@ function VocabularyFocusSession({
             <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">
               {MODE_LABELS[initialMode]}
             </span>
+            {activeTopic ? (
+              <span className="rounded-full bg-subtle px-3 py-1 text-xs font-medium text-ink-muted">
+                Chủ đề {activeTopic.order}: {activeTopic.titleVi}
+              </span>
+            ) : null}
             {currentEntry.requeued ? (
               <span className="rounded-full bg-wrong-bg px-3 py-1 text-xs font-semibold text-wrong">
                 Ôn lại trong phiên
@@ -899,15 +911,19 @@ export function VocabularyFocusPage() {
     for (const item of srsSnapshot.items) {
       map.set(item.cardId, item)
     }
+    const activeTopic = topicIdParam
+      ? getVocabTopicById(topicIdParam)
+      : undefined
+    const pool = activeTopic ? activeTopic.cards : VOCAB_CARDS
     let due = 0
     let unlearned = 0
-    for (const card of VOCAB_CARDS) {
+    for (const card of pool) {
       const bucket = getCardDisplayBucket(map.get(card.id), srsSnapshot.nowMs)
       if (bucket === 'due') due += 1
       else if (bucket === 'unlearned') unlearned += 1
     }
     return { remainingDueCount: due, remainingUnlearnedCount: unlearned }
-  }, [srsSnapshot])
+  }, [srsSnapshot, topicIdParam])
 
   if (srsSnapshot === null) {
     return (

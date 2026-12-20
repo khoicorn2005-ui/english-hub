@@ -33,11 +33,13 @@ import {
 } from '../utils/srs'
 
 const UPCOMING_VOCAB_TOPICS = [
-  'Di chuyển, Đặt phòng & Sân bay (A1 – A2)',
-  'Email, Lịch hẹn & Cuộc họp công sở (A2)',
-  'Mua sắm, Thanh toán & Chăm sóc khách hàng (A2)',
-  'Dự án, Báo cáo & Thỏa thuận công việc (A2 – B1)',
+  'Dự án, Hợp tác & Thỏa thuận công việc (A2 – B1)',
+  'Tuyển dụng, Phỏng vấn & Nghề nghiệp (A2 – B1)',
+  'Tài chính, Ngân sách & Hóa đơn doanh nghiệp (B1)',
+  'Sức khỏe, Ăn uống & Dịch vụ thường nhật (A2 – B1)',
 ] as const
+
+const VALID_TOPIC_IDS = new Set(VOCAB_TOPICS.map((topic) => topic.id))
 
 const VALID_FILTERS = new Set<VocabFilterStatus>([
   'all',
@@ -60,9 +62,17 @@ function parseFilterParam(raw: string | null): VocabFilterStatus {
   return 'all'
 }
 
+function parseTopicParam(raw: string | null): string {
+  if (raw && VALID_TOPIC_IDS.has(raw)) {
+    return raw
+  }
+  return 'all'
+}
+
 export function VocabularyPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const activeFilter = parseFilterParam(searchParams.get('filter'))
+  const activeTopicId = parseTopicParam(searchParams.get('topic'))
 
   const srsSnapshot = useLiveQuery(
     async () => ({
@@ -92,7 +102,12 @@ export function VocabularyPage() {
     dueCount,
     rememberedCount,
     unlearnedCount,
+    scopedTotalCount,
+    scopedDueCount,
+    scopedRememberedCount,
+    scopedUnlearnedCount,
     filteredCards,
+    activeTopic,
   } = useMemo(() => {
     const stateMap = new Map<string, SrsReviewState>()
     for (const record of srsSnapshot.items) {
@@ -103,7 +118,6 @@ export function VocabularyPage() {
     let due = 0
     let remembered = 0
     let unlearned = 0
-    const matched: typeof VOCAB_CARDS[number][] = []
 
     for (const card of VOCAB_CARDS) {
       const state = stateMap.get(card.id)
@@ -117,6 +131,28 @@ export function VocabularyPage() {
       } else {
         unlearned += 1
       }
+    }
+
+    const selectedTopic =
+      activeTopicId === 'all'
+        ? undefined
+        : VOCAB_TOPICS.find((topic) => topic.id === activeTopicId)
+    const scopedPool = selectedTopic ? selectedTopic.cards : VOCAB_CARDS
+
+    let scopedDue = 0
+    let scopedRemembered = 0
+    let scopedUnlearned = 0
+    const matched: typeof VOCAB_CARDS[number][] = []
+
+    for (const card of scopedPool) {
+      const bucket = bucketMap.get(card.id) ?? 'unlearned'
+      if (bucket === 'due') {
+        scopedDue += 1
+      } else if (bucket === 'remembered') {
+        scopedRemembered += 1
+      } else {
+        scopedUnlearned += 1
+      }
 
       if (activeFilter === 'all' || activeFilter === bucket) {
         matched.push(card)
@@ -129,9 +165,14 @@ export function VocabularyPage() {
       dueCount: due,
       rememberedCount: remembered,
       unlearnedCount: unlearned,
+      scopedTotalCount: scopedPool.length,
+      scopedDueCount: scopedDue,
+      scopedRememberedCount: scopedRemembered,
+      scopedUnlearnedCount: scopedUnlearned,
       filteredCards: matched,
+      activeTopic: selectedTopic,
     }
-  }, [srsSnapshot, activeFilter])
+  }, [srsSnapshot, activeFilter, activeTopicId])
 
   const rememberedPercent =
     TOTAL_VOCAB_COUNT > 0
@@ -140,12 +181,26 @@ export function VocabularyPage() {
 
   const newBatchSize = Math.min(unlearnedCount, 10)
 
-  const handleFilterChange = (nextFilter: VocabFilterStatus) => {
-    if (nextFilter === 'all') {
-      setSearchParams({}, { replace: true })
-    } else {
-      setSearchParams({ filter: nextFilter }, { replace: true })
+  const updateQueryParams = (
+    nextFilter: VocabFilterStatus,
+    nextTopicId: string,
+  ) => {
+    const nextParams: Record<string, string> = {}
+    if (nextFilter !== 'all') {
+      nextParams.filter = nextFilter
     }
+    if (nextTopicId !== 'all') {
+      nextParams.topic = nextTopicId
+    }
+    setSearchParams(nextParams, { replace: true })
+  }
+
+  const handleFilterChange = (nextFilter: VocabFilterStatus) => {
+    updateQueryParams(nextFilter, activeTopicId)
+  }
+
+  const handleTopicChange = (nextTopicId: string) => {
+    updateQueryParams(activeFilter, nextTopicId)
   }
 
   const handleRateChange = (nextRate: SpeechRate) => {
@@ -172,10 +227,10 @@ export function VocabularyPage() {
     label: string
     count: number
   }[] = [
-    { id: 'all', label: 'Tất cả', count: TOTAL_VOCAB_COUNT },
-    { id: 'unlearned', label: 'Chưa học', count: unlearnedCount },
-    { id: 'due', label: 'Cần ôn', count: dueCount },
-    { id: 'remembered', label: 'Đã nhớ', count: rememberedCount },
+    { id: 'all', label: 'Tất cả', count: scopedTotalCount },
+    { id: 'unlearned', label: 'Chưa học', count: scopedUnlearnedCount },
+    { id: 'due', label: 'Cần ôn', count: scopedDueCount },
+    { id: 'remembered', label: 'Đã nhớ', count: scopedRememberedCount },
   ]
 
   const primaryAction =
@@ -330,29 +385,54 @@ export function VocabularyPage() {
           </span>
         </div>
 
-        <ul className="space-y-3">
+        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {VOCAB_TOPICS.map((topic) => {
             let topicRemembered = 0
             let topicDue = 0
+            let topicUnlearned = 0
             for (const card of topic.cards) {
               const bucket = bucketByCardId.get(card.id)
               if (bucket === 'remembered') topicRemembered += 1
               else if (bucket === 'due') topicDue += 1
+              else topicUnlearned += 1
             }
+
+            const isSelectedTopic = activeTopicId === topic.id
+            const topicPercent =
+              topic.cards.length > 0
+                ? Math.round((topicRemembered / topic.cards.length) * 100)
+                : 0
+            const studyTo =
+              topicDue > 0
+                ? `/vocabulary/study?mode=review&topic=${topic.id}`
+                : topicUnlearned > 0
+                  ? `/vocabulary/study?mode=new&topic=${topic.id}`
+                  : `/vocabulary/study?mode=all&topic=${topic.id}`
+            const studyLabel =
+              topicDue > 0
+                ? `Ôn ${topicDue} từ`
+                : topicUnlearned > 0
+                  ? 'Học chủ đề'
+                  : 'Ôn lại'
 
             return (
               <li
                 key={topic.id}
-                className="rounded-2xl border border-line bg-card p-5 sm:p-6"
+                className={[
+                  'flex flex-col justify-between gap-4 rounded-2xl border bg-card p-5 transition-colors duration-150',
+                  isSelectedTopic
+                    ? 'border-accent bg-accent-soft/20'
+                    : 'border-line hover:border-accent/35',
+                ].join(' ')}
               >
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="flex items-start gap-4 min-w-0">
-                    <span className="mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                <div className="space-y-3">
+                  <div className="flex items-start gap-3">
+                    <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
                       <BookMarked className="h-5 w-5" aria-hidden="true" />
                     </span>
 
-                    <div className="min-w-0 space-y-1.5">
-                      <div className="flex flex-wrap items-center gap-2">
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent">
                           Chủ đề {topic.order} · {topic.levelRange}
                         </span>
@@ -361,39 +441,66 @@ export function VocabularyPage() {
                         </span>
                         {topicDue > 0 ? (
                           <span className="rounded-full bg-wrong-bg px-2.5 py-0.5 text-xs font-semibold text-wrong tabular-nums">
-                            {topicDue} từ cần ôn
+                            {topicDue} cần ôn
                           </span>
                         ) : null}
                       </div>
 
-                      <h3 className="text-lg font-semibold text-ink">
+                      <h3 className="text-base font-semibold text-ink leading-snug">
                         {topic.titleVi}
                       </h3>
                       <p
                         translate="no"
-                        className="text-sm font-medium text-ink-muted"
+                        className="text-xs font-medium text-ink-muted"
                       >
                         {topic.titleEn}
-                      </p>
-                      <p className="max-w-2xl text-[15px] leading-relaxed text-ink-muted">
-                        {topic.descriptionVi}
                       </p>
                     </div>
                   </div>
 
-                  <Link
-                    to={
-                      topicDue > 0
-                        ? `/vocabulary/study?mode=review&topic=${topic.id}`
-                        : unlearnedCount > 0
-                          ? `/vocabulary/study?mode=new&topic=${topic.id}`
-                          : `/vocabulary/study?mode=all&topic=${topic.id}`
-                    }
-                    className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-line bg-page px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:border-accent/40 hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  <p className="text-sm leading-relaxed text-ink-muted">
+                    {topic.descriptionVi}
+                  </p>
+
+                  <div
+                    role="progressbar"
+                    aria-label={`Tiến độ ${topic.titleVi}`}
+                    aria-valuenow={topicPercent}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    className="h-1.5 w-full overflow-hidden rounded-full bg-subtle"
                   >
-                    <Layers className="h-4 w-4 text-accent" aria-hidden="true" />
-                    <span>Mở thẻ học</span>
+                    <div
+                      className="h-full rounded-full bg-accent transition-[width] duration-200"
+                      style={{ width: `${topicPercent}%` }}
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <Link
+                    to={studyTo}
+                    className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-xl bg-accent px-3.5 text-sm font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <Layers className="h-4 w-4" aria-hidden="true" />
+                    <span>{studyLabel}</span>
                   </Link>
+
+                  <button
+                    type="button"
+                    aria-pressed={isSelectedTopic}
+                    onClick={() =>
+                      handleTopicChange(isSelectedTopic ? 'all' : topic.id)
+                    }
+                    className={[
+                      'inline-flex h-9 items-center justify-center rounded-xl border px-3.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                      isSelectedTopic
+                        ? 'border-accent bg-accent-soft text-accent'
+                        : 'border-line bg-page text-ink hover:border-accent/40 hover:bg-subtle',
+                    ].join(' ')}
+                  >
+                    {isSelectedTopic ? 'Đang lọc' : `Xem ${topic.cards.length} từ`}
+                  </button>
                 </div>
               </li>
             )
@@ -441,7 +548,52 @@ export function VocabularyPage() {
           </div>
         </div>
 
-        {/* Filter Bar */}
+        {/* Topic Filter Pills */}
+        <div
+          role="group"
+          aria-label="Lọc từ vựng theo chủ đề"
+          className="flex flex-wrap items-center gap-2"
+        >
+          <button
+            type="button"
+            aria-pressed={activeTopicId === 'all'}
+            onClick={() => handleTopicChange('all')}
+            className={[
+              'inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+              activeTopicId === 'all'
+                ? 'border-accent bg-accent-soft text-accent font-semibold'
+                : 'border-line bg-card text-ink-muted hover:bg-subtle hover:text-ink',
+            ].join(' ')}
+          >
+            <span>Tất cả chủ đề</span>
+            <span className="text-xs tabular-nums opacity-80">
+              ({TOTAL_VOCAB_COUNT})
+            </span>
+          </button>
+
+          {VOCAB_TOPICS.map((topic) => {
+            const selected = activeTopicId === topic.id
+            return (
+              <button
+                key={topic.id}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => handleTopicChange(topic.id)}
+                className={[
+                  'inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                  selected
+                    ? 'border-accent bg-accent-soft text-accent font-semibold'
+                    : 'border-line bg-card text-ink-muted hover:bg-subtle hover:text-ink',
+                ].join(' ')}
+              >
+                <span className="tabular-nums">{topic.order}.</span>
+                <span>{topic.titleVi}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Status Filter Bar */}
         <div
           role="group"
           aria-label="Lọc từ vựng theo trạng thái"
@@ -498,7 +650,7 @@ export function VocabularyPage() {
               {activeFilter === 'due'
                 ? 'Không có từ nào cần ôn ngay lúc này!'
                 : activeFilter === 'unlearned'
-                  ? 'Bạn đã mở học hết 20 từ trong chủ đề này!'
+                  ? `Bạn đã mở học hết ${scopedTotalCount} từ${activeTopic ? ' trong chủ đề này' : ''}!`
                   : 'Chưa có từ nào trong mục này'}
             </h3>
             <p className="mx-auto max-w-md text-[15px] text-ink-muted">
@@ -514,11 +666,15 @@ export function VocabularyPage() {
                 onClick={() => handleFilterChange('all')}
                 className="inline-flex h-10 items-center rounded-xl border border-line bg-page px-4 text-sm font-medium text-ink transition-colors duration-150 hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                Xem tất cả 20 từ
+                Xem tất cả {scopedTotalCount} từ
               </button>
-              {unlearnedCount > 0 ? (
+              {scopedUnlearnedCount > 0 ? (
                 <Link
-                  to="/vocabulary/study?mode=new"
+                  to={
+                    activeTopic
+                      ? `/vocabulary/study?mode=new&topic=${activeTopic.id}`
+                      : '/vocabulary/study?mode=new'
+                  }
                   className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 text-sm font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <span>Học từ mới</span>
