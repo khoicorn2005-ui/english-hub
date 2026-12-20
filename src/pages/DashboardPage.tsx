@@ -3,13 +3,16 @@ import {
   AudioLines,
   BookOpen,
   CheckCircle2,
+  ChevronRight,
   Headphones,
   Layers,
+  RotateCcw,
+  Sparkles,
   Target,
 } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { TOTAL_GRAMMAR_COUNT } from '../data/grammarLoader'
+import { GRAMMAR_LESSONS, TOTAL_GRAMMAR_COUNT } from '../data/grammarLoader'
 import { IPA_SOUNDS, TOTAL_IPA_COUNT } from '../data/ipaLoader'
 import { TOTAL_VOCAB_COUNT, VOCAB_CARDS } from '../data/vocabLoader'
 import { db } from '../db/database'
@@ -17,79 +20,89 @@ import { useLiveQuery } from '../hooks/useLiveQuery'
 import type { SrsReviewState } from '../types/vocab'
 import { getCardDisplayBucket } from '../utils/srs'
 
-interface RoadmapItem {
-  id: string
-  phaseLabel: string
+interface StageOneItem {
+  id: 'ipa' | 'grammar' | 'vocab'
   title: string
   description: string
-  status: 'active' | 'next' | 'planned'
-  to?: string
-  ctaLabel?: string
+  to: string
   icon: typeof AudioLines
 }
 
-const ROADMAP_ITEMS: readonly RoadmapItem[] = [
+interface UpcomingStage {
+  id: string
+  title: string
+  description: string
+  icon: typeof Headphones
+}
+
+interface TodayRecommendation {
+  title: string
+  description: string
+  primaryTo: string
+  primaryLabel: string
+  secondaryTo: string
+  secondaryLabel: string
+  icon: typeof AudioLines
+  tone: 'accent' | 'attention' | 'correct'
+}
+
+const STAGE_ONE_ITEMS: readonly StageOneItem[] = [
   {
-    id: 'module-0',
-    phaseLabel: 'Phase 1 · Bước 1',
-    title: 'Module 0: Bảng 44 âm IPA chuẩn hóa phát âm',
+    id: 'ipa',
+    title: '44 âm IPA',
     description:
-      'Làm chủ 12 nguyên âm đơn, 8 nguyên âm đôi và 24 phụ âm (vô thanh / hữu thanh) kèm mẹo khẩu hình tiếng Việt và giọng đọc Anh-Mỹ.',
-    status: 'active',
+      'Chuẩn hóa phát âm Anh–Mỹ với mẹo khẩu hình tiếng Việt dễ áp dụng.',
     to: '/ipa',
-    ctaLabel: 'Mở bảng IPA',
     icon: AudioLines,
   },
   {
-    id: 'module-1',
-    phaseLabel: 'Nền tảng · Ngữ pháp',
-    title: 'Ngữ pháp nền tảng (S-V-O & Thì cơ bản)',
+    id: 'grammar',
+    title: 'Ngữ pháp nền tảng',
     description:
-      'Tô màu cấu trúc câu đơn S-V-O, trục thời gian trực quan, bài tập điền từ – ghép câu và sổ tay lỗi sai tự động.',
-    status: 'active',
+      'Nắm chắc cấu trúc câu S–V–O, thì cơ bản và ôn lại các câu từng nhầm.',
     to: '/grammar',
-    ctaLabel: 'Mở bài ngữ pháp',
     icon: BookOpen,
   },
   {
-    id: 'module-2',
-    phaseLabel: 'Nền tảng · Từ vựng',
-    title: 'Từ vựng cốt lõi & Ôn tập thông minh',
+    id: 'vocab',
+    title: 'Từ vựng cốt lõi',
     description:
-      'Học từ vựng theo chủ đề thực tế kèm phát âm Anh-Mỹ và lịch nhắc ôn tự động đúng lúc bạn sắp quên.',
-    status: 'active',
+      'Học từ theo chủ đề quen thuộc kèm lịch nhắc ôn tự động đúng thời điểm.',
     to: '/vocabulary',
-    ctaLabel: 'Mở từ vựng',
     icon: Layers,
   },
+]
+
+const UPCOMING_STAGES: readonly UpcomingStage[] = [
   {
-    id: 'phase-2',
-    phaseLabel: 'Phase 2',
-    title: 'Đọc hiểu tra từ & Nghe chép chính tả (Dictation)',
+    id: 'stage-2',
+    title: 'Chặng 2: Đọc hiểu & Nghe chép',
     description:
-      'Hoàn thiện 12 thì cốt lõi, bấm tra từ trong bài đọc lưu thẳng vào SRS và luyện nghe chép chính tả.',
-    status: 'planned',
+      'Đọc đoạn ngắn tra từ ngay trên bài và luyện nghe chép chính tả.',
     icon: Headphones,
   },
   {
-    id: 'phase-3',
-    phaseLabel: 'Phase 3 · Đích đến',
-    title: 'Phòng luyện TOEIC 4 kỹ năng (450 L&R · 185 S&W)',
+    id: 'stage-3',
+    title: 'Chặng 3: Thực chiến TOEIC 4 kỹ năng',
     description:
-      'Luyện đề bấm giờ Nghe – Đọc, ghi âm Speaking tự nghe lại và luyện Writing theo tiêu chí thực tế.',
-    status: 'planned',
+      'Luyện đề bấm giờ Nghe–Đọc và thực hành Nói–Viết theo chuẩn đầu ra.',
     icon: Target,
   },
 ]
 
 export function DashboardPage() {
+  const userSettings = useLiveQuery(
+    () => db.userSettings.get('default'),
+    [],
+    undefined,
+  )
   const ipaProgressList = useLiveQuery(() => db.ipaProgress.toArray(), [], [])
   const grammarProgressList = useLiveQuery(
     () => db.grammarProgress.toArray(),
     [],
     [],
   )
-  const unresolvedGrammarMistakes = useLiveQuery(
+  const unresolvedMistakesCount = useLiveQuery(
     () =>
       db.mistakes
         .where('source')
@@ -108,7 +121,7 @@ export function DashboardPage() {
     { items: [] as SrsReviewState[], nowMs: 0 },
   )
 
-  const { masteredCount, nextSoundToLearn, ipaPercent } = useMemo(() => {
+  const { masteredIpaCount, nextSoundToLearn } = useMemo(() => {
     const masteredIds = new Set<string>()
     for (const record of ipaProgressList) {
       if (record.mastered) {
@@ -117,22 +130,30 @@ export function DashboardPage() {
     }
     const nextSound =
       IPA_SOUNDS.find((sound) => !masteredIds.has(sound.id)) ?? IPA_SOUNDS[0]
-    const count = masteredIds.size
-    const percent = Math.round((count / TOTAL_IPA_COUNT) * 100)
 
     return {
-      masteredCount: count,
+      masteredIpaCount: masteredIds.size,
       nextSoundToLearn: nextSound,
-      ipaPercent: percent,
     }
   }, [ipaProgressList])
 
-  const completedGrammarCount = useMemo(
-    () => grammarProgressList.filter((record) => record.completed).length,
-    [grammarProgressList],
-  )
+  const { completedGrammarCount, nextGrammarLesson } = useMemo(() => {
+    const completedIds = new Set<string>()
+    for (const record of grammarProgressList) {
+      if (record.completed) {
+        completedIds.add(record.lessonId)
+      }
+    }
+    const nextLesson =
+      GRAMMAR_LESSONS.find((lesson) => !completedIds.has(lesson.id)) ?? null
 
-  const { rememberedVocabCount, dueVocabCount, vocabPercent } = useMemo(() => {
+    return {
+      completedGrammarCount: completedIds.size,
+      nextGrammarLesson: nextLesson,
+    }
+  }, [grammarProgressList])
+
+  const { rememberedVocabCount, dueVocabCount } = useMemo(() => {
     const stateMap = new Map<string, SrsReviewState>()
     for (const record of vocabSnapshot.items) {
       stateMap.set(record.cardId, record)
@@ -147,311 +168,374 @@ export function DashboardPage() {
       if (bucket === 'remembered') remembered += 1
       else if (bucket === 'due') due += 1
     }
-    const percent =
-      TOTAL_VOCAB_COUNT > 0
-        ? Math.round((remembered / TOTAL_VOCAB_COUNT) * 100)
-        : 0
     return {
       rememberedVocabCount: remembered,
       dueVocabCount: due,
-      vocabPercent: percent,
     }
   }, [vocabSnapshot])
 
-  const allIpaMastered = masteredCount >= TOTAL_IPA_COUNT
+  const allIpaMastered = masteredIpaCount >= TOTAL_IPA_COUNT
   const allGrammarCompleted = completedGrammarCount >= TOTAL_GRAMMAR_COUNT
   const allVocabRemembered =
     rememberedVocabCount >= TOTAL_VOCAB_COUNT && dueVocabCount === 0
 
+  const targetToeicLR = userSettings?.targetToeicLR ?? 450
+  const targetToeicSW = userSettings?.targetToeicSW ?? 185
+
+  const todayRecommendation = useMemo<TodayRecommendation>(() => {
+    if (dueVocabCount > 0) {
+      return {
+        title: `Ôn tập ${dueVocabCount} từ vựng đến hạn hôm nay`,
+        description:
+          'Nhắc lại nhanh trong Chế độ tập trung đúng lúc bạn sắp quên để giữ trí nhớ lâu dài.',
+        primaryTo: '/vocabulary/study?mode=review',
+        primaryLabel: 'Ôn từ vựng ngay',
+        secondaryTo: '/vocabulary',
+        secondaryLabel: 'Xem kho từ vựng',
+        icon: Layers,
+        tone: 'attention',
+      }
+    }
+
+    if (unresolvedMistakesCount > 0) {
+      return {
+        title: `Sửa ${unresolvedMistakesCount} câu trong Sổ tay lỗi sai`,
+        description:
+          'Làm lại các câu ngữ pháp từng nhầm trong Chế độ tập trung để gỡ hẳn lỗ hổng cũ.',
+        primaryTo: '/grammar/mistakes/review',
+        primaryLabel: 'Sửa lỗi sai ngay',
+        secondaryTo: '/grammar?tab=mistakes',
+        secondaryLabel: 'Mở sổ tay lỗi sai',
+        icon: RotateCcw,
+        tone: 'attention',
+      }
+    }
+
+    if (!allIpaMastered) {
+      return {
+        title:
+          masteredIpaCount === 0
+            ? 'Bắt đầu với âm đầu tiên trong bảng 44 âm IPA'
+            : `Tiếp tục luyện âm /${nextSoundToLearn.symbol}/`,
+        description: `${nextSoundToLearn.vietnameseHint}. Học trong Chế độ tập trung chỉ mất khoảng 2 phút.`,
+        primaryTo: `/ipa/${nextSoundToLearn.id}`,
+        primaryLabel:
+          masteredIpaCount === 0
+            ? 'Học âm đầu tiên'
+            : `Luyện /${nextSoundToLearn.symbol}/ ngay`,
+        secondaryTo: '/ipa',
+        secondaryLabel: 'Xem bảng 44 âm',
+        icon: AudioLines,
+        tone: 'accent',
+      }
+    }
+
+    if (!allGrammarCompleted && nextGrammarLesson) {
+      return {
+        title: `Học tiếp: ${nextGrammarLesson.titleVi}`,
+        description: nextGrammarLesson.summaryVi,
+        primaryTo: `/grammar/${nextGrammarLesson.id}`,
+        primaryLabel: 'Vào bài học ngay',
+        secondaryTo: '/grammar',
+        secondaryLabel: 'Xem danh sách bài',
+        icon: BookOpen,
+        tone: 'accent',
+      }
+    }
+
+    if (rememberedVocabCount < TOTAL_VOCAB_COUNT) {
+      return {
+        title: 'Học thêm từ vựng cốt lõi mới',
+        description:
+          'Nền tảng phát âm và ngữ pháp đã sẵn sàng. Mở thêm vài từ mới trong Chế độ tập trung nhé.',
+        primaryTo: '/vocabulary/study?mode=new',
+        primaryLabel: 'Học từ mới ngay',
+        secondaryTo: '/vocabulary',
+        secondaryLabel: 'Xem kho từ vựng',
+        icon: Layers,
+        tone: 'accent',
+      }
+    }
+
+    return {
+      title: 'Bạn đã hoàn thành Chặng 1: Xây gốc vững chắc!',
+      description:
+        'Giữ nhịp học mỗi ngày bằng cách ôn lại nhanh bảng âm IPA hoặc kho từ vựng trong Chế độ tập trung.',
+      primaryTo: '/vocabulary',
+      primaryLabel: 'Mở kho từ vựng',
+      secondaryTo: '/ipa',
+      secondaryLabel: 'Xem bảng 44 âm',
+      icon: CheckCircle2,
+      tone: 'correct',
+    }
+  }, [
+    dueVocabCount,
+    unresolvedMistakesCount,
+    allIpaMastered,
+    masteredIpaCount,
+    nextSoundToLearn,
+    allGrammarCompleted,
+    nextGrammarLesson,
+    rememberedVocabCount,
+  ])
+
+  const HeroIcon = todayRecommendation.icon
+
+  const stageOneDoneMap: Record<StageOneItem['id'], boolean> = {
+    ipa: allIpaMastered,
+    grammar: allGrammarCompleted,
+    vocab: allVocabRemembered,
+  }
+
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <header className="space-y-2">
-        <p className="text-sm font-medium text-accent">
-          Giai đoạn 1 · Xây gốc vững chắc
-        </p>
+    <div className="space-y-7">
+      {/* Compact Header */}
+      <header className="space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-sm font-medium text-accent">
+            Chặng 1: Xây gốc vững chắc
+          </p>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1 text-xs font-medium text-ink-muted tabular-nums">
+            <Target className="h-3.5 w-3.5 text-accent shrink-0" aria-hidden="true" />
+            <span>
+              Mục tiêu: TOEIC {targetToeicLR} Nghe–Đọc · {targetToeicSW} Nói–Viết
+            </span>
+          </span>
+        </div>
         <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-          Lộ trình tiếng Anh từ Mất gốc → TOEIC 4 Kỹ năng
+          Tổng quan học tập
         </h1>
-        <p className="max-w-2xl text-base text-ink-muted">
-          Học chậm mà chắc, mỗi buổi tập trung vào một mục tiêu nhỏ. Toàn bộ tiến độ
-          được lưu trực tiếp trên thiết bị của bạn và có thể sao lưu bất cứ lúc nào.
-        </p>
       </header>
 
-      {/* Primary Action Card */}
+      {/* Dynamic Hero Card: Hôm nay học gì? */}
       <section
-        aria-labelledby="next-step-heading"
+        aria-labelledby="today-heading"
         className="rounded-2xl border border-line bg-card p-6 sm:p-7"
       >
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-2 min-w-0">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">
-              <AudioLines className="h-3.5 w-3.5" aria-hidden="true" />
-              Mục tiêu hiện tại · Module 0
+            <span
+              className={[
+                'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold',
+                todayRecommendation.tone === 'attention'
+                  ? 'bg-wrong-bg text-wrong'
+                  : todayRecommendation.tone === 'correct'
+                    ? 'bg-correct-bg text-correct'
+                    : 'bg-accent-soft text-accent',
+              ].join(' ')}
+            >
+              <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Hôm nay học gì?</span>
             </span>
             <h2
-              id="next-step-heading"
-              className="text-xl font-semibold text-ink"
+              id="today-heading"
+              className="flex items-center gap-2 text-xl font-semibold text-ink"
             >
-              {allIpaMastered
-                ? 'Bạn đã nắm vững toàn bộ 44 âm IPA!'
-                : masteredCount === 0
-                  ? 'Bắt đầu với âm đầu tiên trong bảng 44 âm IPA'
-                  : `Tiếp tục luyện âm /${nextSoundToLearn.symbol}/`}
+              <HeroIcon
+                className={[
+                  'h-5 w-5 shrink-0',
+                  todayRecommendation.tone === 'attention'
+                    ? 'text-wrong'
+                    : todayRecommendation.tone === 'correct'
+                      ? 'text-correct'
+                      : 'text-accent',
+                ].join(' ')}
+                aria-hidden="true"
+              />
+              <span>{todayRecommendation.title}</span>
             </h2>
-            <p className="max-w-xl text-base text-ink-muted">
-              {allIpaMastered
-                ? 'Bạn có thể mở lại bất kỳ âm nào trong bảng IPA để ôn luyện phản xạ phát âm chuẩn Anh-Mỹ.'
-                : `${nextSoundToLearn.vietnameseHint}. Học trong Focus Mode không xao nhãng chỉ mất khoảng 2 phút mỗi âm.`}
+            <p className="max-w-xl text-[15px] leading-relaxed text-ink-muted">
+              {todayRecommendation.description}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <Link
-              to={`/ipa/${nextSoundToLearn.id}`}
+              to={todayRecommendation.primaryTo}
               className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card"
             >
-              <span>
-                {allIpaMastered
-                  ? 'Ôn lại trong Focus Mode'
-                  : masteredCount === 0
-                    ? 'Học âm đầu tiên'
-                    : `Luyện /${nextSoundToLearn.symbol}/ ngay`}
-              </span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <span>{todayRecommendation.primaryLabel}</span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </Link>
             <Link
-              to="/ipa"
+              to={todayRecommendation.secondaryTo}
               className="inline-flex h-11 items-center justify-center rounded-xl border border-line bg-page px-4 text-sm font-medium text-ink transition-colors duration-150 hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card"
             >
-              Xem bảng 44 âm
+              {todayRecommendation.secondaryLabel}
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Progress Stats */}
-      <section aria-label="Thống kê tiến độ" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-line bg-card p-5 space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-sm font-medium text-ink-muted">
-              Bảng 44 âm IPA
-            </span>
-            <span className="text-xs font-semibold text-accent tabular-nums">
-              {ipaPercent}%
-            </span>
-          </div>
-          <p className="text-2xl font-bold text-ink tabular-nums">
-            {masteredCount}{' '}
-            <span className="text-base font-normal text-ink-muted">
-              / {TOTAL_IPA_COUNT} âm
-            </span>
-          </p>
-          <div
-            role="progressbar"
-            aria-label="Tiến độ nắm vững 44 âm IPA"
-            aria-valuenow={ipaPercent}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            className="h-2 w-full overflow-hidden rounded-full bg-subtle"
-          >
-            <div
-              className="h-full rounded-full bg-accent transition-[width] duration-200"
-              style={{ width: `${ipaPercent}%` }}
-            />
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-line bg-card p-5 space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-sm font-medium text-ink-muted">
-              Từ vựng cốt lõi
-            </span>
-            <span className="text-xs font-semibold text-accent tabular-nums">
-              {vocabPercent}%
-            </span>
-          </div>
-          <p className="text-2xl font-bold text-ink tabular-nums">
-            {rememberedVocabCount}{' '}
-            <span className="text-base font-normal text-ink-muted">
-              / {TOTAL_VOCAB_COUNT} từ
-            </span>
-          </p>
-          <div
-            role="progressbar"
-            aria-label="Tiến độ ghi nhớ từ vựng cốt lõi"
-            aria-valuenow={vocabPercent}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            className="h-2 w-full overflow-hidden rounded-full bg-subtle"
-          >
-            <div
-              className="h-full rounded-full bg-accent transition-[width] duration-200"
-              style={{ width: `${vocabPercent}%` }}
-            />
-          </div>
-          {dueVocabCount > 0 ? (
-            <Link
-              to="/vocabulary/study?mode=review"
-              className="inline-flex text-xs font-semibold text-wrong hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
-            >
-              {dueVocabCount} từ cần ôn hôm nay →
-            </Link>
-          ) : null}
-        </div>
-
-        <div className="rounded-2xl border border-line bg-card p-5 space-y-2">
-          <span className="text-sm font-medium text-ink-muted">
-            Mục tiêu Nghe – Đọc
+      {/* Real-time Stats Row (4 compact equal tiles) */}
+      <section
+        aria-label="Số liệu học tập hiện tại"
+        className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
+      >
+        <Link
+          to="/ipa"
+          className="group rounded-2xl border border-line bg-card p-4 transition-colors duration-150 hover:border-accent/40 hover:bg-subtle/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          <span className="text-xs font-medium text-ink-muted">
+            Tiến độ IPA
           </span>
-          <p className="text-2xl font-bold text-ink tabular-nums">
-            450{' '}
-            <span className="text-base font-normal text-ink-muted">
-              TOEIC L&amp;R
+          <p className="mt-1.5 text-2xl font-bold text-ink tabular-nums">
+            {masteredIpaCount}
+            <span className="text-sm font-normal text-ink-muted">
+              /{TOTAL_IPA_COUNT}
             </span>
           </p>
-          <p className="text-sm text-ink-muted">
-            Nền tảng phát âm + ngữ pháp + từ vựng cốt lõi
-          </p>
-        </div>
+          <p className="mt-1 text-xs text-ink-muted">âm đã nắm vững</p>
+        </Link>
 
-        <div className="rounded-2xl border border-line bg-card p-5 space-y-2">
-          <span className="text-sm font-medium text-ink-muted">
-            Mục tiêu Nói – Viết
+        <Link
+          to="/grammar"
+          className="group rounded-2xl border border-line bg-card p-4 transition-colors duration-150 hover:border-accent/40 hover:bg-subtle/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          <span className="text-xs font-medium text-ink-muted">
+            Bài Ngữ pháp
           </span>
-          <p className="text-2xl font-bold text-ink tabular-nums">
-            185{' '}
-            <span className="text-base font-normal text-ink-muted">
-              TOEIC S&amp;W
+          <p className="mt-1.5 text-2xl font-bold text-ink tabular-nums">
+            {completedGrammarCount}
+            <span className="text-sm font-normal text-ink-muted">
+              /{TOTAL_GRAMMAR_COUNT}
             </span>
           </p>
-          <p className="text-sm text-ink-muted">
-            Giao tiếp rõ ràng &amp; viết email công việc cơ bản
+          <p className="mt-1 text-xs text-ink-muted">bài đã hoàn thành</p>
+        </Link>
+
+        <Link
+          to="/vocabulary"
+          className="group rounded-2xl border border-line bg-card p-4 transition-colors duration-150 hover:border-accent/40 hover:bg-subtle/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          <span className="text-xs font-medium text-ink-muted">Từ vựng</span>
+          <p className="mt-1.5 text-2xl font-bold text-ink tabular-nums">
+            {rememberedVocabCount}
+            <span className="ml-1 text-sm font-normal text-ink-muted">
+              đã nhớ
+            </span>
           </p>
-        </div>
+          <p
+            className={[
+              'mt-1 text-xs tabular-nums',
+              dueVocabCount > 0 ? 'font-semibold text-wrong' : 'text-ink-muted',
+            ].join(' ')}
+          >
+            {dueVocabCount} cần ôn
+          </p>
+        </Link>
+
+        <Link
+          to="/grammar?tab=mistakes"
+          className="group rounded-2xl border border-line bg-card p-4 transition-colors duration-150 hover:border-accent/40 hover:bg-subtle/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          <span className="text-xs font-medium text-ink-muted">
+            Sổ tay lỗi sai
+          </span>
+          <p
+            className={[
+              'mt-1.5 text-2xl font-bold tabular-nums',
+              unresolvedMistakesCount > 0 ? 'text-wrong' : 'text-ink',
+            ].join(' ')}
+          >
+            {unresolvedMistakesCount}
+          </p>
+          <p className="mt-1 text-xs text-ink-muted">câu cần sửa</p>
+        </Link>
       </section>
 
-      {/* Roadmap */}
+      {/* Compact Learning Roadmap */}
       <section aria-labelledby="roadmap-heading" className="space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="roadmap-heading" className="text-xl font-semibold text-ink">
-            Lộ trình học theo từng Phase
+          <h2 id="roadmap-heading" className="text-lg font-semibold text-ink">
+            Lộ trình học tập
           </h2>
-          <span className="text-sm text-ink-muted">
-            Hoàn thiện lần lượt từ gốc đến 4 kỹ năng
+          <span className="text-xs font-medium text-accent">
+            Đang ở Chặng 1: Xây gốc vững chắc
           </span>
         </div>
 
-        <ol className="space-y-3">
-          {ROADMAP_ITEMS.map((item) => {
+        {/* Stage 1: Active Foundation */}
+        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
+          {STAGE_ONE_ITEMS.map((item) => {
             const Icon = item.icon
-            const isModule0 = item.id === 'module-0'
-            const isModule1 = item.id === 'module-1'
-            const isModule2 = item.id === 'module-2'
-            const isDone = isModule0
-              ? allIpaMastered
-              : isModule1
-                ? allGrammarCompleted
-                : isModule2
-                  ? allVocabRemembered
-                  : false
-            const activeProgressText = isModule0
-              ? `${masteredCount}/${TOTAL_IPA_COUNT}`
-              : isModule1
-                ? `${completedGrammarCount}/${TOTAL_GRAMMAR_COUNT}`
-                : `${rememberedVocabCount}/${TOTAL_VOCAB_COUNT}`
-
+            const isDone = stageOneDoneMap[item.id]
             return (
-              <li
-                key={item.id}
-                className="rounded-2xl border border-line bg-card p-5 transition-colors duration-150"
-              >
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="flex items-start gap-4 min-w-0">
+              <li key={item.id}>
+                <Link
+                  to={item.to}
+                  className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors duration-150 hover:bg-subtle/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
                     <span
                       className={[
-                        'mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl',
+                        'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl',
                         isDone
                           ? 'bg-correct-bg text-correct'
-                          : item.status === 'active'
-                            ? 'bg-accent-soft text-accent'
-                            : 'bg-subtle text-ink-muted',
+                          : 'bg-accent-soft text-accent',
                       ].join(' ')}
                     >
                       {isDone ? (
-                        <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+                        <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                       ) : (
-                        <Icon className="h-5 w-5" aria-hidden="true" />
+                        <Icon className="h-4 w-4" aria-hidden="true" />
                       )}
                     </span>
-
-                    <div className="space-y-1 min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
-                          {item.phaseLabel}
-                        </span>
-                        {item.status === 'active' ? (
-                          <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent tabular-nums">
-                            {isDone
-                              ? 'Đã hoàn thành'
-                              : `Sẵn sàng · ${activeProgressText}`}
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <h3 className="text-[15px] font-semibold text-ink">
+                          {item.title}
+                        </h3>
+                        {isDone ? (
+                          <span className="rounded-full bg-correct-bg px-2 py-0.5 text-[11px] font-semibold text-correct">
+                            Hoàn thành
                           </span>
-                        ) : item.status === 'next' ? (
-                          <span className="rounded-full bg-subtle px-2.5 py-0.5 text-xs font-medium text-ink-muted">
-                            Sắp mở ở chặng tiếp theo
-                          </span>
-                        ) : (
-                          <span className="rounded-full bg-subtle px-2.5 py-0.5 text-xs font-medium text-ink-muted">
-                            Kế hoạch
-                          </span>
-                        )}
-                        {isModule1 && unresolvedGrammarMistakes > 0 ? (
-                          <Link
-                            to="/grammar?tab=mistakes"
-                            className="rounded-full bg-wrong-bg px-2.5 py-0.5 text-xs font-semibold text-wrong tabular-nums transition-opacity duration-150 hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                          >
-                            {unresolvedGrammarMistakes} câu cần ôn
-                          </Link>
-                        ) : null}
-                        {isModule2 && dueVocabCount > 0 ? (
-                          <Link
-                            to="/vocabulary/study?mode=review"
-                            className="rounded-full bg-wrong-bg px-2.5 py-0.5 text-xs font-semibold text-wrong tabular-nums transition-opacity duration-150 hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                          >
-                            {dueVocabCount} từ cần ôn
-                          </Link>
                         ) : null}
                       </div>
-
-                      <h3 className="text-base font-semibold text-ink">
-                        {item.title}
-                      </h3>
-                      <p className="text-[15px] leading-relaxed text-ink-muted">
+                      <p className="line-clamp-2 text-sm text-ink-muted sm:line-clamp-1">
                         {item.description}
                       </p>
                     </div>
                   </div>
-
-                  {item.to ? (
-                    <Link
-                      to={item.to}
-                      className={[
-                        'inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl px-4 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-                        item.status === 'active'
-                          ? 'bg-accent text-accent-ink hover:bg-accent-hover'
-                          : 'border border-line bg-page text-ink-muted hover:bg-subtle hover:text-ink',
-                      ].join(' ')}
-                    >
-                      <span>{item.ctaLabel}</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  ) : null}
-                </div>
+                  <ChevronRight
+                    className="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-ink"
+                    aria-hidden="true"
+                  />
+                </Link>
               </li>
             )
           })}
-        </ol>
+        </ul>
+
+        {/* Stages 2 & 3: Lightweight upcoming preview */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {UPCOMING_STAGES.map((stage) => {
+            const Icon = stage.icon
+            return (
+              <div
+                key={stage.id}
+                className="flex items-start gap-3 rounded-2xl border border-dashed border-line bg-card/60 px-4 py-3.5"
+              >
+                <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-subtle text-ink-muted">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div className="min-w-0 space-y-0.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-sm font-semibold text-ink">
+                      {stage.title}
+                    </h3>
+                    <span className="rounded-full bg-subtle px-2 py-0.5 text-[11px] font-medium text-ink-muted">
+                      Sắp mở
+                    </span>
+                  </div>
+                  <p className="text-xs leading-relaxed text-ink-muted">
+                    {stage.description}
+                  </p>
+                </div>
+              </div>
+            )
+          })}
+        </div>
       </section>
     </div>
   )

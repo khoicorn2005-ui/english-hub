@@ -24,8 +24,66 @@ interface NavItemConfig {
   label: string
   icon: typeof LayoutDashboard
   badge?: string
+  badgeTitle?: string
   badgeTone?: 'default' | 'attention'
   end?: boolean
+}
+
+function SidebarNav({ items }: { items: readonly NavItemConfig[] }) {
+  return (
+    <nav aria-label="Điều hướng chính" className="flex flex-col gap-1">
+      {items.map((item) => {
+        const Icon = item.icon
+        return (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            end={item.end}
+            className={({ isActive }) =>
+              [
+                'group flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-[15px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card',
+                isActive
+                  ? 'bg-accent-soft text-accent'
+                  : 'text-ink-muted hover:bg-subtle hover:text-ink',
+              ].join(' ')
+            }
+          >
+            {({ isActive }) => (
+              <>
+                <span className="flex items-center gap-2.5 shrink-0">
+                  <Icon
+                    className={[
+                      'h-4 w-4 shrink-0',
+                      isActive
+                        ? 'text-accent'
+                        : 'text-ink-muted group-hover:text-ink',
+                    ].join(' ')}
+                    aria-hidden="true"
+                  />
+                  <span className="whitespace-nowrap">{item.label}</span>
+                </span>
+                {item.badge ? (
+                  <span
+                    title={item.badgeTitle}
+                    className={[
+                      'shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums',
+                      item.badgeTone === 'attention'
+                        ? 'bg-wrong-bg text-wrong'
+                        : isActive
+                          ? 'bg-card text-accent'
+                          : 'bg-subtle text-ink-muted',
+                    ].join(' ')}
+                  >
+                    {item.badge}
+                  </span>
+                ) : null}
+              </>
+            )}
+          </NavLink>
+        )
+      })}
+    </nav>
+  )
 }
 
 export function AppLayout({ children }: { children: ReactNode }) {
@@ -83,92 +141,54 @@ export function AppLayout({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [mobileMenuOpen])
 
-  const navItems: NavItemConfig[] = [
-    {
-      to: '/',
-      label: 'Tổng quan',
-      icon: LayoutDashboard,
-      end: true,
-    },
-    {
-      to: '/ipa',
-      label: '44 âm IPA',
-      icon: AudioLines,
-      badge: `${masteredIpaCount}/${TOTAL_IPA_COUNT}`,
-    },
-    {
-      to: '/grammar',
-      label: 'Ngữ pháp',
-      icon: BookOpen,
-      badge: `${completedGrammarCount}/${TOTAL_GRAMMAR_COUNT}`,
-    },
-    {
-      to: '/vocabulary',
-      label: 'Từ vựng',
-      icon: Layers,
-      badge:
-        dueVocabCount > 0
-          ? `${dueVocabCount} cần ôn`
-          : `${rememberedVocabCount}/${TOTAL_VOCAB_COUNT}`,
-      badgeTone: dueVocabCount > 0 ? 'attention' : 'default',
-    },
-    {
-      to: '/settings',
-      label: 'Cài đặt',
-      icon: Settings,
-    },
-  ]
-
-  const renderNavLinks = () => (
-    <nav aria-label="Điều hướng chính" className="flex flex-col gap-1.5">
-      {navItems.map((item) => {
-        const Icon = item.icon
-        return (
-          <NavLink
-            key={item.to}
-            to={item.to}
-            end={item.end}
-            className={({ isActive }) =>
-              [
-                'group flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-[15px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card',
-                isActive
-                  ? 'bg-accent-soft text-accent'
-                  : 'text-ink-muted hover:bg-subtle hover:text-ink',
-              ].join(' ')
-            }
-          >
-            {({ isActive }) => (
-              <>
-                <span className="flex items-center gap-3 min-w-0">
-                  <Icon
-                    className={[
-                      'h-4 w-4 shrink-0',
-                      isActive ? 'text-accent' : 'text-ink-muted group-hover:text-ink',
-                    ].join(' ')}
-                    aria-hidden="true"
-                  />
-                  <span className="truncate">{item.label}</span>
-                </span>
-                {item.badge ? (
-                  <span
-                    className={[
-                      'shrink-0 rounded-full px-2 py-0.5 text-xs font-medium tabular-nums',
-                      item.badgeTone === 'attention'
-                        ? 'bg-wrong-bg text-wrong font-semibold'
-                        : isActive
-                          ? 'bg-card text-accent'
-                          : 'bg-subtle text-ink-muted',
-                    ].join(' ')}
-                  >
-                    {item.badge}
-                  </span>
-                ) : null}
-              </>
-            )}
-          </NavLink>
-        )
-      })}
-    </nav>
+  const navItems = useMemo<NavItemConfig[]>(
+    () => [
+      {
+        to: '/',
+        label: 'Tổng quan',
+        icon: LayoutDashboard,
+        end: true,
+      },
+      {
+        to: '/ipa',
+        label: '44 âm IPA',
+        icon: AudioLines,
+        badge: `${masteredIpaCount}/${TOTAL_IPA_COUNT}`,
+        badgeTitle: `Đã nắm ${masteredIpaCount} trên ${TOTAL_IPA_COUNT} âm IPA`,
+      },
+      {
+        to: '/grammar',
+        label: 'Ngữ pháp',
+        icon: BookOpen,
+        badge: `${completedGrammarCount}/${TOTAL_GRAMMAR_COUNT}`,
+        badgeTitle: `Đã hoàn thành ${completedGrammarCount} trên ${TOTAL_GRAMMAR_COUNT} bài ngữ pháp`,
+      },
+      {
+        to: '/vocabulary',
+        label: 'Từ vựng',
+        icon: Layers,
+        badge:
+          dueVocabCount > 0
+            ? `Ôn ${dueVocabCount}`
+            : `${rememberedVocabCount}/${TOTAL_VOCAB_COUNT}`,
+        badgeTitle:
+          dueVocabCount > 0
+            ? `${dueVocabCount} từ cần ôn hôm nay`
+            : `Đã nhớ ${rememberedVocabCount} trên ${TOTAL_VOCAB_COUNT} từ`,
+        badgeTone: dueVocabCount > 0 ? 'attention' : 'default',
+      },
+      {
+        to: '/settings',
+        label: 'Cài đặt',
+        icon: Settings,
+      },
+    ],
+    [
+      masteredIpaCount,
+      completedGrammarCount,
+      dueVocabCount,
+      rememberedVocabCount,
+    ],
   )
 
   return (
@@ -241,7 +261,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
-              {renderNavLinks()}
+              <SidebarNav items={navItems} />
             </div>
             <div className="border-t border-line pt-4">
               <ThemeToggleButton variant="sidebar" />
@@ -262,16 +282,16 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 <Compass className="h-5 w-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p translate="no" className="text-base font-semibold leading-tight text-ink truncate">
+                <p translate="no" className="text-base font-semibold leading-tight text-ink whitespace-nowrap">
                   English Hub
                 </p>
-                <p className="text-xs text-ink-muted truncate">
-                  Zero → TOEIC 4 Skills
+                <p className="text-xs text-ink-muted whitespace-nowrap">
+                  Lộ trình TOEIC 4 kỹ năng
                 </p>
               </div>
             </Link>
 
-            {renderNavLinks()}
+            <SidebarNav items={navItems} />
           </div>
 
           <div className="space-y-3 border-t border-line pt-4">
