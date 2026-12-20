@@ -6,6 +6,7 @@ import {
   X,
 } from 'lucide-react'
 import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { getPartOfSpeechLabelVi } from '../../data/vocabLoader'
 import type { ReadingGlossaryEntry } from '../../types/reading'
 import type { SpeechRate } from '../../types/settings'
@@ -178,7 +179,7 @@ export function WordLookupCard({
 
   const desktopStyle = isDesktop ? computeDesktopPopoverStyle(lookup) : undefined
 
-  return (
+  const content = (
     <>
       {/* Mobile backdrop for bottom sheet */}
       {!isDesktop ? (
@@ -416,4 +417,10 @@ export function WordLookupCard({
       </div>
     </>
   )
+
+  if (typeof document === 'undefined') {
+    return content
+  }
+
+  return createPortal(content, document.body)
 }

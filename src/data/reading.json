@@ -5,9 +5,20 @@
     "title": "Email thông báo đổi giờ họp nhóm",
     "titleEn": "Update on Friday Team Meeting",
     "category": "email",
+    "layoutType": "email",
     "level": "A1",
     "estimatedMinutes": 4,
     "summaryVi": "Email công sở ngắn thông báo dời lịch họp sang buổi chiều, đổi phòng họp và nhắc tài liệu cần chuẩn bị.",
+    "meta": {
+      "email": {
+        "senderName": "Linh Tran",
+        "senderEmail": "linh.tran@brightdesk.com",
+        "recipient": "Marketing Team",
+        "subject": "Update on Friday Team Meeting",
+        "sentTime": "Thứ Tư, 10:15",
+        "attachmentLabel": "Monthly_Budget_Report.pdf"
+      }
+    },
     "metaLines": [
       { "label": "Người gửi", "value": "Linh Tran <linh.tran@brightdesk.com>" },
       { "label": "Người nhận", "value": "Marketing Team" },
@@ -236,9 +247,21 @@
     "title": "Thông báo giờ mở cửa & ưu đãi cuối tuần",
     "titleEn": "Weekend Hours & Special Offer",
     "category": "notice",
+    "layoutType": "notice",
     "level": "A1",
     "estimatedMinutes": 4,
     "summaryVi": "Thông báo tại tiệm bánh và cà phê về việc kéo dài giờ mở cửa cuối tuần cùng chương trình giảm giá cho thành viên.",
+    "meta": {
+      "notice": {
+        "issuer": "Green Leaf Bakery & Coffee",
+        "badgeText": "Thông báo mới",
+        "highlights": [
+          "T7 & CN: 7:00 – 21:00",
+          "Giảm 20% thẻ thành viên",
+          "Chi nhánh Main Street"
+        ]
+      }
+    },
     "metaLines": [
       { "label": "Cửa hàng", "value": "Green Leaf Bakery & Coffee" },
       { "label": "Nội dung", "value": "Weekend Hours & Special Offer" }
@@ -464,9 +487,16 @@
     "title": "Hội thoại xác nhận giao hàng",
     "titleEn": "Delivery Appointment Confirmation",
     "category": "dialogue",
+    "layoutType": "chat",
     "level": "A2",
     "estimatedMinutes": 5,
     "summaryVi": "Đoạn tin nhắn ngắn giữa khách hàng và bộ phận hỗ trợ để đổi phương án nhận kiện hàng khi vắng nhà.",
+    "meta": {
+      "chat": {
+        "channelName": "QuickShip Support Chat",
+        "statusText": "Hỗ trợ giao hàng trực tuyến"
+      }
+    },
     "metaLines": [
       { "label": "Kênh hỗ trợ", "value": "QuickShip Support Chat" },
       { "label": "Chủ đề", "value": "Delivery Appointment Confirmation" }
@@ -475,30 +505,35 @@
       {
         "id": "dl-p1",
         "speaker": "Minh",
+        "side": "right",
         "en": "Hi! I received a message that my desk lamp package is arriving today, but I will not be home until 6:00 PM.",
         "vi": "Chào bạn! Mình nhận được tin nhắn báo kiện hàng đèn bàn sẽ giao hôm nay, nhưng đến 6:00 tối mình mới có mặt ở nhà."
       },
       {
         "id": "dl-p2",
         "speaker": "Hỗ trợ",
+        "side": "left",
         "en": "Hello Minh! Let me check your tracking number. Your courier is scheduled to arrive between 2:00 PM and 4:00 PM. Would you like to change the delivery slot?",
         "vi": "Chào Minh! Để mình kiểm tra mã vận đơn của bạn nhé. Nhân viên giao hàng dự kiến đến trong khung 2:00 đến 4:00 chiều. Bạn có muốn đổi khung giờ giao không?"
       },
       {
         "id": "dl-p3",
         "speaker": "Minh",
+        "side": "right",
         "en": "Yes, please. Can the driver drop it off after 6:30 PM instead, or leave it at the apartment reception desk?",
         "vi": "Có chứ. Tài xế có thể giao sau 6:30 tối thay vì buổi chiều, hoặc gửi lại ở quầy lễ tân chung cư được không?"
       },
       {
         "id": "dl-p4",
         "speaker": "Hỗ trợ",
+        "side": "left",
         "en": "Good news! We can deliver it to the reception desk at 3:00 PM, and our driver will take a photo as proof. No signature is required.",
         "vi": "Tin vui cho bạn! Chúng tôi có thể gửi hàng tại quầy lễ tân lúc 3:00 chiều và tài xế sẽ chụp ảnh làm bằng chứng. Không cần ký nhận đâu ạ."
       },
       {
         "id": "dl-p5",
         "speaker": "Minh",
+        "side": "right",
         "en": "That is very convenient. Please notify me once it arrives. Thanks!",
         "vi": "Thế thì tiện quá. Nhớ báo cho mình khi hàng đến nơi nhé. Cảm ơn bạn!"
       }
@@ -709,9 +744,16 @@
     "title": "Thói quen học tập hiệu quả mỗi ngày",
     "titleEn": "Building Better Daily Focus",
     "category": "lifestyle",
+    "layoutType": "article",
     "level": "A2",
     "estimatedMinutes": 5,
     "summaryVi": "Đoạn chia sẻ ngắn về cách duy trì 20 phút học tiếng Anh đều đặn mỗi sáng mà không bị quá tải hay xao nhãng.",
+    "meta": {
+      "article": {
+        "subtitle": "Duy trì 20 phút tập trung nhẹ nhàng mỗi sáng để tạo tiến bộ bền vững mà không bị quá tải.",
+        "readingTag": "Ghi chú học tập"
+      }
+    },
     "metaLines": [
       { "label": "Chủ đề", "value": "Daily Study & Work Tips" },
       { "label": "Trọng tâm", "value": "Building Better Focus" }

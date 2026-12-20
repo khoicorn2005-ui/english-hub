@@ -1,13 +1,13 @@
 import {
   ArrowLeft,
   ArrowRight,
+  Bookmark,
   BookmarkCheck,
   CheckCircle2,
   Clock,
   Eye,
   EyeOff,
   HelpCircle,
-  Languages,
   NotebookPen,
   Quote,
   RotateCcw,
@@ -25,6 +25,7 @@ import {
 } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { FocusLayout } from '../components/FocusLayout'
+import { PassageDocumentFrame } from '../components/reading/PassageDocumentFrame'
 import {
   WordLookupCard,
   type SelectedWordLookup,
@@ -34,6 +35,7 @@ import {
   getReadingCategoryLabel,
   getReadingPassageById,
   READING_PASSAGES,
+  SAVED_READING_TOPIC_ID,
   TOTAL_READING_COUNT,
 } from '../data/readingLoader'
 import { hasCoreVocabWord } from '../data/vocabLoader'
@@ -46,12 +48,14 @@ import {
   updateUserSettings,
 } from '../db/database'
 import { useLiveQuery } from '../hooks/useLiveQuery'
-import type { ReadingPassage, ReadingQuestion } from '../types/reading'
+import type {
+  ReadingParagraph,
+  ReadingPassage,
+  ReadingQuestion,
+} from '../types/reading'
 import type { SpeechRate } from '../types/settings'
 import {
   getPassageGlossaryIndex,
-  splitParagraphByEvidence,
-  tokenizeReadingSegment,
   type ReadingToken,
 } from '../utils/readingTokens'
 import {
@@ -80,6 +84,9 @@ function ReadingPassageSession({ passage }: { passage: ReadingPassage }) {
   const [isPlayingPassage, setIsPlayingPassage] = useState(false)
   const [activeAudioParagraphIndex, setActiveAudioParagraphIndex] = useState<
     number | null
+  >(null)
+  const [playingSingleParagraphId, setPlayingSingleParagraphId] = useState<
+    string | null
   >(null)
   const [lookupSpeakingKey, setLookupSpeakingKey] = useState<string | null>(
     null,
@@ -113,13 +120,17 @@ function ReadingPassageSession({ passage }: { passage: ReadingPassage }) {
   const speechRate: SpeechRate = rateOverride ?? settings?.speechRate ?? 1.0
   const preferredVoiceName = settings?.preferredVoiceName ?? ''
 
-  const savedWordLowerSet = useMemo(() => {
+  const { savedWordLowerSet, savedInPassageCount } = useMemo(() => {
     const set = new Set<string>()
+    let inPassage = 0
     for (const item of savedVocabRecords) {
       set.add(item.wordLower)
+      if (item.sourcePassageId === passage.id) {
+        inPassage += 1
+      }
     }
-    return set
-  }, [savedVocabRecords])
+    return { savedWordLowerSet: set, savedInPassageCount: inPassage }
+  }, [savedVocabRecords, passage.id])
 
   const glossaryIndex = useMemo(
     () => getPassageGlossaryIndex(passage),
@@ -154,22 +165,24 @@ function ReadingPassageSession({ passage }: { passage: ReadingPassage }) {
     }
   }, [])
 
-  const stopPassageAudio = useCallback(() => {
+  const stopAllAudio = useCallback(() => {
     cancelSequenceRef.current?.()
     cancelSequenceRef.current = null
     stopSpeaking()
     setIsPlayingPassage(false)
     setActiveAudioParagraphIndex(null)
+    setPlayingSingleParagraphId(null)
+    setLookupSpeakingKey(null)
   }, [])
 
   const handleTogglePlayPassage = () => {
     if (!speechAvailable) return
     if (isPlayingPassage) {
-      stopPassageAudio()
+      stopAllAudio()
       return
     }
 
-    setLookupSpeakingKey(null)
+    stopAllAudio()
     const texts = passage.paragraphs.map((p) => p.en)
     cancelSequenceRef.current = speakSequence(texts, {
       rate: speechRate,
@@ -189,6 +202,31 @@ function ReadingPassageSession({ passage }: { passage: ReadingPassage }) {
     })
   }
 
+  const handleSpeakParagraph = useCallback(
+    (paragraph: ReadingParagraph) => {
+      if (!speechAvailable) return
+      if (playingSingleParagraphId === paragraph.id) {
+        stopAllAudio()
+        return
+      }
+      stopAllAudio()
+      speakEnglish(paragraph.en, {
+        rate: speechRate,
+        preferredVoiceName,
+        onStart: () => setPlayingSingleParagraphId(paragraph.id),
+        onEnd: () => setPlayingSingleParagraphId(null),
+        onError: () => setPlayingSingleParagraphId(null),
+      })
+    },
+    [
+      speechAvailable,
+      playingSingleParagraphId,
+      speechRate,
+      preferredVoiceName,
+      stopAllAudio,
+    ],
+  )
+
   const handleRateChange = useCallback((nextRate: SpeechRate) => {
     setRateOverride(nextRate)
     void updateUserSettings({ speechRate: nextRate })
@@ -197,8 +235,7 @@ function ReadingPassageSession({ passage }: { passage: ReadingPassage }) {
   const handleLookupSpeak = useCallback(
     (text: string, key: string) => {
       if (!speechAvailable) return
-      stopPassageAudio()
-      setLookupSpeakingKey(null)
+      stopAllAudio()
       speakEnglish(text, {
         rate: speechRate,
         preferredVoiceName,
@@ -207,44 +244,47 @@ function ReadingPassageSession({ passage }: { passage: ReadingPassage }) {
         onError: () => setLookupSpeakingKey(null),
       })
     },
-    [speechAvailable, speechRate, preferredVoiceName, stopPassageAudio],
+    [speechAvailable, speechRate, preferredVoiceName, stopAllAudio],
   )
 
-  const handleWordClick = (
-    token: ReadingToken,
-    tokenId: string,
-    event: MouseEvent<HTMLButtonElement>,
-  ) => {
-    stopPassageAudio()
-    const rect = event.currentTarget.getBoundingClientRect()
-    setSelectedTokenId(tokenId)
-    setSelectedLookup({
-      surfaceText: token.text,
-      glossaryEntry: token.glossaryEntry,
-      coreCard: token.coreCard,
-      anchorRect: {
-        top: rect.top,
-        bottom: rect.bottom,
-        left: rect.left,
-        right: rect.right,
-        width: rect.width,
-        height: rect.height,
-      },
-      viewportWidth: window.innerWidth,
-      viewportHeight: window.innerHeight,
-    })
-
-    // For basic words not in glossary/core vocab, also speak right away gently
-    if (!token.glossaryEntry && !token.coreCard && speechAvailable) {
-      speakEnglish(token.spokenText ?? token.text, {
-        rate: speechRate,
-        preferredVoiceName,
-        onStart: () => setLookupSpeakingKey('lookup-word'),
-        onEnd: () => setLookupSpeakingKey(null),
-        onError: () => setLookupSpeakingKey(null),
+  const handleWordClick = useCallback(
+    (
+      token: ReadingToken,
+      tokenId: string,
+      event: MouseEvent<HTMLButtonElement>,
+    ) => {
+      stopAllAudio()
+      const rect = event.currentTarget.getBoundingClientRect()
+      setSelectedTokenId(tokenId)
+      setSelectedLookup({
+        surfaceText: token.text,
+        glossaryEntry: token.glossaryEntry,
+        coreCard: token.coreCard,
+        anchorRect: {
+          top: rect.top,
+          bottom: rect.bottom,
+          left: rect.left,
+          right: rect.right,
+          width: rect.width,
+          height: rect.height,
+        },
+        viewportWidth: window.innerWidth,
+        viewportHeight: window.innerHeight,
       })
-    }
-  }
+
+      // For basic words not in glossary/core vocab, also speak right away gently
+      if (!token.glossaryEntry && !token.coreCard && speechAvailable) {
+        speakEnglish(token.spokenText ?? token.text, {
+          rate: speechRate,
+          preferredVoiceName,
+          onStart: () => setLookupSpeakingKey('lookup-word'),
+          onEnd: () => setLookupSpeakingKey(null),
+          onError: () => setLookupSpeakingKey(null),
+        })
+      }
+    },
+    [stopAllAudio, speechAvailable, speechRate, preferredVoiceName],
+  )
 
   const handleCloseLookup = useCallback(() => {
     setSelectedLookup(null)
@@ -539,138 +579,22 @@ function ReadingPassageSession({ passage }: { passage: ReadingPassage }) {
           </div>
         </section>
 
-        {/* Main Reading Surface */}
-        <section
-          aria-label="Nội dung bài đọc"
-          className="rounded-2xl border border-line bg-card p-6 sm:p-8 space-y-5"
-        >
-          {/* Optional document metadata header (Email / Store notice / Chat) */}
-          {passage.metaLines && passage.metaLines.length > 0 ? (
-            <dl className="space-y-1.5 rounded-xl border border-line bg-page px-4 py-3 text-sm">
-              {passage.metaLines.map((line) => (
-                <div
-                  key={line.label}
-                  className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5"
-                >
-                  <dt className="font-semibold text-ink-muted">
-                    {line.label}:
-                  </dt>
-                  <dd translate="no" className="text-ink break-words">
-                    {line.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
-
-          {/* Paragraphs */}
-          <div className="space-y-4">
-            {passage.paragraphs.map((paragraph, pIndex) => {
-              const isAudioActive = activeAudioParagraphIndex === pIndex
-              const isEvidenceFocused =
-                focusedEvidenceParagraphId === paragraph.id
-              const quotes = evidenceByParagraphId.get(paragraph.id) ?? []
-              const segments = splitParagraphByEvidence(paragraph.en, quotes)
-
-              return (
-                <div
-                  key={paragraph.id}
-                  ref={(el) => {
-                    paragraphRefs.current[paragraph.id] = el
-                  }}
-                  className={[
-                    'rounded-xl transition-colors duration-150',
-                    isAudioActive
-                      ? 'bg-accent-soft/45 px-3 py-2 -mx-3'
-                      : isEvidenceFocused
-                        ? 'bg-accent-soft/30 px-3 py-2 -mx-3'
-                        : '',
-                  ].join(' ')}
-                >
-                  {paragraph.speaker ? (
-                    <span className="mb-1 inline-block rounded-md bg-subtle px-2 py-0.5 text-xs font-semibold text-ink-muted">
-                      {paragraph.speaker}
-                    </span>
-                  ) : null}
-
-                  <p
-                    lang="en"
-                    translate="no"
-                    className="text-[17px] leading-[1.75] text-ink sm:text-[18px]"
-                  >
-                    {segments.map((segment, segIdx) => {
-                      const tokens = tokenizeReadingSegment(
-                        segment.text,
-                        glossaryIndex,
-                      )
-                      const renderedTokens = tokens.map((token, tokIdx) => {
-                        if (!token.interactive) {
-                          return (
-                            <span key={`${segIdx}-${tokIdx}`}>{token.text}</span>
-                          )
-                        }
-
-                        const tokenId = `${paragraph.id}-${segIdx}-${tokIdx}`
-                        const isSelected = selectedTokenId === tokenId
-                        const hasDefinition = Boolean(
-                          token.glossaryEntry || token.coreCard,
-                        )
-
-                        return (
-                          <button
-                            key={tokenId}
-                            type="button"
-                            data-reading-word="true"
-                            aria-expanded={isSelected}
-                            onClick={(event) =>
-                              handleWordClick(token, tokenId, event)
-                            }
-                            className={[
-                              'inline cursor-pointer rounded px-0.5 py-0 text-left text-inherit transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-                              isSelected
-                                ? 'bg-accent-soft text-accent font-medium'
-                                : hasDefinition && showGlossaryHints
-                                  ? 'underline decoration-dotted decoration-accent/60 decoration-[1.5px] underline-offset-[5px] hover:bg-accent-soft/60'
-                                  : 'hover:bg-subtle',
-                            ].join(' ')}
-                          >
-                            {token.text}
-                          </button>
-                        )
-                      })
-
-                      if (segment.highlighted) {
-                        return (
-                          <mark
-                            key={`seg-${segIdx}`}
-                            className="rounded-md bg-accent-soft/75 px-1 py-0.5 text-ink"
-                          >
-                            {renderedTokens}
-                          </mark>
-                        )
-                      }
-                      return <span key={`seg-${segIdx}`}>{renderedTokens}</span>
-                    })}
-                  </p>
-
-                  {showTranslation ? (
-                    <p className="mt-2 border-l-2 border-accent/35 pl-3 text-[15px] leading-relaxed text-ink-muted">
-                      {paragraph.vi}
-                    </p>
-                  ) : null}
-                </div>
-              )
-            })}
-          </div>
-
-          <p className="flex items-center gap-2 border-t border-line pt-4 text-xs text-ink-muted">
-            <Languages className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
-            <span>
-              Bấm trực tiếp vào bất kỳ từ nào trong bài để nghe phát âm, tra
-              nghĩa và lưu vào kho Từ vựng.
-            </span>
-          </p>
-        </section>
+        {/* Main Reading Surface (Real-World Document Frame) */}
+        <PassageDocumentFrame
+          passage={passage}
+          glossaryIndex={glossaryIndex}
+          evidenceByParagraphId={evidenceByParagraphId}
+          showTranslation={showTranslation}
+          showGlossaryHints={showGlossaryHints}
+          selectedTokenId={selectedTokenId}
+          activeAudioParagraphIndex={activeAudioParagraphIndex}
+          playingSingleParagraphId={playingSingleParagraphId}
+          focusedEvidenceParagraphId={focusedEvidenceParagraphId}
+          speechAvailable={speechAvailable}
+          paragraphRefs={paragraphRefs}
+          onWordClick={handleWordClick}
+          onSpeakParagraph={handleSpeakParagraph}
+        />
 
         {/* Live Status for screen readers & subtle toast */}
         <div role="status" aria-live="polite" className="min-h-5 text-center">
@@ -878,15 +802,34 @@ function ReadingPassageSession({ passage }: { passage: ReadingPassage }) {
                   ? 'Tuyệt vời! Bạn hiểu trọn vẹn bài đọc này'
                   : 'Đã hoàn thành bài đọc!'}
               </h2>
-              <p className="text-base text-ink-muted tabular-nums">
-                Kết quả lượt này:{' '}
-                <strong className="font-semibold text-ink">
-                  {correctCount}/{totalQuestions} câu đúng
-                </strong>{' '}
-                ({Math.round((correctCount / totalQuestions) * 100)}%). Tiến độ
-                đã được tự động lưu lại.
+              <p className="text-sm text-ink-muted">
+                Tiến độ bài đọc đã được tự động lưu lại trên thiết bị của bạn.
               </p>
             </div>
+
+            {/* Summary metrics: correct answers & newly saved words from this passage */}
+            <dl className="mx-auto grid max-w-md grid-cols-2 gap-3 text-left">
+              <div className="rounded-xl border border-line bg-page p-3.5">
+                <dt className="text-xs font-medium text-ink-muted">
+                  Câu trả lời đúng
+                </dt>
+                <dd className="mt-1 text-xl font-bold text-ink tabular-nums">
+                  {correctCount}/{totalQuestions}{' '}
+                  <span className="text-xs font-semibold text-accent">
+                    ({Math.round((correctCount / totalQuestions) * 100)}%)
+                  </span>
+                </dd>
+              </div>
+              <div className="rounded-xl border border-line bg-page p-3.5">
+                <dt className="text-xs font-medium text-ink-muted">
+                  Từ mới đã lưu từ bài này
+                </dt>
+                <dd className="mt-1 text-xl font-bold text-ink tabular-nums">
+                  {savedInPassageCount}{' '}
+                  <span className="text-xs font-normal text-ink-muted">từ</span>
+                </dd>
+              </div>
+            </dl>
 
             {wrongCount > 0 ? (
               <div className="flex flex-wrap items-center justify-center gap-2.5">
@@ -930,6 +873,16 @@ function ReadingPassageSession({ passage }: { passage: ReadingPassage }) {
             ) : null}
 
             <div className="flex flex-wrap items-center justify-center gap-3 border-t border-line pt-4">
+              {savedInPassageCount > 0 ? (
+                <Link
+                  to={`/vocabulary/study?topic=${SAVED_READING_TOPIC_ID}`}
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-accent/40 bg-accent-soft px-4 text-sm font-semibold text-accent transition-colors duration-150 hover:bg-accent hover:text-accent-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <Bookmark className="h-4 w-4" aria-hidden="true" />
+                  <span>Ôn {savedInPassageCount} từ vừa lưu</span>
+                </Link>
+              ) : null}
+
               {nextPassage ? (
                 <Link
                   to={`/reading/${nextPassage.id}`}
