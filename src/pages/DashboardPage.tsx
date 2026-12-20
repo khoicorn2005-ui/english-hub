@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
+import { ActivityHeatmapCard } from '../components/dashboard/ActivityHeatmapCard'
 import { GRAMMAR_LESSONS, TOTAL_GRAMMAR_COUNT } from '../data/grammarLoader'
 import { IPA_SOUNDS, TOTAL_IPA_COUNT } from '../data/ipaLoader'
 import { READING_PASSAGES, TOTAL_READING_COUNT } from '../data/readingLoader'
@@ -106,6 +107,11 @@ export function DashboardPage() {
   )
   const readingProgressList = useLiveQuery(
     () => db.readingProgress.toArray(),
+    [],
+    [],
+  )
+  const dailyActivityList = useLiveQuery(
+    () => db.dailyActivity.toArray(),
     [],
     [],
   )
@@ -493,6 +499,9 @@ export function DashboardPage() {
           <p className="mt-1 text-xs text-ink-muted">câu cần sửa</p>
         </Link>
       </section>
+
+      {/* Daily Activity Heatmap & Streak */}
+      <ActivityHeatmapCard records={dailyActivityList} />
 
       {/* Compact Learning Roadmap */}
       <section aria-labelledby="roadmap-heading" className="space-y-4">

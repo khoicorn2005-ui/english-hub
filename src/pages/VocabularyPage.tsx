@@ -7,6 +7,7 @@ import {
   Layers,
   Lightbulb,
   RotateCcw,
+  Shuffle,
   Sparkles,
   Trash2,
   Volume2,
@@ -81,8 +82,11 @@ function parseTopicParam(raw: string | null): string {
 
 export function VocabularyPage() {
   const [searchParams, setSearchParams] = useSearchParams()
+  const activeView = searchParams.get('view') === 'match' ? 'match' : 'cards'
   const activeFilter = parseFilterParam(searchParams.get('filter'))
   const activeTopicId = parseTopicParam(searchParams.get('topic'))
+  const [selectedMatchSource, setSelectedMatchSource] =
+    useState<string>('all-core')
 
   const srsSnapshot = useLiveQuery(
     async () => ({
@@ -244,6 +248,14 @@ export function VocabularyPage() {
     setSearchParams(nextParams, { replace: true })
   }
 
+  const handleViewChange = (nextView: 'cards' | 'match') => {
+    if (nextView === 'match') {
+      setSearchParams({ view: 'match' }, { replace: true })
+    } else {
+      updateQueryParams(activeFilter, activeTopicId)
+    }
+  }
+
   const handleFilterChange = (nextFilter: VocabFilterStatus) => {
     updateQueryParams(nextFilter, activeTopicId)
   }
@@ -330,6 +342,244 @@ export function VocabularyPage() {
           dễ áp dụng. Hệ thống tự động hẹn ngày nhắc ôn đúng lúc bạn sắp quên.
         </p>
       </header>
+
+      {/* Mode Switcher: Học thẻ từ | Nối cặp từ (3 phút) */}
+      <div
+        role="tablist"
+        aria-label="Chọn chế độ luyện từ vựng"
+        className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-card p-1.5 sm:inline-flex"
+      >
+        <button
+          type="button"
+          role="tab"
+          id="vocab-tab-cards"
+          aria-selected={activeView === 'cards'}
+          aria-controls="vocab-panel-cards"
+          onClick={() => handleViewChange('cards')}
+          className={[
+            'inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+            activeView === 'cards'
+              ? 'bg-accent-soft text-accent'
+              : 'text-ink-muted hover:bg-subtle hover:text-ink',
+          ].join(' ')}
+        >
+          <Layers className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>Học thẻ từ</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="vocab-tab-match"
+          aria-selected={activeView === 'match'}
+          aria-controls="vocab-panel-match"
+          onClick={() => handleViewChange('match')}
+          className={[
+            'inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+            activeView === 'match'
+              ? 'bg-accent-soft text-accent'
+              : 'text-ink-muted hover:bg-subtle hover:text-ink',
+          ].join(' ')}
+        >
+          <Shuffle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>Nối cặp từ (3 phút)</span>
+        </button>
+      </div>
+
+      {activeView === 'match' ? (
+        <section
+          id="vocab-panel-match"
+          role="tabpanel"
+          aria-labelledby="vocab-tab-match"
+          className="rounded-2xl border border-line bg-card p-6 sm:p-7 space-y-6"
+        >
+          <div className="space-y-1.5">
+            <h2 className="text-xl font-bold text-ink">
+              Nối cặp từ nhanh trong Chế độ tập trung
+            </h2>
+            <p className="max-w-2xl text-[15px] leading-relaxed text-ink-muted">
+              Mỗi ván chọn ngẫu nhiên 6 cặp từ tiếng Anh – tiếng Việt để bạn
+              luyện phản xạ nhận mặt chữ và nghe phát âm nhẹ nhàng trong vài
+              phút.
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <p className="text-sm font-semibold text-ink">
+              Chọn nguồn từ muốn chơi:
+            </p>
+
+            <div
+              role="radiogroup"
+              aria-label="Chọn nguồn từ cho trò chơi nối cặp"
+              className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+            >
+              {/* All 100 core words */}
+              <button
+                type="button"
+                role="radio"
+                aria-checked={selectedMatchSource === 'all-core'}
+                onClick={() => setSelectedMatchSource('all-core')}
+                className={[
+                  'flex items-start gap-3 rounded-2xl border p-4 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                  selectedMatchSource === 'all-core'
+                    ? 'border-accent bg-accent-soft/55'
+                    : 'border-line bg-page hover:border-accent/40 hover:bg-subtle/50',
+                ].join(' ')}
+              >
+                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                  <Layers className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div className="min-w-0 space-y-0.5">
+                  <p className="text-sm font-semibold text-ink">
+                    Tất cả 100 từ cốt lõi
+                  </p>
+                  <p className="text-xs text-ink-muted tabular-nums">
+                    {TOTAL_VOCAB_COUNT} từ · Xáo trộn toàn bộ 5 chủ đề
+                  </p>
+                </div>
+              </button>
+
+              {/* Saved from Reading */}
+              {(() => {
+                const isSelected =
+                  selectedMatchSource === SAVED_READING_TOPIC_ID
+                const hasEnoughSaved = savedCards.length >= 6
+                return (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    onClick={() =>
+                      setSelectedMatchSource(SAVED_READING_TOPIC_ID)
+                    }
+                    className={[
+                      'flex items-start gap-3 rounded-2xl border p-4 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                      isSelected
+                        ? 'border-accent bg-accent-soft/55'
+                        : 'border-line bg-page hover:border-accent/40 hover:bg-subtle/50',
+                    ].join(' ')}
+                  >
+                    <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                      <BookOpenText className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <p className="text-sm font-semibold text-ink">
+                          Từ đã lưu khi đọc
+                        </p>
+                        <span
+                          className={[
+                            'rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums',
+                            hasEnoughSaved
+                              ? 'bg-correct-bg text-correct'
+                              : 'bg-subtle text-ink-muted',
+                          ].join(' ')}
+                        >
+                          {savedCards.length} từ
+                        </span>
+                      </div>
+                      <p className="text-xs text-ink-muted">
+                        {hasEnoughSaved
+                          ? 'Đủ từ để tạo ván ghép cặp cá nhân'
+                          : `Cần ít nhất 6 từ (còn thiếu ${6 - savedCards.length} từ)`}
+                      </p>
+                    </div>
+                  </button>
+                )
+              })()}
+
+              {/* 5 Core Topics */}
+              {VOCAB_TOPICS.map((topic) => {
+                const isSelected = selectedMatchSource === topic.id
+                return (
+                  <button
+                    key={topic.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    onClick={() => setSelectedMatchSource(topic.id)}
+                    className={[
+                      'flex items-start gap-3 rounded-2xl border p-4 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                      isSelected
+                        ? 'border-accent bg-accent-soft/55'
+                        : 'border-line bg-page hover:border-accent/40 hover:bg-subtle/50',
+                    ].join(' ')}
+                  >
+                    <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-subtle text-xs font-bold text-ink-muted tabular-nums">
+                      {topic.order}
+                    </span>
+                    <div className="min-w-0 space-y-0.5">
+                      <p className="text-sm font-semibold text-ink">
+                        {topic.titleVi}
+                      </p>
+                      <p className="text-xs text-ink-muted tabular-nums">
+                        {topic.cards.length} từ · {topic.levelRange}
+                      </p>
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          {selectedMatchSource === SAVED_READING_TOPIC_ID &&
+          savedCards.length < 6 ? (
+            <div className="flex flex-col gap-3 rounded-2xl border border-line bg-page px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-ink-muted">
+                Nhóm <strong className="text-ink">Từ đã lưu khi đọc</strong>{' '}
+                hiện mới có{' '}
+                <strong className="text-ink tabular-nums">
+                  {savedCards.length}/6 từ
+                </strong>
+                . Hãy đọc thêm và lưu vài từ mới để mở chơi riêng nhóm này, hoặc
+                chọn một chủ đề phía trên nhé.
+              </p>
+              <Link
+                to="/reading"
+                className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-line bg-card px-3.5 text-xs font-semibold text-accent transition-colors duration-150 hover:bg-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <span>Mở Đọc hiểu</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          ) : null}
+
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+            <p className="text-xs text-ink-muted">
+              6 cặp ngẫu nhiên · Tự đọc phát âm khi bấm · Ghi nhận vào Nhịp học
+              hằng ngày
+            </p>
+
+            {selectedMatchSource === SAVED_READING_TOPIC_ID &&
+            savedCards.length < 6 ? (
+              <button
+                type="button"
+                disabled
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-accent-ink opacity-45 cursor-not-allowed"
+              >
+                <Shuffle className="h-4 w-4" aria-hidden="true" />
+                <span>Chưa đủ 6 từ để bắt đầu</span>
+              </button>
+            ) : (
+              <Link
+                to={`/vocabulary/match?source=${selectedMatchSource}`}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+              >
+                <Shuffle className="h-4 w-4" aria-hidden="true" />
+                <span>Bắt đầu ván nối cặp</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            )}
+          </div>
+        </section>
+      ) : (
+        <div
+          id="vocab-panel-cards"
+          role="tabpanel"
+          aria-labelledby="vocab-tab-cards"
+          className="space-y-7"
+        >
 
       {/* Summary + Primary CTA */}
       <section
@@ -1103,6 +1353,8 @@ export function VocabularyPage() {
           ))}
         </ul>
       </section>
+        </div>
+      )}
     </div>
   )
 }

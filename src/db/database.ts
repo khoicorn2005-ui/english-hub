@@ -1,4 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie'
+import type { DailyActivityRecord } from '../types/activity'
 import type { GrammarProgressRecord } from '../types/grammar'
 import type { IpaProgressRecord } from '../types/ipa'
 import type { MistakeEntry, MistakeSource } from '../types/mistake'
@@ -14,6 +15,7 @@ import type {
   UserSettings,
 } from '../types/settings'
 import type { SrsReviewState } from '../types/vocab'
+import { getLocalDateKey } from '../utils/activity'
 
 export const THEME_STORAGE_KEY = 'english-hub:theme:v1'
 
@@ -38,6 +40,7 @@ class EnglishHubDatabase extends Dexie {
   mistakes!: EntityTable<MistakeEntry, 'id'>
   readingProgress!: EntityTable<ReadingProgressRecord, 'passageId'>
   savedVocab!: EntityTable<SavedVocabRecord, 'id'>
+  dailyActivity!: EntityTable<DailyActivityRecord, 'date'>
 
   constructor() {
     super('EnglishHubDB')
@@ -56,6 +59,16 @@ class EnglishHubDatabase extends Dexie {
       mistakes: '++id, source, itemId, resolved, createdAt',
       readingProgress: 'passageId, completed, lastReadAt',
       savedVocab: 'id, wordLower, sourcePassageId, savedAt',
+    })
+    this.version(3).stores({
+      userSettings: 'id',
+      ipaProgress: 'soundId, mastered, lastPracticedAt',
+      grammarProgress: 'lessonId, completed, lastStudiedAt',
+      srsStates: 'cardId, dueDate, status',
+      mistakes: '++id, source, itemId, resolved, createdAt',
+      readingProgress: 'passageId, completed, lastReadAt',
+      savedVocab: 'id, wordLower, sourcePassageId, savedAt',
+      dailyActivity: 'date',
     })
   }
 }
@@ -113,6 +126,25 @@ export async function recordIpaPractice(soundId: string): Promise<IpaProgressRec
   return next
 }
 
+export async function recordDailyActivity(
+  increment: number = 1,
+  now: Date = new Date(),
+): Promise<DailyActivityRecord> {
+  const dateKey = getLocalDateKey(now)
+  const updatedAt = now.toISOString()
+
+  return db.transaction('rw', db.dailyActivity, async () => {
+    const existing = await db.dailyActivity.get(dateKey)
+    const next: DailyActivityRecord = {
+      date: dateKey,
+      count: (existing?.count ?? 0) + Math.max(1, increment),
+      updatedAt,
+    }
+    await db.dailyActivity.put(next)
+    return next
+  })
+}
+
 export async function toggleIpaMastered(soundId: string): Promise<IpaProgressRecord> {
   const now = new Date().toISOString()
   const existing = await db.ipaProgress.get(soundId)
@@ -125,6 +157,9 @@ export async function toggleIpaMastered(soundId: string): Promise<IpaProgressRec
     masteredAt: nextMastered ? now : undefined,
   }
   await db.ipaProgress.put(next)
+  if (nextMastered) {
+    await recordDailyActivity(1)
+  }
   return next
 }
 
@@ -137,6 +172,7 @@ export async function exportAllData(): Promise<BackupPayload> {
     mistakes,
     readingProgress,
     savedVocab,
+    dailyActivity,
   ] = await Promise.all([
     db.userSettings.get('default'),
     db.ipaProgress.toArray(),
@@ -145,10 +181,11 @@ export async function exportAllData(): Promise<BackupPayload> {
     db.mistakes.toArray(),
     db.readingProgress.toArray(),
     db.savedVocab.toArray(),
+    db.dailyActivity.toArray(),
   ])
 
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     appName: 'english-hub',
     exportedAt: new Date().toISOString(),
     data: {
@@ -159,6 +196,7 @@ export async function exportAllData(): Promise<BackupPayload> {
       mistakes,
       readingProgress,
       savedVocab,
+      dailyActivity,
     },
   }
 }
@@ -181,7 +219,9 @@ export function validateBackupPayload(input: unknown): BackupPayload {
   }
   if (
     input.appName !== 'english-hub' ||
-    (input.schemaVersion !== 1 && input.schemaVersion !== 2)
+    (input.schemaVersion !== 1 &&
+      input.schemaVersion !== 2 &&
+      input.schemaVersion !== 3)
   ) {
     throw new Error(
       'Tệp sao lưu không thuộc English Hub hoặc phiên bản dữ liệu chưa được hỗ trợ.',
@@ -211,6 +251,12 @@ export function validateBackupPayload(input: unknown): BackupPayload {
     !Array.isArray(rawData.savedVocab)
   ) {
     throw new Error('Dữ liệu từ vựng đã lưu trong tệp sao lưu không hợp lệ.')
+  }
+  if (
+    rawData.dailyActivity !== undefined &&
+    !Array.isArray(rawData.dailyActivity)
+  ) {
+    throw new Error('Dữ liệu lịch sử ngày học trong tệp sao lưu không hợp lệ.')
   }
 
   let normalizedSettings: UserSettings | null = null
@@ -419,8 +465,32 @@ export function validateBackupPayload(input: unknown): BackupPayload {
         })
     : []
 
+  const dailyActivity: DailyActivityRecord[] = Array.isArray(
+    rawData.dailyActivity,
+  )
+    ? rawData.dailyActivity
+        .filter(
+          (item): item is Record<string, unknown> =>
+            isObjectRecord(item) &&
+            typeof item.date === 'string' &&
+            /^\d{4}-\d{2}-\d{2}$/.test(item.date),
+        )
+        .map((item) => ({
+          date: item.date as string,
+          count:
+            typeof item.count === 'number' && item.count > 0
+              ? Math.floor(item.count)
+              : 1,
+          updatedAt:
+            typeof item.updatedAt === 'string'
+              ? item.updatedAt
+              : new Date().toISOString(),
+        }))
+    : []
+
   return {
-    schemaVersion: input.schemaVersion === 2 ? 2 : 1,
+    schemaVersion:
+      input.schemaVersion === 3 ? 3 : input.schemaVersion === 2 ? 2 : 1,
     appName: 'english-hub',
     exportedAt:
       typeof input.exportedAt === 'string'
@@ -434,6 +504,7 @@ export function validateBackupPayload(input: unknown): BackupPayload {
       mistakes,
       readingProgress,
       savedVocab,
+      dailyActivity,
     },
   }
 }
@@ -451,6 +522,7 @@ export async function importAllData(rawInput: unknown): Promise<ImportSummary> {
       db.mistakes,
       db.readingProgress,
       db.savedVocab,
+      db.dailyActivity,
     ],
     async () => {
       await Promise.all([
@@ -460,6 +532,7 @@ export async function importAllData(rawInput: unknown): Promise<ImportSummary> {
         db.mistakes.clear(),
         db.readingProgress.clear(),
         db.savedVocab.clear(),
+        db.dailyActivity.clear(),
       ])
 
       if (validated.data.settings) {
@@ -483,6 +556,9 @@ export async function importAllData(rawInput: unknown): Promise<ImportSummary> {
       if (validated.data.savedVocab.length > 0) {
         await db.savedVocab.bulkPut(validated.data.savedVocab)
       }
+      if (validated.data.dailyActivity.length > 0) {
+        await db.dailyActivity.bulkPut(validated.data.dailyActivity)
+      }
     },
   )
 
@@ -493,6 +569,7 @@ export async function importAllData(rawInput: unknown): Promise<ImportSummary> {
     mistakes: validated.data.mistakes.length,
     readingProgress: validated.data.readingProgress.length,
     savedVocab: validated.data.savedVocab.length,
+    dailyActivity: validated.data.dailyActivity.length,
     restoredSettings: validated.data.settings !== null,
   }
 }
@@ -507,6 +584,7 @@ export async function resetAllProgress(): Promise<void> {
       db.mistakes,
       db.readingProgress,
       db.savedVocab,
+      db.dailyActivity,
     ],
     async () => {
       await Promise.all([
@@ -516,6 +594,7 @@ export async function resetAllProgress(): Promise<void> {
         db.mistakes.clear(),
         db.readingProgress.clear(),
         db.savedVocab.clear(),
+        db.dailyActivity.clear(),
       ])
     },
   )
@@ -538,6 +617,7 @@ export async function recordGrammarLessonResult(
     lastStudiedAt: now,
   }
   await db.grammarProgress.put(next)
+  await recordDailyActivity(1)
   return next
 }
 
@@ -620,6 +700,7 @@ export async function saveVocabReviewState(
   nextState: SrsReviewState,
 ): Promise<SrsReviewState> {
   await db.srsStates.put(nextState)
+  await recordDailyActivity(1)
   return nextState
 }
 
@@ -643,6 +724,7 @@ export async function recordReadingResult(
     completedAt: existing?.completedAt ?? now,
   }
   await db.readingProgress.put(next)
+  await recordDailyActivity(1)
   return next
 }
 

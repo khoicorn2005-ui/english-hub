@@ -32,6 +32,11 @@ const VocabularyFocusPage = lazy(() =>
     default: m.VocabularyFocusPage,
   })),
 )
+const VocabularyMatchFocusPage = lazy(() =>
+  import('./pages/VocabularyMatchFocusPage').then((m) => ({
+    default: m.VocabularyMatchFocusPage,
+  })),
+)
 const ReadingListPage = lazy(() =>
   import('./pages/ReadingListPage').then((m) => ({
     default: m.ReadingListPage,
@@ -65,6 +70,7 @@ export function App() {
             />
             <Route path="/grammar/:lessonId" element={<GrammarFocusPage />} />
             <Route path="/vocabulary/study" element={<VocabularyFocusPage />} />
+            <Route path="/vocabulary/match" element={<VocabularyMatchFocusPage />} />
             <Route path="/reading/:passageId" element={<ReadingFocusPage />} />
 
             {/* Standard App Shell routes */}

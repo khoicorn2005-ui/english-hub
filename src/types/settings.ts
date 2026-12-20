@@ -1,3 +1,4 @@
+import type { DailyActivityRecord } from './activity'
 import type { GrammarProgressRecord } from './grammar'
 import type { IpaProgressRecord } from './ipa'
 import type { MistakeEntry } from './mistake'
@@ -27,10 +28,11 @@ export interface BackupDataTables {
   mistakes: MistakeEntry[]
   readingProgress: ReadingProgressRecord[]
   savedVocab: SavedVocabRecord[]
+  dailyActivity: DailyActivityRecord[]
 }
 
 export interface BackupPayload {
-  schemaVersion: 1 | 2
+  schemaVersion: 1 | 2 | 3
   appName: 'english-hub'
   exportedAt: string
   data: BackupDataTables
@@ -43,5 +45,6 @@ export interface ImportSummary {
   mistakes: number
   readingProgress: number
   savedVocab: number
+  dailyActivity: number
   restoredSettings: boolean
 }
