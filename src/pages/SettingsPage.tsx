@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { useRef, useState, type ChangeEvent } from 'react'
 import { TOTAL_IPA_COUNT } from '../data/ipaLoader'
+import { TOTAL_READING_COUNT } from '../data/readingLoader'
 import {
   db,
   exportAllData,
@@ -43,18 +44,43 @@ export function SettingsPage() {
   const settings = useLiveQuery(() => getOrInitSettings(), [], null)
   const counts = useLiveQuery(
     async () => {
-      const [ipaMastered, ipaTotal, grammarCount, srsCount, mistakeCount] =
-        await Promise.all([
-          db.ipaProgress.filter((item) => item.mastered).count(),
-          db.ipaProgress.count(),
-          db.grammarProgress.count(),
-          db.srsStates.count(),
-          db.mistakes.count(),
-        ])
-      return { ipaMastered, ipaTotal, grammarCount, srsCount, mistakeCount }
+      const [
+        ipaMastered,
+        ipaTotal,
+        grammarCount,
+        srsCount,
+        mistakeCount,
+        readingCompleted,
+        savedVocabCount,
+      ] = await Promise.all([
+        db.ipaProgress.filter((item) => item.mastered).count(),
+        db.ipaProgress.count(),
+        db.grammarProgress.count(),
+        db.srsStates.count(),
+        db.mistakes.count(),
+        db.readingProgress.filter((item) => item.completed).count(),
+        db.savedVocab.count(),
+      ])
+      return {
+        ipaMastered,
+        ipaTotal,
+        grammarCount,
+        srsCount,
+        mistakeCount,
+        readingCompleted,
+        savedVocabCount,
+      }
     },
     [],
-    { ipaMastered: 0, ipaTotal: 0, grammarCount: 0, srsCount: 0, mistakeCount: 0 },
+    {
+      ipaMastered: 0,
+      ipaTotal: 0,
+      grammarCount: 0,
+      srsCount: 0,
+      mistakeCount: 0,
+      readingCompleted: 0,
+      savedVocabCount: 0,
+    },
   )
 
   const [notice, setNotice] = useState<FeedbackNotice | null>(null)
@@ -118,7 +144,7 @@ export function SettingsPage() {
 
       setNotice({
         type: 'success',
-        text: `Đã xuất bản sao lưu thành công (${payload.data.ipaProgress.length} bản ghi IPA, ${payload.data.srsStates.length} thẻ từ vựng).`,
+        text: `Đã tải về bản sao lưu thành công (${payload.data.ipaProgress.length} bản ghi IPA, ${payload.data.grammarProgress.length} bài ngữ pháp, ${payload.data.readingProgress.length} bài đọc hiểu, ${payload.data.savedVocab.length} từ đã lưu khi đọc).`,
       })
     } catch {
       setNotice({
@@ -145,7 +171,7 @@ export function SettingsPage() {
       const message =
         error instanceof Error
           ? error.message
-          : 'Tệp không phải JSON hợp lệ.'
+          : 'Tệp sao lưu không đúng định dạng hợp lệ.'
       setPendingImport(null)
       setNotice({
         type: 'error',
@@ -166,7 +192,7 @@ export function SettingsPage() {
       setPendingImport(null)
       setNotice({
         type: 'success',
-        text: `Khôi phục dữ liệu thành công: ${summary.ipaProgress} âm IPA, ${summary.grammarProgress} bài ngữ pháp, ${summary.srsStates} thẻ SRS, ${summary.mistakes} lỗi sai.`,
+        text: `Khôi phục dữ liệu thành công: ${summary.ipaProgress} âm IPA, ${summary.grammarProgress} bài ngữ pháp, ${summary.srsStates} thẻ từ vựng, ${summary.readingProgress} bài đọc hiểu, ${summary.savedVocab} từ đã lưu khi đọc và ${summary.mistakes} lỗi sai.`,
       })
     } catch (error) {
       const message =
@@ -208,8 +234,8 @@ export function SettingsPage() {
           Cài đặt cá nhân
         </h1>
         <p className="text-base text-ink-muted">
-          Tùy chỉnh nền dịu mắt, tốc độ giọng đọc Anh-Mỹ và sao lưu toàn bộ tiến độ học
-          ra tệp JSON.
+          Tùy chỉnh nền dịu mắt, tốc độ giọng đọc Anh-Mỹ và sao lưu toàn bộ tiến
+          độ học sang tệp cá nhân để dùng trên nhiều thiết bị.
         </p>
       </header>
 
@@ -308,7 +334,7 @@ export function SettingsPage() {
       >
         <div className="space-y-1">
           <h2 id="speech-heading" className="text-lg font-semibold text-ink">
-            Âm thanh phát âm (Web Speech API)
+            Âm thanh phát âm
           </h2>
           <p className="text-sm text-ink-muted">
             Ưu tiên giọng Anh-Mỹ (<span translate="no">en-US</span>) cho toàn bộ từ
@@ -382,24 +408,24 @@ export function SettingsPage() {
         </div>
       </section>
 
-      {/* Backup & Restore (Dexie IndexedDB) */}
+      {/* Backup & Restore */}
       <section
         aria-labelledby="backup-heading"
         className="rounded-2xl border border-line bg-card p-6 space-y-5"
       >
         <div className="space-y-1">
           <h2 id="backup-heading" className="text-lg font-semibold text-ink">
-            Sao lưu &amp; Khôi phục dữ liệu (JSON)
+            Sao lưu &amp; Khôi phục dữ liệu
           </h2>
           <p className="text-sm text-ink-muted">
-            Toàn bộ dữ liệu học tập được lưu cục bộ trong IndexedDB (<span translate="no">Dexie</span>).
-            Hãy xuất tệp <code className="font-ipa text-xs">.json</code> định kỳ để
-            chuyển sang máy khác hoặc phòng trường hợp xóa dữ liệu trình duyệt.
+            Toàn bộ tiến độ học tập được lưu trực tiếp trên trình duyệt này. Hãy
+            tải về tệp sao lưu định kỳ để chuyển sang thiết bị khác hoặc phòng
+            trường hợp xóa dữ liệu trình duyệt.
           </p>
         </div>
 
-        {/* Local DB Summary */}
-        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {/* Local Progress Summary */}
+        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <div className="rounded-xl bg-page p-3.5">
             <dt className="text-xs text-ink-muted">IPA đã vững</dt>
             <dd className="mt-1 text-lg font-bold text-ink tabular-nums">
@@ -413,9 +439,21 @@ export function SettingsPage() {
             </dd>
           </div>
           <div className="rounded-xl bg-page p-3.5">
-            <dt className="text-xs text-ink-muted">Thẻ từ vựng SRS</dt>
+            <dt className="text-xs text-ink-muted">Thẻ từ vựng đang ôn</dt>
             <dd className="mt-1 text-lg font-bold text-ink tabular-nums">
               {counts.srsCount}
+            </dd>
+          </div>
+          <div className="rounded-xl bg-page p-3.5">
+            <dt className="text-xs text-ink-muted">Bài đọc hiểu</dt>
+            <dd className="mt-1 text-lg font-bold text-ink tabular-nums">
+              {counts.readingCompleted}/{TOTAL_READING_COUNT}
+            </dd>
+          </div>
+          <div className="rounded-xl bg-page p-3.5">
+            <dt className="text-xs text-ink-muted">Từ đã lưu khi đọc</dt>
+            <dd className="mt-1 text-lg font-bold text-ink tabular-nums">
+              {counts.savedVocabCount}
             </dd>
           </div>
           <div className="rounded-xl bg-page p-3.5">
@@ -435,13 +473,13 @@ export function SettingsPage() {
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>
-              {busyAction === 'export' ? 'Đang xuất…' : 'Export dữ liệu (.json)'}
+              {busyAction === 'export' ? 'Đang tải về…' : 'Tải tệp sao lưu'}
             </span>
           </button>
 
           <input
             ref={fileInputRef}
-            id="import-json-input"
+            id="import-backup-input"
             type="file"
             accept="application/json,.json"
             onChange={(e) => void handleFileChosen(e)}
@@ -454,7 +492,7 @@ export function SettingsPage() {
             className="inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-page px-5 text-sm font-medium text-ink transition-colors duration-150 hover:bg-subtle disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card"
           >
             <Upload className="h-4 w-4 text-accent" aria-hidden="true" />
-            <span>Import dữ liệu (.json)</span>
+            <span>Khôi phục từ tệp sao lưu</span>
           </button>
         </div>
 
@@ -466,13 +504,15 @@ export function SettingsPage() {
                 Xác nhận khôi phục từ tệp “{pendingImport.fileName}”
               </p>
               <p className="text-xs text-ink-muted">
-                Xuất lúc:{' '}
-                {dateFormatter.format(new Date(pendingImport.payload.exportedAt))} ·
-                Gồm {pendingImport.payload.data.ipaProgress.length} bản ghi IPA,{' '}
-                {pendingImport.payload.data.grammarProgress.length} bài ngữ pháp,{' '}
-                {pendingImport.payload.data.srsStates.length} thẻ SRS và{' '}
-                {pendingImport.payload.data.mistakes.length} lỗi sai. Dữ liệu hiện tại
-                sẽ được thay thế bằng bản sao lưu này.
+                Sao lưu lúc:{' '}
+                {dateFormatter.format(new Date(pendingImport.payload.exportedAt))}{' '}
+                · Gồm {pendingImport.payload.data.ipaProgress.length} bản ghi
+                IPA, {pendingImport.payload.data.grammarProgress.length} bài ngữ
+                pháp, {pendingImport.payload.data.srsStates.length} thẻ từ vựng,{' '}
+                {pendingImport.payload.data.readingProgress.length} bài đọc
+                hiểu, {pendingImport.payload.data.savedVocab.length} từ đã lưu
+                khi đọc và {pendingImport.payload.data.mistakes.length} lỗi sai.
+                Dữ liệu hiện tại sẽ được thay thế bằng bản sao lưu này.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -518,8 +558,9 @@ export function SettingsPage() {
                 Bạn chắc chắn muốn xóa toàn bộ tiến độ học?
               </p>
               <p className="text-xs text-ink-muted">
-                Hành động này sẽ xóa tiến độ 44 âm IPA, ngữ pháp, thẻ SRS và sổ tay lỗi
-                sai trên trình duyệt hiện tại. Hãy Export bản sao lưu trước nếu cần giữ lại.
+                Hành động này sẽ xóa tiến độ 44 âm IPA, ngữ pháp, thẻ từ vựng,
+                bài đọc hiểu, từ đã lưu khi đọc và sổ tay lỗi sai trên trình
+                duyệt hiện tại. Hãy tải tệp sao lưu trước nếu cần giữ lại.
               </p>
               <div className="flex flex-wrap gap-2">
                 <button

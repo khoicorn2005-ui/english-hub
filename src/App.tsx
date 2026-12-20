@@ -32,6 +32,16 @@ const VocabularyFocusPage = lazy(() =>
     default: m.VocabularyFocusPage,
   })),
 )
+const ReadingListPage = lazy(() =>
+  import('./pages/ReadingListPage').then((m) => ({
+    default: m.ReadingListPage,
+  })),
+)
+const ReadingFocusPage = lazy(() =>
+  import('./pages/ReadingFocusPage').then((m) => ({
+    default: m.ReadingFocusPage,
+  })),
+)
 
 function RouteLoadingFallback() {
   return (
@@ -55,6 +65,7 @@ export function App() {
             />
             <Route path="/grammar/:lessonId" element={<GrammarFocusPage />} />
             <Route path="/vocabulary/study" element={<VocabularyFocusPage />} />
+            <Route path="/reading/:passageId" element={<ReadingFocusPage />} />
 
             {/* Standard App Shell routes */}
             <Route
@@ -86,6 +97,14 @@ export function App() {
               element={
                 <AppLayout>
                   <VocabularyPage />
+                </AppLayout>
+              }
+            />
+            <Route
+              path="/reading"
+              element={
+                <AppLayout>
+                  <ReadingListPage />
                 </AppLayout>
               }
             />

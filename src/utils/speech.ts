@@ -66,6 +66,7 @@ export interface SpeakOptions {
   onStart?: () => void
   onEnd?: () => void
   onError?: () => void
+  onIndexChange?: (index: number) => void
 }
 
 export function speakEnglish(text: string, options: SpeakOptions): boolean {
@@ -119,6 +120,7 @@ export function speakSequence(
       return
     }
 
+    options.onIndexChange?.(index)
     const utterance = new SpeechSynthesisUtterance(words[index])
     utterance.lang = 'en-US'
     utterance.rate = options.rate

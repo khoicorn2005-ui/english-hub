@@ -2,6 +2,7 @@ import {
   ArrowRight,
   AudioLines,
   BookOpen,
+  BookOpenText,
   CheckCircle2,
   ChevronRight,
   Headphones,
@@ -14,6 +15,7 @@ import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { GRAMMAR_LESSONS, TOTAL_GRAMMAR_COUNT } from '../data/grammarLoader'
 import { IPA_SOUNDS, TOTAL_IPA_COUNT } from '../data/ipaLoader'
+import { READING_PASSAGES, TOTAL_READING_COUNT } from '../data/readingLoader'
 import { TOTAL_VOCAB_COUNT, VOCAB_CARDS } from '../data/vocabLoader'
 import { db } from '../db/database'
 import { useLiveQuery } from '../hooks/useLiveQuery'
@@ -75,10 +77,10 @@ const STAGE_ONE_ITEMS: readonly StageOneItem[] = [
 
 const UPCOMING_STAGES: readonly UpcomingStage[] = [
   {
-    id: 'stage-2',
-    title: 'Chặng 2: Đọc hiểu & Nghe chép',
+    id: 'dictation',
+    title: 'Nghe chép chính tả',
     description:
-      'Đọc đoạn ngắn tra từ ngay trên bài và luyện nghe chép chính tả.',
+      'Luyện nghe đoạn hội thoại ngắn và chép lại từng câu để nâng phản xạ nghe.',
     icon: Headphones,
   },
   {
@@ -102,6 +104,11 @@ export function DashboardPage() {
     [],
     [],
   )
+  const readingProgressList = useLiveQuery(
+    () => db.readingProgress.toArray(),
+    [],
+    [],
+  )
   const unresolvedMistakesCount = useLiveQuery(
     () =>
       db.mistakes
@@ -113,12 +120,19 @@ export function DashboardPage() {
     0,
   )
   const vocabSnapshot = useLiveQuery(
-    async () => ({
-      items: await db.srsStates.toArray(),
-      nowMs: Date.now(),
-    }),
+    async () => {
+      const [items, savedRecords] = await Promise.all([
+        db.srsStates.toArray(),
+        db.savedVocab.toArray(),
+      ])
+      return {
+        items,
+        savedIds: savedRecords.map((item) => item.id),
+        nowMs: Date.now(),
+      }
+    },
     [],
-    { items: [] as SrsReviewState[], nowMs: 0 },
+    { items: [] as SrsReviewState[], savedIds: [] as string[], nowMs: 0 },
   )
 
   const { masteredIpaCount, nextSoundToLearn } = useMemo(() => {
@@ -153,6 +167,21 @@ export function DashboardPage() {
     }
   }, [grammarProgressList])
 
+  const { completedReadingCount, nextReadingPassage } = useMemo(() => {
+    const completedIds = new Set<string>()
+    for (const record of readingProgressList) {
+      if (record.completed) {
+        completedIds.add(record.passageId)
+      }
+    }
+    const nextPassage =
+      READING_PASSAGES.find((passage) => !completedIds.has(passage.id)) ?? null
+    return {
+      completedReadingCount: completedIds.size,
+      nextReadingPassage: nextPassage,
+    }
+  }, [readingProgressList])
+
   const { rememberedVocabCount, dueVocabCount } = useMemo(() => {
     const stateMap = new Map<string, SrsReviewState>()
     for (const record of vocabSnapshot.items) {
@@ -160,9 +189,13 @@ export function DashboardPage() {
     }
     let remembered = 0
     let due = 0
-    for (const card of VOCAB_CARDS) {
+    const allCardIds = [
+      ...VOCAB_CARDS.map((card) => card.id),
+      ...vocabSnapshot.savedIds,
+    ]
+    for (const cardId of allCardIds) {
       const bucket = getCardDisplayBucket(
-        stateMap.get(card.id),
+        stateMap.get(cardId),
         vocabSnapshot.nowMs,
       )
       if (bucket === 'remembered') remembered += 1
@@ -178,6 +211,7 @@ export function DashboardPage() {
   const allGrammarCompleted = completedGrammarCount >= TOTAL_GRAMMAR_COUNT
   const allVocabRemembered =
     rememberedVocabCount >= TOTAL_VOCAB_COUNT && dueVocabCount === 0
+  const allReadingCompleted = completedReadingCount >= TOTAL_READING_COUNT
 
   const targetToeicLR = userSettings?.targetToeicLR ?? 450
   const targetToeicSW = userSettings?.targetToeicSW ?? 185
@@ -257,14 +291,28 @@ export function DashboardPage() {
       }
     }
 
+    if (!allReadingCompleted && nextReadingPassage) {
+      return {
+        title: `Đọc hiểu: ${nextReadingPassage.title}`,
+        description:
+          'Thực hành đọc đoạn văn bản ngắn, bấm tra nghĩa trực tiếp trên bài và lưu từ mới để ôn.',
+        primaryTo: `/reading/${nextReadingPassage.id}`,
+        primaryLabel: 'Mở bài đọc ngay',
+        secondaryTo: '/reading',
+        secondaryLabel: 'Xem tất cả bài đọc',
+        icon: BookOpenText,
+        tone: 'accent',
+      }
+    }
+
     return {
-      title: 'Bạn đã hoàn thành Chặng 1: Xây gốc vững chắc!',
+      title: 'Bạn đã hoàn thành tốt các mục đang mở!',
       description:
-        'Giữ nhịp học mỗi ngày bằng cách ôn lại nhanh bảng âm IPA hoặc kho từ vựng trong Chế độ tập trung.',
-      primaryTo: '/vocabulary',
-      primaryLabel: 'Mở kho từ vựng',
-      secondaryTo: '/ipa',
-      secondaryLabel: 'Xem bảng 44 âm',
+        'Giữ nhịp học mỗi ngày bằng cách ôn lại nhanh bảng âm IPA, kho từ vựng hoặc đọc lại các tình huống thực tế.',
+      primaryTo: '/reading',
+      primaryLabel: 'Mở mục Đọc hiểu',
+      secondaryTo: '/vocabulary',
+      secondaryLabel: 'Xem kho từ vựng',
       icon: CheckCircle2,
       tone: 'correct',
     }
@@ -277,6 +325,8 @@ export function DashboardPage() {
     allGrammarCompleted,
     nextGrammarLesson,
     rememberedVocabCount,
+    allReadingCompleted,
+    nextReadingPassage,
   ])
 
   const HeroIcon = todayRecommendation.icon
@@ -505,9 +555,57 @@ export function DashboardPage() {
               </li>
             )
           })}
+          {/* Unlocked Interactive Reading item */}
+          <li>
+            <Link
+              to="/reading"
+              className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors duration-150 hover:bg-subtle/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+            >
+              <div className="flex items-center gap-3.5 min-w-0">
+                <span
+                  className={[
+                    'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl',
+                    allReadingCompleted
+                      ? 'bg-correct-bg text-correct'
+                      : 'bg-accent-soft text-accent',
+                  ].join(' ')}
+                >
+                  {allReadingCompleted ? (
+                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <BookOpenText className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </span>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-[15px] font-semibold text-ink">
+                      Đọc hiểu tương tác
+                    </h3>
+                    {allReadingCompleted ? (
+                      <span className="rounded-full bg-correct-bg px-2 py-0.5 text-[11px] font-semibold text-correct">
+                        Hoàn thành
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-semibold text-accent tabular-nums">
+                        {completedReadingCount}/{TOTAL_READING_COUNT} bài
+                      </span>
+                    )}
+                  </div>
+                  <p className="line-clamp-2 text-sm text-ink-muted sm:line-clamp-1">
+                    Đọc email, thông báo, hội thoại ngắn, bấm tra nghĩa tức thì
+                    và lưu thẳng từ mới để ôn.
+                  </p>
+                </div>
+              </div>
+              <ChevronRight
+                className="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-ink"
+                aria-hidden="true"
+              />
+            </Link>
+          </li>
         </ul>
 
-        {/* Stages 2 & 3: Lightweight upcoming preview */}
+        {/* Upcoming modules preview */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {UPCOMING_STAGES.map((stage) => {
             const Icon = stage.icon

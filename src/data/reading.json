@@ -1,0 +1,968 @@
+[
+  {
+    "id": "reading-email-meeting",
+    "order": 1,
+    "title": "Email thông báo đổi giờ họp nhóm",
+    "titleEn": "Update on Friday Team Meeting",
+    "category": "email",
+    "level": "A1",
+    "estimatedMinutes": 4,
+    "summaryVi": "Email công sở ngắn thông báo dời lịch họp sang buổi chiều, đổi phòng họp và nhắc tài liệu cần chuẩn bị.",
+    "metaLines": [
+      { "label": "Người gửi", "value": "Linh Tran <linh.tran@brightdesk.com>" },
+      { "label": "Người nhận", "value": "Marketing Team" },
+      { "label": "Chủ đề", "value": "Update on Friday Team Meeting" }
+    ],
+    "paragraphs": [
+      {
+        "id": "em-p1",
+        "en": "Hello team,",
+        "vi": "Chào cả nhóm,"
+      },
+      {
+        "id": "em-p2",
+        "en": "I am writing to inform you that our weekly team meeting on Friday is moving from 9:00 AM to 2:00 PM. Our manager has to visit a client in the morning, so we need to reschedule.",
+        "vi": "Mình viết email này để thông báo rằng cuộc họp nhóm hằng tuần vào thứ Sáu sẽ chuyển từ 9:00 sáng sang 2:00 chiều. Quản lý của chúng ta phải đi gặp một khách hàng vào buổi sáng nên cần đổi lịch."
+      },
+      {
+        "id": "em-p3",
+        "en": "The meeting will now take place in Conference Room B on the third floor. Please bring your printed sales slides and review the monthly budget report before we start.",
+        "vi": "Cuộc họp lần này sẽ diễn ra tại Phòng họp B trên tầng ba. Mọi người nhớ mang theo bản in slide doanh số và xem qua báo cáo ngân sách tháng trước khi bắt đầu nhé."
+      },
+      {
+        "id": "em-p4",
+        "en": "Let me know by Thursday afternoon if you cannot attend. Thank you for your flexibility!",
+        "vi": "Hãy báo cho mình trước chiều thứ Năm nếu bạn không thể tham dự. Cảm ơn sự linh hoạt của mọi người!"
+      },
+      {
+        "id": "em-p5",
+        "en": "Best regards, Linh",
+        "vi": "Trân trọng, Linh"
+      }
+    ],
+    "glossary": [
+      {
+        "word": "inform",
+        "ipa": "/ɪnˈfɔːrm/",
+        "partOfSpeech": "v",
+        "meaningVi": "thông báo, báo tin cho ai",
+        "exampleEn": "Please inform the team if the plan changes.",
+        "exampleVi": "Vui lòng thông báo cho cả nhóm nếu kế hoạch thay đổi."
+      },
+      {
+        "word": "weekly",
+        "ipa": "/ˈwiːk.li/",
+        "partOfSpeech": "adj",
+        "meaningVi": "hằng tuần, mỗi tuần một lần",
+        "exampleEn": "We hold a weekly check-in every Monday morning.",
+        "exampleVi": "Chúng tôi có buổi điểm tin hằng tuần vào sáng thứ Hai."
+      },
+      {
+        "word": "meeting",
+        "ipa": "/ˈmiː.tɪŋ/",
+        "partOfSpeech": "n",
+        "meaningVi": "cuộc họp, buổi gặp mặt",
+        "exampleEn": "The team meeting lasts about thirty minutes.",
+        "exampleVi": "Cuộc họp nhóm kéo dài khoảng ba mươi phút."
+      },
+      {
+        "word": "manager",
+        "ipa": "/ˈmæn.ɪ.dʒər/",
+        "partOfSpeech": "n",
+        "meaningVi": "người quản lý, trưởng phòng",
+        "exampleEn": "Our manager approved the new work schedule.",
+        "exampleVi": "Quản lý của chúng tôi đã duyệt lịch làm việc mới."
+      },
+      {
+        "word": "client",
+        "ipa": "/ˈklaɪ.ənt/",
+        "partOfSpeech": "n",
+        "meaningVi": "khách hàng (dịch vụ, đối tác)",
+        "exampleEn": "She met a new client at the downtown office.",
+        "exampleVi": "Cô ấy đã gặp một khách hàng mới tại văn phòng trung tâm."
+      },
+      {
+        "word": "reschedule",
+        "ipa": "/ˌriːˈskedʒ.uːl/",
+        "partOfSpeech": "v",
+        "meaningVi": "đổi lịch, sắp xếp lại thời gian",
+        "exampleEn": "Can we reschedule our call to tomorrow afternoon?",
+        "exampleVi": "Chúng ta có thể đổi lịch cuộc gọi sang chiều mai không?"
+      },
+      {
+        "word": "take place",
+        "ipa": "/teɪk pleɪs/",
+        "partOfSpeech": "v",
+        "meaningVi": "diễn ra, được tổ chức",
+        "exampleEn": "The workshop will take place in the main hall.",
+        "exampleVi": "Buổi hội thảo sẽ diễn ra tại hội trường chính."
+      },
+      {
+        "word": "conference",
+        "ipa": "/ˈkɑːn.fər.əns/",
+        "partOfSpeech": "n",
+        "meaningVi": "hội nghị, phòng họp lớn",
+        "exampleEn": "Please book the conference room for ten people.",
+        "exampleVi": "Vui lòng đặt phòng họp lớn cho mười người."
+      },
+      {
+        "word": "slide",
+        "ipa": "/slaɪd/",
+        "partOfSpeech": "n",
+        "meaningVi": "trang trình chiếu (slide thuyết trình)",
+        "exampleEn": "Each slide should have only a few key points.",
+        "exampleVi": "Mỗi trang trình chiếu chỉ nên có vài ý chính.",
+        "forms": ["slides"]
+      },
+      {
+        "word": "review",
+        "ipa": "/rɪˈvjuː/",
+        "partOfSpeech": "v",
+        "meaningVi": "xem lại, rà soát kỹ",
+        "exampleEn": "Let us review the report before sending it.",
+        "exampleVi": "Hãy cùng rà soát lại bản báo cáo trước khi gửi đi."
+      },
+      {
+        "word": "monthly",
+        "ipa": "/ˈmʌnθ.li/",
+        "partOfSpeech": "adj",
+        "meaningVi": "hằng tháng",
+        "exampleEn": "He sends a monthly summary to all departments.",
+        "exampleVi": "Anh ấy gửi bản tóm tắt hằng tháng cho tất cả phòng ban."
+      },
+      {
+        "word": "budget",
+        "ipa": "/ˈbʌdʒ.ɪt/",
+        "partOfSpeech": "n",
+        "meaningVi": "ngân sách, khoản chi tiêu dự kiến",
+        "exampleEn": "We stayed within our travel budget this quarter.",
+        "exampleVi": "Chúng tôi đã chi tiêu đúng trong ngân sách công tác quý này."
+      },
+      {
+        "word": "report",
+        "ipa": "/rɪˈpɔːrt/",
+        "partOfSpeech": "n",
+        "meaningVi": "bản báo cáo",
+        "exampleEn": "I finished writing the sales report yesterday.",
+        "exampleVi": "Tôi đã viết xong bản báo cáo doanh số hôm qua."
+      },
+      {
+        "word": "attend",
+        "ipa": "/əˈtend/",
+        "partOfSpeech": "v",
+        "meaningVi": "tham dự, có mặt",
+        "exampleEn": "All new staff should attend the Friday training.",
+        "exampleVi": "Tất cả nhân viên mới nên tham dự buổi đào tạo thứ Sáu."
+      },
+      {
+        "word": "flexibility",
+        "ipa": "/ˌflek.səˈbɪl.ə.ti/",
+        "partOfSpeech": "n",
+        "meaningVi": "sự linh hoạt, khả năng thích ứng",
+        "exampleEn": "Thank you for your flexibility with the new hours.",
+        "exampleVi": "Cảm ơn sự linh hoạt của bạn với khung giờ mới."
+      },
+      {
+        "word": "regards",
+        "ipa": "/rɪˈɡɑːrdz/",
+        "partOfSpeech": "n",
+        "meaningVi": "lời chào trân trọng (cuối email)",
+        "exampleEn": "Best regards is a polite way to end a work email.",
+        "exampleVi": "“Best regards” là cách lịch sự để kết thúc email công việc."
+      }
+    ],
+    "questions": [
+      {
+        "id": "em-q1",
+        "questionEn": "Why is the Friday meeting moving to the afternoon?",
+        "options": [
+          "The meeting room is closed in the morning.",
+          "The manager has to visit a client in the morning.",
+          "The sales slides are not ready yet.",
+          "Most team members are busy at 9:00 AM."
+        ],
+        "correctIndex": 1,
+        "explanationVi": "Email nêu rõ lý do đổi lịch là vì quản lý phải đi gặp khách hàng vào buổi sáng.",
+        "evidenceParagraphId": "em-p2",
+        "evidenceQuote": "Our manager has to visit a client in the morning, so we need to reschedule."
+      },
+      {
+        "id": "em-q2",
+        "questionEn": "Where will the meeting take place?",
+        "options": [
+          "In Conference Room A on the second floor.",
+          "Online by video call.",
+          "In Conference Room B on the third floor.",
+          "At the client’s office."
+        ],
+        "correctIndex": 2,
+        "explanationVi": "Đoạn 3 ghi rõ địa điểm mới của cuộc họp là Phòng họp B trên tầng 3.",
+        "evidenceParagraphId": "em-p3",
+        "evidenceQuote": "The meeting will now take place in Conference Room B on the third floor."
+      },
+      {
+        "id": "em-q3",
+        "questionEn": "What should team members bring to the meeting?",
+        "options": [
+          "Their laptops and chargers.",
+          "Printed sales slides.",
+          "A list of new clients.",
+          "Coffee for the team."
+        ],
+        "correctIndex": 1,
+        "explanationVi": "Linh nhắc mọi người mang theo bản in slide doanh số (printed sales slides) và xem trước báo cáo ngân sách.",
+        "evidenceParagraphId": "em-p3",
+        "evidenceQuote": "Please bring your printed sales slides and review the monthly budget report before we start."
+      },
+      {
+        "id": "em-q4",
+        "questionEn": "When should team members reply if they cannot attend?",
+        "options": [
+          "By Friday at 9:00 AM.",
+          "By Thursday afternoon.",
+          "By Wednesday morning.",
+          "After the meeting ends."
+        ],
+        "correctIndex": 1,
+        "explanationVi": "Nếu không thể tham dự, thành viên cần báo lại trước chiều thứ Năm (by Thursday afternoon).",
+        "evidenceParagraphId": "em-p4",
+        "evidenceQuote": "Let me know by Thursday afternoon if you cannot attend."
+      }
+    ]
+  },
+  {
+    "id": "reading-notice-store",
+    "order": 2,
+    "title": "Thông báo giờ mở cửa & ưu đãi cuối tuần",
+    "titleEn": "Weekend Hours & Special Offer",
+    "category": "notice",
+    "level": "A1",
+    "estimatedMinutes": 4,
+    "summaryVi": "Thông báo tại tiệm bánh và cà phê về việc kéo dài giờ mở cửa cuối tuần cùng chương trình giảm giá cho thành viên.",
+    "metaLines": [
+      { "label": "Cửa hàng", "value": "Green Leaf Bakery & Coffee" },
+      { "label": "Nội dung", "value": "Weekend Hours & Special Offer" }
+    ],
+    "paragraphs": [
+      {
+        "id": "nt-p1",
+        "en": "Dear valued customers,",
+        "vi": "Kính gửi quý khách hàng thân thiết,"
+      },
+      {
+        "id": "nt-p2",
+        "en": "Starting this Saturday, Green Leaf Bakery will extend our weekend opening hours. We will open earlier at 7:00 AM and close at 9:00 PM on both Saturday and Sunday so you can enjoy fresh bread and warm drinks.",
+        "vi": "Bắt đầu từ thứ Bảy này, tiệm bánh Green Leaf sẽ kéo dài giờ mở cửa cuối tuần. Chúng tôi sẽ mở sớm hơn lúc 7:00 sáng và đóng cửa lúc 9:00 tối vào cả thứ Bảy và Chủ nhật để bạn thưởng thức bánh mì tươi và đồ uống ấm nóng."
+      },
+      {
+        "id": "nt-p3",
+        "en": "To celebrate our new schedule, we are offering a 20% discount on all iced coffees and pastries this weekend. Simply show your member card at the counter before you pay.",
+        "vi": "Để chào mừng lịch mở cửa mới, chúng tôi giảm giá 20% cho tất cả cà phê đá và bánh ngọt vào cuối tuần này. Bạn chỉ cần xuất trình thẻ thành viên tại quầy trước khi thanh toán."
+      },
+      {
+        "id": "nt-p4",
+        "en": "Orders over $15 also include a free tote bag while supplies last. Visit our Main Street branch and bring a friend!",
+        "vi": "Các đơn hàng trên 15 đô la còn được tặng kèm một túi vải miễn phí cho đến khi hết quà. Hãy ghé chi nhánh đường Main Street và rủ thêm bạn bè nhé!"
+      }
+    ],
+    "glossary": [
+      {
+        "word": "valued",
+        "ipa": "/ˈvæl.juːd/",
+        "partOfSpeech": "adj",
+        "meaningVi": "được trân trọng, thân thiết",
+        "exampleEn": "We always thank our valued customers for their support.",
+        "exampleVi": "Chúng tôi luôn cảm ơn những khách hàng thân thiết đã ủng hộ."
+      },
+      {
+        "word": "customer",
+        "ipa": "/ˈkʌs.tə.mər/",
+        "partOfSpeech": "n",
+        "meaningVi": "khách hàng",
+        "exampleEn": "Every customer receives a printed receipt.",
+        "exampleVi": "Mỗi khách hàng đều nhận được hóa đơn in.",
+        "forms": ["customers"]
+      },
+      {
+        "word": "extend",
+        "ipa": "/ɪkˈstend/",
+        "partOfSpeech": "v",
+        "meaningVi": "kéo dài, mở rộng thêm thời gian",
+        "exampleEn": "The library will extend its evening hours next month.",
+        "exampleVi": "Thư viện sẽ kéo dài giờ mở cửa buổi tối vào tháng tới."
+      },
+      {
+        "word": "weekend",
+        "ipa": "/ˈwiːk.end/",
+        "partOfSpeech": "n",
+        "meaningVi": "cuối tuần",
+        "exampleEn": "The cafe is usually crowded on the weekend.",
+        "exampleVi": "Quán cà phê thường đông khách vào dịp cuối tuần."
+      },
+      {
+        "word": "fresh",
+        "ipa": "/freʃ/",
+        "partOfSpeech": "adj",
+        "meaningVi": "tươi mới, mới nướng",
+        "exampleEn": "They bake fresh bread every morning at six.",
+        "exampleVi": "Họ nướng bánh mì tươi mỗi sáng lúc sáu giờ."
+      },
+      {
+        "word": "celebrate",
+        "ipa": "/ˈsel.ə.breɪt/",
+        "partOfSpeech": "v",
+        "meaningVi": "kỷ niệm, ăn mừng",
+        "exampleEn": "We went out for dinner to celebrate her promotion.",
+        "exampleVi": "Chúng tôi đi ăn tối để chúc mừng cô ấy được thăng chức."
+      },
+      {
+        "word": "schedule",
+        "ipa": "/ˈskedʒ.uːl/",
+        "partOfSpeech": "n",
+        "meaningVi": "lịch trình, khung giờ hoạt động",
+        "exampleEn": "The new bus schedule begins on Monday.",
+        "exampleVi": "Lịch chạy xe buýt mới bắt đầu từ thứ Hai."
+      },
+      {
+        "word": "offer",
+        "ipa": "/ˈɔː.fər/",
+        "partOfSpeech": "v",
+        "meaningVi": "đưa ra ưu đãi, cung cấp",
+        "exampleEn": "This shop offers free delivery for local orders.",
+        "exampleVi": "Cửa hàng này cung cấp giao hàng miễn phí cho đơn nội thành.",
+        "forms": ["offering", "offers"]
+      },
+      {
+        "word": "discount",
+        "ipa": "/ˈdɪs.kaʊnt/",
+        "partOfSpeech": "n",
+        "meaningVi": "mức giảm giá, chiết khấu",
+        "exampleEn": "Students get a 10% discount on all books.",
+        "exampleVi": "Sinh viên được giảm giá 10% cho tất cả sách."
+      },
+      {
+        "word": "pastry",
+        "ipa": "/ˈpeɪ.stri/",
+        "partOfSpeech": "n",
+        "meaningVi": "bánh ngọt nướng (bánh sừng bò, bánh tart…)",
+        "exampleEn": "She ordered a warm pastry with her morning coffee.",
+        "exampleVi": "Cô ấy gọi một chiếc bánh ngọt ấm cùng ly cà phê sáng.",
+        "forms": ["pastries"]
+      },
+      {
+        "word": "member",
+        "ipa": "/ˈmem.bər/",
+        "partOfSpeech": "n",
+        "meaningVi": "thành viên, hội viên",
+        "exampleEn": "Bring your member card to earn reward points.",
+        "exampleVi": "Mang theo thẻ thành viên để tích điểm thưởng."
+      },
+      {
+        "word": "counter",
+        "ipa": "/ˈkaʊn.tər/",
+        "partOfSpeech": "n",
+        "meaningVi": "quầy thanh toán, quầy phục vụ",
+        "exampleEn": "Please pick up your drink at the front counter.",
+        "exampleVi": "Vui lòng nhận đồ uống của bạn tại quầy phía trước."
+      },
+      {
+        "word": "order",
+        "ipa": "/ˈɔːr.dər/",
+        "partOfSpeech": "n",
+        "meaningVi": "đơn đặt hàng, hóa đơn gọi món",
+        "exampleEn": "Your coffee order will be ready in two minutes.",
+        "exampleVi": "Đơn cà phê của bạn sẽ sẵn sàng trong hai phút nữa.",
+        "forms": ["orders"]
+      },
+      {
+        "word": "include",
+        "ipa": "/ɪnˈkluːd/",
+        "partOfSpeech": "v",
+        "meaningVi": "bao gồm, đi kèm với",
+        "exampleEn": "The lunch set includes soup and iced tea.",
+        "exampleVi": "Suất ăn trưa bao gồm súp và trà đá."
+      },
+      {
+        "word": "supplies",
+        "ipa": "/səˈplaɪz/",
+        "partOfSpeech": "n",
+        "meaningVi": "nguồn hàng, số lượng quà tặng còn lại",
+        "exampleEn": "Free samples are available while supplies last.",
+        "exampleVi": "Mẫu dùng thử miễn phí có sẵn cho đến khi hết hàng."
+      },
+      {
+        "word": "branch",
+        "ipa": "/bræntʃ/",
+        "partOfSpeech": "n",
+        "meaningVi": "chi nhánh (cửa hàng, ngân hàng)",
+        "exampleEn": "A new branch just opened near the train station.",
+        "exampleVi": "Một chi nhánh mới vừa khai trương gần nhà ga."
+      }
+    ],
+    "questions": [
+      {
+        "id": "nt-q1",
+        "questionEn": "What are the new weekend opening hours at Green Leaf Bakery?",
+        "options": [
+          "From 7:00 AM to 9:00 PM.",
+          "From 8:00 AM to 8:00 PM.",
+          "From 7:00 AM to 5:00 PM.",
+          "From 9:00 AM to 9:00 PM."
+        ],
+        "correctIndex": 0,
+        "explanationVi": "Thông báo cho biết cửa hàng mở sớm từ 7:00 sáng và đóng cửa lúc 9:00 tối vào cả thứ Bảy và Chủ nhật.",
+        "evidenceParagraphId": "nt-p2",
+        "evidenceQuote": "We will open earlier at 7:00 AM and close at 9:00 PM on both Saturday and Sunday so you can enjoy fresh bread and warm drinks."
+      },
+      {
+        "id": "nt-q2",
+        "questionEn": "Which items have a 20% discount this weekend?",
+        "options": [
+          "All hot teas and sandwiches.",
+          "All iced coffees and pastries.",
+          "Only fresh bread loaves.",
+          "All tote bags at the counter."
+        ],
+        "correctIndex": 1,
+        "explanationVi": "Ưu đãi giảm 20% áp dụng cho toàn bộ cà phê đá (iced coffees) và bánh ngọt (pastries).",
+        "evidenceParagraphId": "nt-p3",
+        "evidenceQuote": "To celebrate our new schedule, we are offering a 20% discount on all iced coffees and pastries this weekend."
+      },
+      {
+        "id": "nt-q3",
+        "questionEn": "How can customers get the 20% discount?",
+        "options": [
+          "By ordering online before Friday.",
+          "By spending more than $20.",
+          "By showing their member card at the counter.",
+          "By bringing a printed newspaper coupon."
+        ],
+        "correctIndex": 2,
+        "explanationVi": "Khách hàng chỉ cần đưa thẻ thành viên tại quầy trước khi thanh toán để nhận ưu đãi.",
+        "evidenceParagraphId": "nt-p3",
+        "evidenceQuote": "Simply show your member card at the counter before you pay."
+      },
+      {
+        "id": "nt-q4",
+        "questionEn": "What do customers receive with an order over $15?",
+        "options": [
+          "A free iced coffee.",
+          "A second pastry for free.",
+          "A free tote bag while supplies last.",
+          "A free membership card."
+        ],
+        "correctIndex": 2,
+        "explanationVi": "Đơn hàng trên $15 được tặng kèm một túi vải miễn phí (free tote bag) khi còn hàng.",
+        "evidenceParagraphId": "nt-p4",
+        "evidenceQuote": "Orders over $15 also include a free tote bag while supplies last."
+      }
+    ]
+  },
+  {
+    "id": "reading-dialogue-delivery",
+    "order": 3,
+    "title": "Hội thoại xác nhận giao hàng",
+    "titleEn": "Delivery Appointment Confirmation",
+    "category": "dialogue",
+    "level": "A2",
+    "estimatedMinutes": 5,
+    "summaryVi": "Đoạn tin nhắn ngắn giữa khách hàng và bộ phận hỗ trợ để đổi phương án nhận kiện hàng khi vắng nhà.",
+    "metaLines": [
+      { "label": "Kênh hỗ trợ", "value": "QuickShip Support Chat" },
+      { "label": "Chủ đề", "value": "Delivery Appointment Confirmation" }
+    ],
+    "paragraphs": [
+      {
+        "id": "dl-p1",
+        "speaker": "Minh",
+        "en": "Hi! I received a message that my desk lamp package is arriving today, but I will not be home until 6:00 PM.",
+        "vi": "Chào bạn! Mình nhận được tin nhắn báo kiện hàng đèn bàn sẽ giao hôm nay, nhưng đến 6:00 tối mình mới có mặt ở nhà."
+      },
+      {
+        "id": "dl-p2",
+        "speaker": "Hỗ trợ",
+        "en": "Hello Minh! Let me check your tracking number. Your courier is scheduled to arrive between 2:00 PM and 4:00 PM. Would you like to change the delivery slot?",
+        "vi": "Chào Minh! Để mình kiểm tra mã vận đơn của bạn nhé. Nhân viên giao hàng dự kiến đến trong khung 2:00 đến 4:00 chiều. Bạn có muốn đổi khung giờ giao không?"
+      },
+      {
+        "id": "dl-p3",
+        "speaker": "Minh",
+        "en": "Yes, please. Can the driver drop it off after 6:30 PM instead, or leave it at the apartment reception desk?",
+        "vi": "Có chứ. Tài xế có thể giao sau 6:30 tối thay vì buổi chiều, hoặc gửi lại ở quầy lễ tân chung cư được không?"
+      },
+      {
+        "id": "dl-p4",
+        "speaker": "Hỗ trợ",
+        "en": "Good news! We can deliver it to the reception desk at 3:00 PM, and our driver will take a photo as proof. No signature is required.",
+        "vi": "Tin vui cho bạn! Chúng tôi có thể gửi hàng tại quầy lễ tân lúc 3:00 chiều và tài xế sẽ chụp ảnh làm bằng chứng. Không cần ký nhận đâu ạ."
+      },
+      {
+        "id": "dl-p5",
+        "speaker": "Minh",
+        "en": "That is very convenient. Please notify me once it arrives. Thanks!",
+        "vi": "Thế thì tiện quá. Nhớ báo cho mình khi hàng đến nơi nhé. Cảm ơn bạn!"
+      }
+    ],
+    "glossary": [
+      {
+        "word": "receive",
+        "ipa": "/rɪˈsiːv/",
+        "partOfSpeech": "v",
+        "meaningVi": "nhận được",
+        "exampleEn": "Did you receive my confirmation email this morning?",
+        "exampleVi": "Sáng nay bạn đã nhận được email xác nhận của tôi chưa?",
+        "forms": ["received"]
+      },
+      {
+        "word": "message",
+        "ipa": "/ˈmes.ɪdʒ/",
+        "partOfSpeech": "n",
+        "meaningVi": "tin nhắn, lời nhắn",
+        "exampleEn": "Please leave a message if I miss your call.",
+        "exampleVi": "Vui lòng để lại tin nhắn nếu tôi lỡ cuộc gọi của bạn."
+      },
+      {
+        "word": "package",
+        "ipa": "/ˈpæk.ɪdʒ/",
+        "partOfSpeech": "n",
+        "meaningVi": "kiện hàng, bưu kiện",
+        "exampleEn": "A small package arrived for you at noon.",
+        "exampleVi": "Một kiện hàng nhỏ đã giao tới cho bạn vào buổi trưa."
+      },
+      {
+        "word": "arrive",
+        "ipa": "/əˈraɪv/",
+        "partOfSpeech": "v",
+        "meaningVi": "đến nơi, giao tới",
+        "exampleEn": "The train arrives at the central station at eight.",
+        "exampleVi": "Chuyến tàu đến ga trung tâm lúc tám giờ.",
+        "forms": ["arriving", "arrives"]
+      },
+      {
+        "word": "tracking number",
+        "ipa": "/ˈtræk.ɪŋ ˈnʌm.bər/",
+        "partOfSpeech": "n",
+        "meaningVi": "mã vận đơn (dùng để theo dõi đơn hàng)",
+        "exampleEn": "Use your tracking number to see where the parcel is.",
+        "exampleVi": "Hãy dùng mã vận đơn để xem bưu kiện đang ở đâu."
+      },
+      {
+        "word": "courier",
+        "ipa": "/ˈkʊr.i.ər/",
+        "partOfSpeech": "n",
+        "meaningVi": "nhân viên giao hàng nhanh",
+        "exampleEn": "The courier called me five minutes before arriving.",
+        "exampleVi": "Nhân viên giao hàng đã gọi cho tôi năm phút trước khi đến."
+      },
+      {
+        "word": "delivery",
+        "ipa": "/dɪˈlɪv.ər.i/",
+        "partOfSpeech": "n",
+        "meaningVi": "việc giao hàng",
+        "exampleEn": "Standard delivery usually takes two business days.",
+        "exampleVi": "Giao hàng tiêu chuẩn thường mất hai ngày làm việc."
+      },
+      {
+        "word": "slot",
+        "ipa": "/slɑːt/",
+        "partOfSpeech": "n",
+        "meaningVi": "khung giờ trống, ca hẹn",
+        "exampleEn": "We have one open appointment slot at 4:00 PM.",
+        "exampleVi": "Chúng tôi còn một khung giờ hẹn trống lúc 4:00 chiều."
+      },
+      {
+        "word": "drop it off",
+        "ipa": "/drɑːp ɪt ɔːf/",
+        "partOfSpeech": "v",
+        "meaningVi": "ghé giao, gửi lại (đồ vật ở một nơi)",
+        "exampleEn": "You can drop it off at the front desk anytime.",
+        "exampleVi": "Bạn có thể ghé gửi lại nó ở quầy lễ tân bất cứ lúc nào."
+      },
+      {
+        "word": "instead",
+        "ipa": "/ɪnˈsted/",
+        "partOfSpeech": "adv",
+        "meaningVi": "thay vì thế, thay vào đó",
+        "exampleEn": "It rained, so we stayed indoors instead.",
+        "exampleVi": "Trời mưa nên chúng tôi ở trong nhà thay vì đi ra ngoài."
+      },
+      {
+        "word": "reception",
+        "ipa": "/rɪˈsep.ʃən/",
+        "partOfSpeech": "n",
+        "meaningVi": "quầy lễ tân, bộ phận tiếp đón",
+        "exampleEn": "Visitors must check in at the reception desk.",
+        "exampleVi": "Khách đến thăm cần đăng ký tại quầy lễ tân."
+      },
+      {
+        "word": "deliver",
+        "ipa": "/dɪˈlɪv.ər/",
+        "partOfSpeech": "v",
+        "meaningVi": "giao hàng, chuyển phát",
+        "exampleEn": "They deliver fresh groceries right to your door.",
+        "exampleVi": "Họ giao thực phẩm tươi tận cửa nhà bạn."
+      },
+      {
+        "word": "proof",
+        "ipa": "/pruːf/",
+        "partOfSpeech": "n",
+        "meaningVi": "bằng chứng, xác nhận chứng minh",
+        "exampleEn": "Keep your receipt as proof of purchase.",
+        "exampleVi": "Hãy giữ hóa đơn làm bằng chứng mua hàng."
+      },
+      {
+        "word": "signature",
+        "ipa": "/ˈsɪɡ.nə.tʃər/",
+        "partOfSpeech": "n",
+        "meaningVi": "chữ ký",
+        "exampleEn": "Please add your signature at the bottom of the form.",
+        "exampleVi": "Vui lòng ký tên ở cuối biểu mẫu."
+      },
+      {
+        "word": "require",
+        "ipa": "/rɪˈkwaɪər/",
+        "partOfSpeech": "v",
+        "meaningVi": "yêu cầu, đòi hỏi",
+        "exampleEn": "This course does not require previous experience.",
+        "exampleVi": "Khóa học này không yêu cầu kinh nghiệm trước đó.",
+        "forms": ["required"]
+      },
+      {
+        "word": "convenient",
+        "ipa": "/kənˈviːn.jənt/",
+        "partOfSpeech": "adj",
+        "meaningVi": "tiện lợi, thuận tiện",
+        "exampleEn": "Online payment is quick and convenient.",
+        "exampleVi": "Thanh toán trực tuyến rất nhanh và tiện lợi."
+      },
+      {
+        "word": "notify",
+        "ipa": "/ˈnoʊ.t̬ə.faɪ/",
+        "partOfSpeech": "v",
+        "meaningVi": "thông báo ngay cho ai",
+        "exampleEn": "The app will notify you when your order ships.",
+        "exampleVi": "Ứng dụng sẽ thông báo cho bạn khi đơn hàng được gửi đi."
+      }
+    ],
+    "questions": [
+      {
+        "id": "dl-q1",
+        "questionEn": "Why does Minh contact QuickShip support?",
+        "options": [
+          "His desk lamp arrived broken.",
+          "He will not be home during the planned delivery time.",
+          "He wants to cancel his order completely.",
+          "He entered the wrong apartment address."
+        ],
+        "correctIndex": 1,
+        "explanationVi": "Minh nhắn tin vì kiện hàng giao hôm nay nhưng anh ấy phải đến 6:00 tối mới có mặt ở nhà.",
+        "evidenceParagraphId": "dl-p1",
+        "evidenceQuote": "I received a message that my desk lamp package is arriving today, but I will not be home until 6:00 PM."
+      },
+      {
+        "id": "dl-q2",
+        "questionEn": "When was the courier originally scheduled to arrive?",
+        "options": [
+          "Before 12:00 PM.",
+          "Between 2:00 PM and 4:00 PM.",
+          "After 6:30 PM.",
+          "Tomorrow morning at 9:00 AM."
+        ],
+        "correctIndex": 1,
+        "explanationVi": "Nhân viên hỗ trợ kiểm tra mã vận đơn và cho biết lịch giao ban đầu là từ 2:00 đến 4:00 chiều.",
+        "evidenceParagraphId": "dl-p2",
+        "evidenceQuote": "Your courier is scheduled to arrive between 2:00 PM and 4:00 PM."
+      },
+      {
+        "id": "dl-q3",
+        "questionEn": "Where will the driver leave the package?",
+        "options": [
+          "In front of Minh’s office.",
+          "At the neighborhood post office.",
+          "At the apartment reception desk.",
+          "With Minh’s neighbor on the second floor."
+        ],
+        "correctIndex": 2,
+        "explanationVi": "Hai bên thống nhất giao kiện hàng tại quầy lễ tân chung cư (reception desk) lúc 3:00 chiều.",
+        "evidenceParagraphId": "dl-p4",
+        "evidenceQuote": "We can deliver it to the reception desk at 3:00 PM, and our driver will take a photo as proof."
+      },
+      {
+        "id": "dl-q4",
+        "questionEn": "What will the driver do when leaving the package?",
+        "options": [
+          "Ask Minh to sign a paper form.",
+          "Call Minh one hour before arriving.",
+          "Take a photo as proof of delivery.",
+          "Wait in the lobby until 6:30 PM."
+        ],
+        "correctIndex": 2,
+        "explanationVi": "Tài xế sẽ chụp ảnh làm bằng chứng giao hàng và không cần chữ ký nhận.",
+        "evidenceParagraphId": "dl-p4",
+        "evidenceQuote": "We can deliver it to the reception desk at 3:00 PM, and our driver will take a photo as proof. No signature is required."
+      }
+    ]
+  },
+  {
+    "id": "reading-lifestyle-habits",
+    "order": 4,
+    "title": "Thói quen học tập hiệu quả mỗi ngày",
+    "titleEn": "Building Better Daily Focus",
+    "category": "lifestyle",
+    "level": "A2",
+    "estimatedMinutes": 5,
+    "summaryVi": "Đoạn chia sẻ ngắn về cách duy trì 20 phút học tiếng Anh đều đặn mỗi sáng mà không bị quá tải hay xao nhãng.",
+    "metaLines": [
+      { "label": "Chủ đề", "value": "Daily Study & Work Tips" },
+      { "label": "Trọng tâm", "value": "Building Better Focus" }
+    ],
+    "paragraphs": [
+      {
+        "id": "lf-p1",
+        "en": "Many busy people think they need two free hours every day to study English well. In reality, short and steady sessions often create much better results.",
+        "vi": "Nhiều người bận rộn nghĩ rằng mình cần hai tiếng rảnh mỗi ngày mới học tốt tiếng Anh. Thực tế, những phiên học ngắn và đều đặn thường mang lại kết quả tốt hơn nhiều."
+      },
+      {
+        "id": "lf-p2",
+        "en": "Try setting a simple timer for twenty minutes each morning before checking your phone. Keep your desk tidy and turn off noisy notifications so you can stay focused without distractions.",
+        "vi": "Hãy thử đặt một đồng hồ đếm giờ đơn giản trong hai mươi phút mỗi sáng trước khi xem điện thoại. Giữ bàn làm việc gọn gàng và tắt các thông báo ồn ào để bạn tập trung mà không bị xao nhãng."
+      },
+      {
+        "id": "lf-p3",
+        "en": "During each session, write down three useful expressions in a small notebook and say them aloud. Then take a five-minute break to stretch and refresh your mind.",
+        "vi": "Trong mỗi phiên học, hãy viết ra ba cách diễn đạt hữu ích vào một cuốn sổ nhỏ và đọc to chúng lên. Sau đó nghỉ năm phút để vươn vai và làm mới tinh thần."
+      },
+      {
+        "id": "lf-p4",
+        "en": "When you repeat this calm routine five days a week, learning feels natural and your confidence grows steadily.",
+        "vi": "Khi bạn lặp lại thói quen nhẹ nhàng này năm ngày một tuần, việc học sẽ trở nên tự nhiên và sự tự tin của bạn lớn dần lên một cách bền vững."
+      }
+    ],
+    "glossary": [
+      {
+        "word": "busy",
+        "ipa": "/ˈbɪz.i/",
+        "partOfSpeech": "adj",
+        "meaningVi": "bận rộn",
+        "exampleEn": "Even busy workers can study for fifteen minutes a day.",
+        "exampleVi": "Ngay cả người đi làm bận rộn cũng có thể học mười lăm phút mỗi ngày."
+      },
+      {
+        "word": "in reality",
+        "ipa": "/ɪn riˈæl.ə.t̬i/",
+        "partOfSpeech": "adv",
+        "meaningVi": "trên thực tế, thật ra",
+        "exampleEn": "The task looked hard, but in reality it was quite simple.",
+        "exampleVi": "Nhiệm vụ trông có vẻ khó nhưng trên thực tế khá đơn giản."
+      },
+      {
+        "word": "steady",
+        "ipa": "/ˈsted.i/",
+        "partOfSpeech": "adj",
+        "meaningVi": "đều đặn, ổn định",
+        "exampleEn": "Steady practice helps you remember words longer.",
+        "exampleVi": "Luyện tập đều đặn giúp bạn nhớ từ vựng lâu hơn.",
+        "forms": ["steadily"]
+      },
+      {
+        "word": "session",
+        "ipa": "/ˈseʃ.ən/",
+        "partOfSpeech": "n",
+        "meaningVi": "phiên học, buổi tập",
+        "exampleEn": "I completed one short reading session before breakfast.",
+        "exampleVi": "Tôi đã hoàn thành một phiên đọc ngắn trước bữa sáng.",
+        "forms": ["sessions"]
+      },
+      {
+        "word": "result",
+        "ipa": "/rɪˈzʌlt/",
+        "partOfSpeech": "n",
+        "meaningVi": "kết quả",
+        "exampleEn": "You will see clear results after one month of practice.",
+        "exampleVi": "Bạn sẽ thấy kết quả rõ rệt sau một tháng luyện tập.",
+        "forms": ["results"]
+      },
+      {
+        "word": "simple",
+        "ipa": "/ˈsɪm.pəl/",
+        "partOfSpeech": "adj",
+        "meaningVi": "đơn giản, dễ làm",
+        "exampleEn": "Start with simple sentences you use at work.",
+        "exampleVi": "Hãy bắt đầu với những câu đơn giản bạn dùng trong công việc."
+      },
+      {
+        "word": "timer",
+        "ipa": "/ˈtaɪ.mər/",
+        "partOfSpeech": "n",
+        "meaningVi": "đồng hồ đếm giờ",
+        "exampleEn": "She set a timer for twenty minutes and began reading.",
+        "exampleVi": "Cô ấy đặt đồng hồ đếm giờ hai mươi phút rồi bắt đầu đọc."
+      },
+      {
+        "word": "tidy",
+        "ipa": "/ˈtaɪ.di/",
+        "partOfSpeech": "adj",
+        "meaningVi": "gọn gàng, ngăn nắp",
+        "exampleEn": "A tidy study space helps your mind stay calm.",
+        "exampleVi": "Một góc học tập gọn gàng giúp tâm trí bạn thư thái hơn."
+      },
+      {
+        "word": "notification",
+        "ipa": "/ˌnoʊ.t̬ə.fəˈkeɪ.ʃən/",
+        "partOfSpeech": "n",
+        "meaningVi": "thông báo (trên điện thoại, ứng dụng)",
+        "exampleEn": "Mute every phone notification while you study.",
+        "exampleVi": "Hãy tắt mọi thông báo điện thoại trong lúc bạn học.",
+        "forms": ["notifications"]
+      },
+      {
+        "word": "focused",
+        "ipa": "/ˈfoʊ.kəst/",
+        "partOfSpeech": "adj",
+        "meaningVi": "tập trung, chuyên tâm",
+        "exampleEn": "He stays focused by working on one task at a time.",
+        "exampleVi": "Anh ấy giữ sự tập trung bằng cách làm từng việc một."
+      },
+      {
+        "word": "distraction",
+        "ipa": "/dɪˈstræk.ʃən/",
+        "partOfSpeech": "n",
+        "meaningVi": "sự xao nhãng, yếu tố gây mất tập trung",
+        "exampleEn": "Put your phone in another room to avoid distractions.",
+        "exampleVi": "Hãy để điện thoại sang phòng khác để tránh bị xao nhãng.",
+        "forms": ["distractions"]
+      },
+      {
+        "word": "useful",
+        "ipa": "/ˈjuːs.fəl/",
+        "partOfSpeech": "adj",
+        "meaningVi": "hữu ích, có ích",
+        "exampleEn": "This notebook is very useful for reviewing new phrases.",
+        "exampleVi": "Cuốn sổ này rất hữu ích để ôn lại các cụm từ mới."
+      },
+      {
+        "word": "expression",
+        "ipa": "/ɪkˈspreʃ.ən/",
+        "partOfSpeech": "n",
+        "meaningVi": "cách diễn đạt, cụm từ thông dụng",
+        "exampleEn": "Learn common expressions instead of single words only.",
+        "exampleVi": "Hãy học các cách diễn đạt quen thuộc thay vì chỉ học từ đơn lẻ.",
+        "forms": ["expressions"]
+      },
+      {
+        "word": "aloud",
+        "ipa": "/əˈlaʊd/",
+        "partOfSpeech": "adv",
+        "meaningVi": "thành tiếng, đọc to lên",
+        "exampleEn": "Reading aloud helps improve your pronunciation.",
+        "exampleVi": "Đọc thành tiếng giúp cải thiện phát âm của bạn."
+      },
+      {
+        "word": "break",
+        "ipa": "/breɪk/",
+        "partOfSpeech": "n",
+        "meaningVi": "giờ nghỉ ngắn, quãng giải lao",
+        "exampleEn": "Take a short break after finishing each lesson.",
+        "exampleVi": "Hãy nghỉ giải lao một chút sau khi học xong mỗi bài."
+      },
+      {
+        "word": "stretch",
+        "ipa": "/stretʃ/",
+        "partOfSpeech": "v",
+        "meaningVi": "vươn vai, giãn cơ",
+        "exampleEn": "Stand up and stretch your shoulders every hour.",
+        "exampleVi": "Hãy đứng dậy và giãn vai sau mỗi một tiếng."
+      },
+      {
+        "word": "refresh",
+        "ipa": "/rɪˈfreʃ/",
+        "partOfSpeech": "v",
+        "meaningVi": "làm tươi mới, giúp tỉnh táo lại",
+        "exampleEn": "A glass of water and fresh air can refresh your mind.",
+        "exampleVi": "Một ly nước và không khí thoáng mát có thể làm mới tinh thần bạn."
+      },
+      {
+        "word": "repeat",
+        "ipa": "/rɪˈpiːt/",
+        "partOfSpeech": "v",
+        "meaningVi": "lặp lại",
+        "exampleEn": "Listen to the sentence and repeat it slowly.",
+        "exampleVi": "Hãy nghe câu mẫu và lặp lại thật chậm rãi."
+      },
+      {
+        "word": "routine",
+        "ipa": "/ruːˈtiːn/",
+        "partOfSpeech": "n",
+        "meaningVi": "thói quen hằng ngày, nếp sinh hoạt",
+        "exampleEn": "A simple morning routine makes studying effortless.",
+        "exampleVi": "Một thói quen buổi sáng đơn giản giúp việc học nhẹ nhàng hơn."
+      },
+      {
+        "word": "confidence",
+        "ipa": "/ˈkɑːn.fə.dəns/",
+        "partOfSpeech": "n",
+        "meaningVi": "sự tự tin",
+        "exampleEn": "Speaking a little every day builds real confidence.",
+        "exampleVi": "Tập nói một chút mỗi ngày sẽ xây dựng sự tự tin thật sự."
+      }
+    ],
+    "questions": [
+      {
+        "id": "lf-q1",
+        "questionEn": "According to the passage, what kind of study sessions often bring better results?",
+        "options": [
+          "Two-hour sessions late at night.",
+          "Short and steady sessions.",
+          "Weekend-only long classes.",
+          "Studying while checking phone messages."
+        ],
+        "correctIndex": 1,
+        "explanationVi": "Đoạn đầu khẳng định những phiên học ngắn và đều đặn (short and steady sessions) thường tạo ra kết quả tốt hơn nhiều.",
+        "evidenceParagraphId": "lf-p1",
+        "evidenceQuote": "In reality, short and steady sessions often create much better results."
+      },
+      {
+        "id": "lf-q2",
+        "questionEn": "What should you do each morning before checking your phone?",
+        "options": [
+          "Set a timer for twenty minutes of study.",
+          "Read an entire English book.",
+          "Reply to all work emails first.",
+          "Go for a thirty-minute run."
+        ],
+        "correctIndex": 0,
+        "explanationVi": "Bài đọc gợi ý đặt đồng hồ đếm giờ 20 phút mỗi sáng trước khi mở điện thoại.",
+        "evidenceParagraphId": "lf-p2",
+        "evidenceQuote": "Try setting a simple timer for twenty minutes each morning before checking your phone."
+      },
+      {
+        "id": "lf-q3",
+        "questionEn": "Why does the passage recommend turning off notifications?",
+        "options": [
+          "To save battery on your laptop.",
+          "To stay focused without distractions.",
+          "To finish work before noon.",
+          "To memorize grammar rules faster."
+        ],
+        "correctIndex": 1,
+        "explanationVi": "Tắt thông báo ồn ào giúp bạn duy trì sự tập trung mà không bị xao nhãng (stay focused without distractions).",
+        "evidenceParagraphId": "lf-p2",
+        "evidenceQuote": "Keep your desk tidy and turn off noisy notifications so you can stay focused without distractions."
+      },
+      {
+        "id": "lf-q4",
+        "questionEn": "What is suggested during the five-minute break?",
+        "options": [
+          "Check social media updates.",
+          "Write ten new sentences.",
+          "Stretch and refresh your mind.",
+          "Start another twenty-minute timer immediately."
+        ],
+        "correctIndex": 2,
+        "explanationVi": "Đoạn 3 khuyên nên nghỉ 5 phút để vươn vai giãn cơ và làm mới tinh thần (stretch and refresh your mind).",
+        "evidenceParagraphId": "lf-p3",
+        "evidenceQuote": "Then take a five-minute break to stretch and refresh your mind."
+      }
+    ]
+  }
+]

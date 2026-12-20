@@ -13,11 +13,13 @@ export const TOTAL_VOCAB_COUNT = VOCAB_CARDS.length
 
 const topicById = new Map<string, VocabTopic>()
 const cardById = new Map<string, VocabCard>()
+const coreCardByWordLower = new Map<string, VocabCard>()
 
 for (const topic of VOCAB_TOPICS) {
   topicById.set(topic.id, topic)
   for (const card of topic.cards) {
     cardById.set(card.id, card)
+    coreCardByWordLower.set(card.word.trim().toLowerCase(), card)
   }
 }
 
@@ -29,6 +31,17 @@ export function getVocabTopicById(id: string | undefined): VocabTopic | undefine
 export function getVocabCardById(id: string | undefined): VocabCard | undefined {
   if (!id) return undefined
   return cardById.get(id)
+}
+
+export function getCoreVocabCardByWord(
+  word: string | undefined,
+): VocabCard | undefined {
+  if (!word) return undefined
+  return coreCardByWordLower.get(word.trim().toLowerCase())
+}
+
+export function hasCoreVocabWord(word: string | undefined): boolean {
+  return getCoreVocabCardByWord(word) !== undefined
 }
 
 const POS_VI_LABELS: Record<string, string> = {

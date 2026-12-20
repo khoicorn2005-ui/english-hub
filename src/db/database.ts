@@ -3,6 +3,10 @@ import type { GrammarProgressRecord } from '../types/grammar'
 import type { IpaProgressRecord } from '../types/ipa'
 import type { MistakeEntry, MistakeSource } from '../types/mistake'
 import type {
+  ReadingProgressRecord,
+  SavedVocabRecord,
+} from '../types/reading'
+import type {
   BackupPayload,
   ImportSummary,
   SpeechRate,
@@ -32,6 +36,8 @@ class EnglishHubDatabase extends Dexie {
   grammarProgress!: EntityTable<GrammarProgressRecord, 'lessonId'>
   srsStates!: EntityTable<SrsReviewState, 'cardId'>
   mistakes!: EntityTable<MistakeEntry, 'id'>
+  readingProgress!: EntityTable<ReadingProgressRecord, 'passageId'>
+  savedVocab!: EntityTable<SavedVocabRecord, 'id'>
 
   constructor() {
     super('EnglishHubDB')
@@ -41,6 +47,15 @@ class EnglishHubDatabase extends Dexie {
       grammarProgress: 'lessonId, completed, lastStudiedAt',
       srsStates: 'cardId, dueDate, status',
       mistakes: '++id, source, itemId, resolved, createdAt',
+    })
+    this.version(2).stores({
+      userSettings: 'id',
+      ipaProgress: 'soundId, mastered, lastPracticedAt',
+      grammarProgress: 'lessonId, completed, lastStudiedAt',
+      srsStates: 'cardId, dueDate, status',
+      mistakes: '++id, source, itemId, resolved, createdAt',
+      readingProgress: 'passageId, completed, lastReadAt',
+      savedVocab: 'id, wordLower, sourcePassageId, savedAt',
     })
   }
 }
@@ -114,17 +129,26 @@ export async function toggleIpaMastered(soundId: string): Promise<IpaProgressRec
 }
 
 export async function exportAllData(): Promise<BackupPayload> {
-  const [settings, ipaProgress, grammarProgress, srsStates, mistakes] =
-    await Promise.all([
-      db.userSettings.get('default'),
-      db.ipaProgress.toArray(),
-      db.grammarProgress.toArray(),
-      db.srsStates.toArray(),
-      db.mistakes.toArray(),
-    ])
+  const [
+    settings,
+    ipaProgress,
+    grammarProgress,
+    srsStates,
+    mistakes,
+    readingProgress,
+    savedVocab,
+  ] = await Promise.all([
+    db.userSettings.get('default'),
+    db.ipaProgress.toArray(),
+    db.grammarProgress.toArray(),
+    db.srsStates.toArray(),
+    db.mistakes.toArray(),
+    db.readingProgress.toArray(),
+    db.savedVocab.toArray(),
+  ])
 
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     appName: 'english-hub',
     exportedAt: new Date().toISOString(),
     data: {
@@ -133,6 +157,8 @@ export async function exportAllData(): Promise<BackupPayload> {
       grammarProgress,
       srsStates,
       mistakes,
+      readingProgress,
+      savedVocab,
     },
   }
 }
@@ -151,15 +177,18 @@ function isValidSpeechRate(value: unknown): value is SpeechRate {
 
 export function validateBackupPayload(input: unknown): BackupPayload {
   if (!isObjectRecord(input)) {
-    throw new Error('Tệp JSON không đúng cấu trúc đối tượng sao lưu.')
+    throw new Error('Tệp sao lưu không đúng định dạng hợp lệ.')
   }
-  if (input.appName !== 'english-hub' || input.schemaVersion !== 1) {
+  if (
+    input.appName !== 'english-hub' ||
+    (input.schemaVersion !== 1 && input.schemaVersion !== 2)
+  ) {
     throw new Error(
-      'Tệp sao lưu không thuộc English Hub hoặc sai phiên bản dữ liệu.',
+      'Tệp sao lưu không thuộc English Hub hoặc phiên bản dữ liệu chưa được hỗ trợ.',
     )
   }
   if (!isObjectRecord(input.data)) {
-    throw new Error('Thiếu mục "data" trong tệp sao lưu.')
+    throw new Error('Thiếu dữ liệu học tập trong tệp sao lưu.')
   }
 
   const rawData = input.data
@@ -170,6 +199,18 @@ export function validateBackupPayload(input: unknown): BackupPayload {
     !Array.isArray(rawData.mistakes)
   ) {
     throw new Error('Dữ liệu các bảng học tập trong tệp sao lưu không hợp lệ.')
+  }
+  if (
+    rawData.readingProgress !== undefined &&
+    !Array.isArray(rawData.readingProgress)
+  ) {
+    throw new Error('Dữ liệu tiến độ đọc hiểu trong tệp sao lưu không hợp lệ.')
+  }
+  if (
+    rawData.savedVocab !== undefined &&
+    !Array.isArray(rawData.savedVocab)
+  ) {
+    throw new Error('Dữ liệu từ vựng đã lưu trong tệp sao lưu không hợp lệ.')
   }
 
   let normalizedSettings: UserSettings | null = null
@@ -303,8 +344,83 @@ export function validateBackupPayload(input: unknown): BackupPayload {
       reviewCount: typeof item.reviewCount === 'number' ? item.reviewCount : 0,
     }))
 
+  const readingProgress: ReadingProgressRecord[] = Array.isArray(
+    rawData.readingProgress,
+  )
+    ? rawData.readingProgress
+        .filter(
+          (item): item is Record<string, unknown> =>
+            isObjectRecord(item) && typeof item.passageId === 'string',
+        )
+        .map((item) => ({
+          passageId: item.passageId as string,
+          completed: Boolean(item.completed),
+          bestCorrectCount:
+            typeof item.bestCorrectCount === 'number'
+              ? item.bestCorrectCount
+              : 0,
+          totalQuestions:
+            typeof item.totalQuestions === 'number' ? item.totalQuestions : 0,
+          bestScore: typeof item.bestScore === 'number' ? item.bestScore : 0,
+          attempts: typeof item.attempts === 'number' ? item.attempts : 0,
+          lastReadAt:
+            typeof item.lastReadAt === 'string'
+              ? item.lastReadAt
+              : new Date().toISOString(),
+          completedAt:
+            typeof item.completedAt === 'string' ? item.completedAt : undefined,
+        }))
+    : []
+
+  const savedVocab: SavedVocabRecord[] = Array.isArray(rawData.savedVocab)
+    ? rawData.savedVocab
+        .filter(
+          (item): item is Record<string, unknown> =>
+            isObjectRecord(item) &&
+            typeof item.id === 'string' &&
+            typeof item.word === 'string',
+        )
+        .map((item) => {
+          const word = (item.word as string).trim()
+          const level =
+            item.level === 'A1' ||
+            item.level === 'A2' ||
+            item.level === 'B1' ||
+            item.level === 'B2'
+              ? item.level
+              : 'A2'
+          return {
+            id: item.id as string,
+            word,
+            wordLower:
+              typeof item.wordLower === 'string' && item.wordLower.trim()
+                ? item.wordLower.trim().toLowerCase()
+                : word.toLowerCase(),
+            ipa: typeof item.ipa === 'string' ? item.ipa : '',
+            partOfSpeech:
+              typeof item.partOfSpeech === 'string' ? item.partOfSpeech : 'n',
+            meaningVi: typeof item.meaningVi === 'string' ? item.meaningVi : '',
+            exampleEn: typeof item.exampleEn === 'string' ? item.exampleEn : '',
+            exampleVi: typeof item.exampleVi === 'string' ? item.exampleVi : '',
+            level,
+            sourcePassageId:
+              typeof item.sourcePassageId === 'string'
+                ? item.sourcePassageId
+                : '',
+            sourcePassageTitle:
+              typeof item.sourcePassageTitle === 'string'
+                ? item.sourcePassageTitle
+                : '',
+            savedAt:
+              typeof item.savedAt === 'string'
+                ? item.savedAt
+                : new Date().toISOString(),
+          }
+        })
+    : []
+
   return {
-    schemaVersion: 1,
+    schemaVersion: input.schemaVersion === 2 ? 2 : 1,
     appName: 'english-hub',
     exportedAt:
       typeof input.exportedAt === 'string'
@@ -316,6 +432,8 @@ export function validateBackupPayload(input: unknown): BackupPayload {
       grammarProgress,
       srsStates,
       mistakes,
+      readingProgress,
+      savedVocab,
     },
   }
 }
@@ -331,6 +449,8 @@ export async function importAllData(rawInput: unknown): Promise<ImportSummary> {
       db.grammarProgress,
       db.srsStates,
       db.mistakes,
+      db.readingProgress,
+      db.savedVocab,
     ],
     async () => {
       await Promise.all([
@@ -338,6 +458,8 @@ export async function importAllData(rawInput: unknown): Promise<ImportSummary> {
         db.grammarProgress.clear(),
         db.srsStates.clear(),
         db.mistakes.clear(),
+        db.readingProgress.clear(),
+        db.savedVocab.clear(),
       ])
 
       if (validated.data.settings) {
@@ -355,6 +477,12 @@ export async function importAllData(rawInput: unknown): Promise<ImportSummary> {
       if (validated.data.mistakes.length > 0) {
         await db.mistakes.bulkAdd(validated.data.mistakes)
       }
+      if (validated.data.readingProgress.length > 0) {
+        await db.readingProgress.bulkPut(validated.data.readingProgress)
+      }
+      if (validated.data.savedVocab.length > 0) {
+        await db.savedVocab.bulkPut(validated.data.savedVocab)
+      }
     },
   )
 
@@ -363,6 +491,8 @@ export async function importAllData(rawInput: unknown): Promise<ImportSummary> {
     grammarProgress: validated.data.grammarProgress.length,
     srsStates: validated.data.srsStates.length,
     mistakes: validated.data.mistakes.length,
+    readingProgress: validated.data.readingProgress.length,
+    savedVocab: validated.data.savedVocab.length,
     restoredSettings: validated.data.settings !== null,
   }
 }
@@ -370,13 +500,22 @@ export async function importAllData(rawInput: unknown): Promise<ImportSummary> {
 export async function resetAllProgress(): Promise<void> {
   await db.transaction(
     'rw',
-    [db.ipaProgress, db.grammarProgress, db.srsStates, db.mistakes],
+    [
+      db.ipaProgress,
+      db.grammarProgress,
+      db.srsStates,
+      db.mistakes,
+      db.readingProgress,
+      db.savedVocab,
+    ],
     async () => {
       await Promise.all([
         db.ipaProgress.clear(),
         db.grammarProgress.clear(),
         db.srsStates.clear(),
         db.mistakes.clear(),
+        db.readingProgress.clear(),
+        db.savedVocab.clear(),
       ])
     },
   )
@@ -482,4 +621,90 @@ export async function saveVocabReviewState(
 ): Promise<SrsReviewState> {
   await db.srsStates.put(nextState)
   return nextState
+}
+
+export async function recordReadingResult(
+  passageId: string,
+  correctCount: number,
+  totalCount: number,
+): Promise<ReadingProgressRecord> {
+  const now = new Date().toISOString()
+  const existing = await db.readingProgress.get(passageId)
+  const score =
+    totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0
+  const next: ReadingProgressRecord = {
+    passageId,
+    completed: true,
+    bestCorrectCount: Math.max(existing?.bestCorrectCount ?? 0, correctCount),
+    totalQuestions: totalCount,
+    bestScore: Math.max(existing?.bestScore ?? 0, score),
+    attempts: (existing?.attempts ?? 0) + 1,
+    lastReadAt: now,
+    completedAt: existing?.completedAt ?? now,
+  }
+  await db.readingProgress.put(next)
+  return next
+}
+
+export function buildSavedVocabId(word: string): string {
+  const slug = word
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+  return `saved-${slug || 'word'}`
+}
+
+export interface SaveVocabFromReadingInput {
+  word: string
+  ipa: string
+  partOfSpeech: string
+  meaningVi: string
+  exampleEn: string
+  exampleVi: string
+  level: 'A1' | 'A2' | 'B1' | 'B2'
+  sourcePassageId: string
+  sourcePassageTitle: string
+}
+
+export async function saveVocabFromReading(
+  input: SaveVocabFromReadingInput,
+): Promise<SavedVocabRecord> {
+  const trimmedWord = input.word.trim()
+  const wordLower = trimmedWord.toLowerCase()
+  const now = new Date().toISOString()
+
+  return db.transaction('rw', db.savedVocab, async () => {
+    const existing = await db.savedVocab
+      .where('wordLower')
+      .equals(wordLower)
+      .first()
+
+    if (existing) {
+      return existing
+    }
+
+    const record: SavedVocabRecord = {
+      id: buildSavedVocabId(trimmedWord),
+      word: trimmedWord,
+      wordLower,
+      ipa: input.ipa,
+      partOfSpeech: input.partOfSpeech,
+      meaningVi: input.meaningVi,
+      exampleEn: input.exampleEn,
+      exampleVi: input.exampleVi,
+      level: input.level,
+      sourcePassageId: input.sourcePassageId,
+      sourcePassageTitle: input.sourcePassageTitle,
+      savedAt: now,
+    }
+    await db.savedVocab.put(record)
+    return record
+  })
+}
+
+export async function deleteSavedVocab(id: string): Promise<void> {
+  await db.transaction('rw', [db.savedVocab, db.srsStates], async () => {
+    await Promise.all([db.savedVocab.delete(id), db.srsStates.delete(id)])
+  })
 }

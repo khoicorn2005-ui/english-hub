@@ -1,6 +1,7 @@
 import {
   AudioLines,
   BookOpen,
+  BookOpenText,
   Compass,
   Layers,
   LayoutDashboard,
@@ -12,6 +13,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { TOTAL_GRAMMAR_COUNT } from '../data/grammarLoader'
 import { TOTAL_IPA_COUNT } from '../data/ipaLoader'
+import { TOTAL_READING_COUNT } from '../data/readingLoader'
 import { TOTAL_VOCAB_COUNT, VOCAB_CARDS } from '../data/vocabLoader'
 import { db } from '../db/database'
 import { useLiveQuery } from '../hooks/useLiveQuery'
@@ -103,31 +105,52 @@ export function AppLayout({ children }: { children: ReactNode }) {
     0,
   )
 
-  const vocabSnapshot = useLiveQuery(
-    async () => ({
-      items: await db.srsStates.toArray(),
-      nowMs: Date.now(),
-    }),
+  const completedReadingCount = useLiveQuery(
+    () => db.readingProgress.filter((item) => item.completed).count(),
     [],
-    { items: [] as SrsReviewState[], nowMs: 0 },
+    0,
   )
 
-  const { dueVocabCount, rememberedVocabCount } = useMemo(() => {
+  const vocabSnapshot = useLiveQuery(
+    async () => {
+      const [items, savedRecords] = await Promise.all([
+        db.srsStates.toArray(),
+        db.savedVocab.toArray(),
+      ])
+      return {
+        items,
+        savedIds: savedRecords.map((item) => item.id),
+        nowMs: Date.now(),
+      }
+    },
+    [],
+    { items: [] as SrsReviewState[], savedIds: [] as string[], nowMs: 0 },
+  )
+
+  const { dueVocabCount, rememberedVocabCount, totalVocabCount } = useMemo(() => {
     const stateMap = new Map<string, SrsReviewState>()
     for (const record of vocabSnapshot.items) {
       stateMap.set(record.cardId, record)
     }
     let due = 0
     let remembered = 0
-    for (const card of VOCAB_CARDS) {
+    const allCardIds = [
+      ...VOCAB_CARDS.map((card) => card.id),
+      ...vocabSnapshot.savedIds,
+    ]
+    for (const cardId of allCardIds) {
       const bucket = getCardDisplayBucket(
-        stateMap.get(card.id),
+        stateMap.get(cardId),
         vocabSnapshot.nowMs,
       )
       if (bucket === 'due') due += 1
       else if (bucket === 'remembered') remembered += 1
     }
-    return { dueVocabCount: due, rememberedVocabCount: remembered }
+    return {
+      dueVocabCount: due,
+      rememberedVocabCount: remembered,
+      totalVocabCount: TOTAL_VOCAB_COUNT + vocabSnapshot.savedIds.length,
+    }
   }, [vocabSnapshot])
 
   useEffect(() => {
@@ -170,12 +193,19 @@ export function AppLayout({ children }: { children: ReactNode }) {
         badge:
           dueVocabCount > 0
             ? `Ôn ${dueVocabCount}`
-            : `${rememberedVocabCount}/${TOTAL_VOCAB_COUNT}`,
+            : `${rememberedVocabCount}/${totalVocabCount}`,
         badgeTitle:
           dueVocabCount > 0
             ? `${dueVocabCount} từ cần ôn hôm nay`
-            : `Đã nhớ ${rememberedVocabCount} trên ${TOTAL_VOCAB_COUNT} từ`,
+            : `Đã nhớ ${rememberedVocabCount} trên ${totalVocabCount} từ`,
         badgeTone: dueVocabCount > 0 ? 'attention' : 'default',
+      },
+      {
+        to: '/reading',
+        label: 'Đọc hiểu',
+        icon: BookOpenText,
+        badge: `${completedReadingCount}/${TOTAL_READING_COUNT}`,
+        badgeTitle: `Đã hoàn thành ${completedReadingCount} trên ${TOTAL_READING_COUNT} bài đọc hiểu`,
       },
       {
         to: '/settings',
@@ -188,6 +218,8 @@ export function AppLayout({ children }: { children: ReactNode }) {
       completedGrammarCount,
       dueVocabCount,
       rememberedVocabCount,
+      totalVocabCount,
+      completedReadingCount,
     ],
   )
 

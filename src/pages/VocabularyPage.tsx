@@ -1,16 +1,22 @@
 import {
   ArrowRight,
   BookMarked,
+  BookOpenText,
   CheckCircle2,
   Clock,
   Layers,
   Lightbulb,
   RotateCcw,
   Sparkles,
+  Trash2,
   Volume2,
 } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import {
+  SAVED_READING_TOPIC_ID,
+  savedVocabToCard,
+} from '../data/readingLoader'
 import {
   getPartOfSpeechLabelVi,
   TOTAL_VOCAB_COUNT,
@@ -19,12 +25,13 @@ import {
 } from '../data/vocabLoader'
 import {
   db,
+  deleteSavedVocab,
   getOrInitSettings,
   updateUserSettings,
 } from '../db/database'
 import { useLiveQuery } from '../hooks/useLiveQuery'
 import type { SpeechRate } from '../types/settings'
-import type { SrsReviewState, VocabFilterStatus } from '../types/vocab'
+import type { SrsReviewState, VocabCard, VocabFilterStatus } from '../types/vocab'
 import { isSpeechSupported, speakEnglish, stopSpeaking } from '../utils/speech'
 import {
   formatNextReviewLabel,
@@ -39,7 +46,10 @@ const UPCOMING_VOCAB_TOPICS = [
   'Sức khỏe, Ăn uống & Dịch vụ thường nhật (A2 – B1)',
 ] as const
 
-const VALID_TOPIC_IDS = new Set(VOCAB_TOPICS.map((topic) => topic.id))
+const VALID_TOPIC_IDS = new Set([
+  ...VOCAB_TOPICS.map((topic) => topic.id),
+  SAVED_READING_TOPIC_ID,
+])
 
 const VALID_FILTERS = new Set<VocabFilterStatus>([
   'all',
@@ -82,10 +92,17 @@ export function VocabularyPage() {
     [],
     { items: [] as SrsReviewState[], nowMs: 0 },
   )
+  const savedVocabRecords = useLiveQuery(
+    () => db.savedVocab.orderBy('savedAt').reverse().toArray(),
+    [],
+    [],
+  )
   const settings = useLiveQuery(() => getOrInitSettings(), [], null)
 
   const [rateOverride, setRateOverride] = useState<SpeechRate | null>(null)
   const [speakingCardId, setSpeakingCardId] = useState<string | null>(null)
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
+  const [deletingId, setDeletingId] = useState<string | null>(null)
 
   const speechAvailable = isSpeechSupported()
   const speechRate: SpeechRate = rateOverride ?? settings?.speechRate ?? 1.0
@@ -96,12 +113,28 @@ export function VocabularyPage() {
     }
   }, [])
 
+  const savedCards = useMemo<VocabCard[]>(
+    () => savedVocabRecords.map(savedVocabToCard),
+    [savedVocabRecords],
+  )
+
+  const allCards = useMemo<VocabCard[]>(
+    () => [...VOCAB_CARDS, ...savedCards],
+    [savedCards],
+  )
+
+  const totalVocabCount = allCards.length
+  const isSavedTopicSelected = activeTopicId === SAVED_READING_TOPIC_ID
+
   const {
     stateByCardId,
     bucketByCardId,
     dueCount,
     rememberedCount,
     unlearnedCount,
+    savedDueCount,
+    savedRememberedCount,
+    savedUnlearnedCount,
     scopedTotalCount,
     scopedDueCount,
     scopedRememberedCount,
@@ -118,31 +151,44 @@ export function VocabularyPage() {
     let due = 0
     let remembered = 0
     let unlearned = 0
+    let savedDue = 0
+    let savedRemembered = 0
+    let savedUnlearned = 0
 
-    for (const card of VOCAB_CARDS) {
+    for (const card of allCards) {
       const state = stateMap.get(card.id)
       const bucket = getCardDisplayBucket(state, srsSnapshot.nowMs)
       bucketMap.set(card.id, bucket)
 
+      const isSaved = card.topicId === SAVED_READING_TOPIC_ID
       if (bucket === 'due') {
         due += 1
+        if (isSaved) savedDue += 1
       } else if (bucket === 'remembered') {
         remembered += 1
+        if (isSaved) savedRemembered += 1
       } else {
         unlearned += 1
+        if (isSaved) savedUnlearned += 1
       }
     }
 
     const selectedTopic =
-      activeTopicId === 'all'
+      activeTopicId === 'all' || activeTopicId === SAVED_READING_TOPIC_ID
         ? undefined
         : VOCAB_TOPICS.find((topic) => topic.id === activeTopicId)
-    const scopedPool = selectedTopic ? selectedTopic.cards : VOCAB_CARDS
+
+    const scopedPool: readonly VocabCard[] =
+      activeTopicId === SAVED_READING_TOPIC_ID
+        ? savedCards
+        : selectedTopic
+          ? selectedTopic.cards
+          : allCards
 
     let scopedDue = 0
     let scopedRemembered = 0
     let scopedUnlearned = 0
-    const matched: typeof VOCAB_CARDS[number][] = []
+    const matched: VocabCard[] = []
 
     for (const card of scopedPool) {
       const bucket = bucketMap.get(card.id) ?? 'unlearned'
@@ -165,6 +211,9 @@ export function VocabularyPage() {
       dueCount: due,
       rememberedCount: remembered,
       unlearnedCount: unlearned,
+      savedDueCount: savedDue,
+      savedRememberedCount: savedRemembered,
+      savedUnlearnedCount: savedUnlearned,
       scopedTotalCount: scopedPool.length,
       scopedDueCount: scopedDue,
       scopedRememberedCount: scopedRemembered,
@@ -172,11 +221,11 @@ export function VocabularyPage() {
       filteredCards: matched,
       activeTopic: selectedTopic,
     }
-  }, [srsSnapshot, activeFilter, activeTopicId])
+  }, [srsSnapshot, allCards, savedCards, activeFilter, activeTopicId])
 
   const rememberedPercent =
-    TOTAL_VOCAB_COUNT > 0
-      ? Math.round((rememberedCount / TOTAL_VOCAB_COUNT) * 100)
+    totalVocabCount > 0
+      ? Math.round((rememberedCount / totalVocabCount) * 100)
       : 0
 
   const newBatchSize = Math.min(unlearnedCount, 10)
@@ -222,6 +271,17 @@ export function VocabularyPage() {
     })
   }
 
+  const handleConfirmDeleteSaved = async (cardId: string) => {
+    if (deletingId) return
+    setDeletingId(cardId)
+    try {
+      await deleteSavedVocab(cardId)
+      setConfirmDeleteId(null)
+    } finally {
+      setDeletingId(null)
+    }
+  }
+
   const filterTabs: readonly {
     id: VocabFilterStatus
     label: string
@@ -251,7 +311,7 @@ export function VocabularyPage() {
           }
         : {
             to: '/vocabulary/study?mode=all',
-            label: `Ôn luyện lại ${TOTAL_VOCAB_COUNT} từ`,
+            label: `Ôn luyện lại ${totalVocabCount} từ`,
             hint: 'Hôm nay không còn từ nào đến lịch nhắc. Bạn có thể nghỉ ngơi hoặc ôn nhẹ lại.',
           }
 
@@ -304,7 +364,7 @@ export function VocabularyPage() {
             <p className="text-2xl font-bold text-ink tabular-nums">
               {rememberedCount}{' '}
               <span className="text-sm font-normal text-ink-muted">
-                / {TOTAL_VOCAB_COUNT} từ
+                / {totalVocabCount} từ
               </span>
             </p>
             <div
@@ -381,7 +441,10 @@ export function VocabularyPage() {
             Chủ đề từ vựng
           </h2>
           <span className="text-sm text-ink-muted tabular-nums">
-            {VOCAB_TOPICS.length} chủ đề sẵn sàng · {TOTAL_VOCAB_COUNT} từ cốt lõi
+            {VOCAB_TOPICS.length} chủ đề cốt lõi ({TOTAL_VOCAB_COUNT} từ)
+            {savedCards.length > 0
+              ? ` · ${savedCards.length} từ đã lưu khi đọc`
+              : ''}
           </span>
         </div>
 
@@ -505,6 +568,137 @@ export function VocabularyPage() {
               </li>
             )
           })}
+
+          {/* Saved from Reading Topic Card */}
+          {(() => {
+            const savedPercent =
+              savedCards.length > 0
+                ? Math.round((savedRememberedCount / savedCards.length) * 100)
+                : 0
+            const savedStudyTo =
+              savedDueCount > 0
+                ? `/vocabulary/study?mode=review&topic=${SAVED_READING_TOPIC_ID}`
+                : savedUnlearnedCount > 0
+                  ? `/vocabulary/study?mode=new&topic=${SAVED_READING_TOPIC_ID}`
+                  : `/vocabulary/study?mode=all&topic=${SAVED_READING_TOPIC_ID}`
+            const savedStudyLabel =
+              savedDueCount > 0
+                ? `Ôn ${savedDueCount} từ`
+                : savedUnlearnedCount > 0
+                  ? 'Học từ đã lưu'
+                  : 'Ôn lại'
+
+            return (
+              <li
+                className={[
+                  'flex flex-col justify-between gap-4 rounded-2xl border bg-card p-5 transition-colors duration-150',
+                  isSavedTopicSelected
+                    ? 'border-accent bg-accent-soft/20'
+                    : 'border-line hover:border-accent/35',
+                ].join(' ')}
+              >
+                <div className="space-y-3">
+                  <div className="flex items-start gap-3">
+                    <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                      <BookOpenText className="h-5 w-5" aria-hidden="true" />
+                    </span>
+
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent">
+                          Từ đọc hiểu
+                        </span>
+                        <span className="rounded-full bg-subtle px-2.5 py-0.5 text-xs font-medium text-ink-muted tabular-nums">
+                          {savedRememberedCount}/{savedCards.length} đã nhớ
+                        </span>
+                        {savedDueCount > 0 ? (
+                          <span className="rounded-full bg-wrong-bg px-2.5 py-0.5 text-xs font-semibold text-wrong tabular-nums">
+                            {savedDueCount} cần ôn
+                          </span>
+                        ) : null}
+                      </div>
+
+                      <h3 className="text-base font-semibold text-ink leading-snug">
+                        Từ đã lưu khi đọc
+                      </h3>
+                      <p
+                        translate="no"
+                        className="text-xs font-medium text-ink-muted"
+                      >
+                        Saved From Reading
+                      </p>
+                    </div>
+                  </div>
+
+                  <p className="text-sm leading-relaxed text-ink-muted">
+                    {savedCards.length > 0
+                      ? 'Các từ mới bạn đã chọn lưu khi đọc hiểu. Tự động áp dụng lịch nhắc ôn giống hệt kho từ cốt lõi.'
+                      : 'Chưa có từ nào được lưu. Khi đọc bài ở mục Đọc hiểu, hãy bấm vào từ mới để lưu vào đây ôn dần.'}
+                  </p>
+
+                  <div
+                    role="progressbar"
+                    aria-label="Tiến độ từ đã lưu khi đọc"
+                    aria-valuenow={savedPercent}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    className="h-1.5 w-full overflow-hidden rounded-full bg-subtle"
+                  >
+                    <div
+                      className="h-full rounded-full bg-accent transition-[width] duration-200"
+                      style={{ width: `${savedPercent}%` }}
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  {savedCards.length > 0 ? (
+                    <>
+                      <Link
+                        to={savedStudyTo}
+                        className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-xl bg-accent px-3.5 text-sm font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      >
+                        <Layers className="h-4 w-4" aria-hidden="true" />
+                        <span>{savedStudyLabel}</span>
+                      </Link>
+
+                      <button
+                        type="button"
+                        aria-pressed={isSavedTopicSelected}
+                        onClick={() =>
+                          handleTopicChange(
+                            isSavedTopicSelected ? 'all' : SAVED_READING_TOPIC_ID,
+                          )
+                        }
+                        className={[
+                          'inline-flex h-9 items-center justify-center rounded-xl border px-3.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                          isSavedTopicSelected
+                            ? 'border-accent bg-accent-soft text-accent'
+                            : 'border-line bg-page text-ink hover:border-accent/40 hover:bg-subtle',
+                        ].join(' ')}
+                      >
+                        {isSavedTopicSelected
+                          ? 'Đang lọc'
+                          : `Xem ${savedCards.length} từ`}
+                      </button>
+                    </>
+                  ) : (
+                    <Link
+                      to="/reading"
+                      className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-xl border border-line bg-page px-3.5 text-sm font-semibold text-ink transition-colors duration-150 hover:border-accent/40 hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    >
+                      <BookOpenText
+                        className="h-4 w-4 text-accent"
+                        aria-hidden="true"
+                      />
+                      <span>Mở mục Đọc hiểu</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
+              </li>
+            )
+          })()}
         </ul>
       </section>
 
@@ -567,7 +761,7 @@ export function VocabularyPage() {
           >
             <span>Tất cả chủ đề</span>
             <span className="text-xs tabular-nums opacity-80">
-              ({TOTAL_VOCAB_COUNT})
+              ({totalVocabCount})
             </span>
           </button>
 
@@ -591,6 +785,24 @@ export function VocabularyPage() {
               </button>
             )
           })}
+
+          <button
+            type="button"
+            aria-pressed={isSavedTopicSelected}
+            onClick={() => handleTopicChange(SAVED_READING_TOPIC_ID)}
+            className={[
+              'inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+              isSavedTopicSelected
+                ? 'border-accent bg-accent-soft text-accent font-semibold'
+                : 'border-line bg-card text-ink-muted hover:bg-subtle hover:text-ink',
+            ].join(' ')}
+          >
+            <BookOpenText className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Từ đã lưu khi đọc</span>
+            <span className="text-xs tabular-nums opacity-80">
+              ({savedCards.length})
+            </span>
+          </button>
         </div>
 
         {/* Status Filter Bar */}
@@ -647,40 +859,58 @@ export function VocabularyPage() {
               <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
             </span>
             <h3 className="text-lg font-semibold text-ink">
-              {activeFilter === 'due'
-                ? 'Không có từ nào cần ôn ngay lúc này!'
-                : activeFilter === 'unlearned'
-                  ? `Bạn đã mở học hết ${scopedTotalCount} từ${activeTopic ? ' trong chủ đề này' : ''}!`
-                  : 'Chưa có từ nào trong mục này'}
+              {isSavedTopicSelected && savedCards.length === 0
+                ? 'Bạn chưa lưu từ nào từ bài Đọc hiểu'
+                : activeFilter === 'due'
+                  ? 'Không có từ nào cần ôn ngay lúc này!'
+                  : activeFilter === 'unlearned'
+                    ? `Bạn đã mở học hết ${scopedTotalCount} từ${activeTopic || isSavedTopicSelected ? ' trong mục này' : ''}!`
+                    : 'Chưa có từ nào trong mục này'}
             </h3>
             <p className="mx-auto max-w-md text-[15px] text-ink-muted">
-              {activeFilter === 'due'
-                ? 'Khi đến lịch nhắc ôn tiếp theo, các từ sẽ tự động hiện ra ở đây.'
-                : activeFilter === 'unlearned'
-                  ? 'Hãy tiếp tục ôn tập đều đặn để giữ vững trí nhớ nhé.'
-                  : 'Hãy bắt đầu học vài từ mới để theo dõi tiến độ của bạn.'}
+              {isSavedTopicSelected && savedCards.length === 0
+                ? 'Hãy mở một bài đọc ngắn và bấm trực tiếp vào từ mới để tra nghĩa rồi chọn “Lưu vào Từ vựng”.'
+                : activeFilter === 'due'
+                  ? 'Khi đến lịch nhắc ôn tiếp theo, các từ sẽ tự động hiện ra ở đây.'
+                  : activeFilter === 'unlearned'
+                    ? 'Hãy tiếp tục ôn tập đều đặn để giữ vững trí nhớ nhé.'
+                    : 'Hãy bắt đầu học vài từ mới để theo dõi tiến độ của bạn.'}
             </p>
             <div className="flex flex-wrap justify-center gap-2.5 pt-2">
-              <button
-                type="button"
-                onClick={() => handleFilterChange('all')}
-                className="inline-flex h-10 items-center rounded-xl border border-line bg-page px-4 text-sm font-medium text-ink transition-colors duration-150 hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                Xem tất cả {scopedTotalCount} từ
-              </button>
-              {scopedUnlearnedCount > 0 ? (
+              {isSavedTopicSelected && savedCards.length === 0 ? (
                 <Link
-                  to={
-                    activeTopic
-                      ? `/vocabulary/study?mode=new&topic=${activeTopic.id}`
-                      : '/vocabulary/study?mode=new'
-                  }
+                  to="/reading"
                   className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 text-sm font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
-                  <span>Học từ mới</span>
+                  <span>Đi tới Đọc hiểu</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-              ) : null}
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => handleFilterChange('all')}
+                    className="inline-flex h-10 items-center rounded-xl border border-line bg-page px-4 text-sm font-medium text-ink transition-colors duration-150 hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    Xem tất cả {scopedTotalCount} từ
+                  </button>
+                  {scopedUnlearnedCount > 0 ? (
+                    <Link
+                      to={
+                        isSavedTopicSelected
+                          ? `/vocabulary/study?mode=new&topic=${SAVED_READING_TOPIC_ID}`
+                          : activeTopic
+                            ? `/vocabulary/study?mode=new&topic=${activeTopic.id}`
+                            : '/vocabulary/study?mode=new'
+                      }
+                      className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 text-sm font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    >
+                      <span>Học từ mới</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  ) : null}
+                </>
+              )}
             </div>
           </div>
         ) : (
@@ -695,6 +925,8 @@ export function VocabularyPage() {
               )
               const posClass =
                 POS_BADGE_CLASS[card.partOfSpeech] ?? 'bg-subtle text-ink-muted'
+              const isSavedReadingCard = card.topicId === SAVED_READING_TOPIC_ID
+              const isConfirmingDelete = confirmDeleteId === card.id
 
               return (
                 <li
@@ -729,6 +961,11 @@ export function VocabularyPage() {
                         <span className="rounded-full bg-subtle px-2 py-0.5 text-xs font-medium text-ink-muted">
                           {card.level}
                         </span>
+                        {isSavedReadingCard ? (
+                          <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">
+                            Từ đọc hiểu
+                          </span>
+                        ) : null}
 
                         {bucket === 'due' ? (
                           <span className="inline-flex items-center gap-1 rounded-full bg-wrong-bg px-2.5 py-0.5 text-xs font-semibold text-wrong">
@@ -804,6 +1041,42 @@ export function VocabularyPage() {
                         <span>Học thẻ</span>
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </Link>
+
+                      {isSavedReadingCard ? (
+                        isConfirmingDelete ? (
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              disabled={deletingId === card.id}
+                              onClick={() =>
+                                void handleConfirmDeleteSaved(card.id)
+                              }
+                              className="inline-flex h-9 items-center justify-center rounded-xl bg-wrong-bg px-3 text-xs font-semibold text-wrong transition-colors duration-150 hover:opacity-90 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                            >
+                              {deletingId === card.id
+                                ? 'Đang xóa…'
+                                : 'Xác nhận xóa'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteId(null)}
+                              className="inline-flex h-9 items-center justify-center rounded-xl border border-line bg-page px-2.5 text-xs font-medium text-ink-muted hover:bg-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                            >
+                              Hủy
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId(card.id)}
+                            aria-label={`Xóa từ đã lưu ${card.word}`}
+                            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-line bg-page px-3 text-xs font-medium text-wrong transition-colors duration-150 hover:border-wrong/40 hover:bg-wrong-bg/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Xóa từ</span>
+                          </button>
+                        )
+                      ) : null}
                     </div>
                   </div>
                 </li>

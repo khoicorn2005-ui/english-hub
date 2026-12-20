@@ -1,6 +1,7 @@
 import type { GrammarProgressRecord } from './grammar'
 import type { IpaProgressRecord } from './ipa'
 import type { MistakeEntry } from './mistake'
+import type { ReadingProgressRecord, SavedVocabRecord } from './reading'
 import type { SrsReviewState } from './vocab'
 
 export type ThemeMode = 'warm-paper' | 'soft-dark'
@@ -24,10 +25,12 @@ export interface BackupDataTables {
   grammarProgress: GrammarProgressRecord[]
   srsStates: SrsReviewState[]
   mistakes: MistakeEntry[]
+  readingProgress: ReadingProgressRecord[]
+  savedVocab: SavedVocabRecord[]
 }
 
 export interface BackupPayload {
-  schemaVersion: 1
+  schemaVersion: 1 | 2
   appName: 'english-hub'
   exportedAt: string
   data: BackupDataTables
@@ -38,5 +41,7 @@ export interface ImportSummary {
   grammarProgress: number
   srsStates: number
   mistakes: number
+  readingProgress: number
+  savedVocab: number
   restoredSettings: boolean
 }

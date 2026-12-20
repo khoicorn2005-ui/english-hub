@@ -19,6 +19,10 @@ import {
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { FocusLayout } from '../components/FocusLayout'
 import {
+  SAVED_READING_TOPIC_ID,
+  savedVocabToCard,
+} from '../data/readingLoader'
+import {
   getPartOfSpeechLabelVi,
   getVocabCardById,
   getVocabTopicById,
@@ -132,6 +136,7 @@ function buildInitialQueue(
   cardIdParam: string | null,
   topicIdParam: string | null,
   srsStates: SrsReviewState[],
+  savedCards: readonly VocabCard[],
   nowMs: number,
 ): { mode: StudyMode; queue: QueueEntry[]; stateMap: Map<string, SrsReviewState> } {
   const stateMap = new Map<string, SrsReviewState>()
@@ -140,7 +145,9 @@ function buildInitialQueue(
   }
 
   if (cardIdParam) {
-    const singleCard = getVocabCardById(cardIdParam)
+    const singleCard =
+      getVocabCardById(cardIdParam) ??
+      savedCards.find((card) => card.id === cardIdParam)
     return {
       mode: 'single',
       queue: singleCard ? [{ card: singleCard, requeued: false }] : [],
@@ -148,8 +155,14 @@ function buildInitialQueue(
     }
   }
 
-  const topic = topicIdParam ? getVocabTopicById(topicIdParam) : undefined
-  const pool: readonly VocabCard[] = topic ? topic.cards : VOCAB_CARDS
+  const isSavedTopic = topicIdParam === SAVED_READING_TOPIC_ID
+  const topic =
+    topicIdParam && !isSavedTopic ? getVocabTopicById(topicIdParam) : undefined
+  const pool: readonly VocabCard[] = isSavedTopic
+    ? savedCards
+    : topic
+      ? topic.cards
+      : [...VOCAB_CARDS, ...savedCards]
 
   const dueCards: VocabCard[] = []
   const unlearnedCards: VocabCard[] = []
@@ -201,6 +214,7 @@ interface VocabularyFocusSessionProps {
   cardIdParam: string | null
   topicIdParam: string | null
   initialSrsStates: SrsReviewState[]
+  savedCards: readonly VocabCard[]
   initialNowMs: number
   remainingUnlearnedAfterSession: number
   remainingDueAfterSession: number
@@ -212,6 +226,7 @@ function VocabularyFocusSession({
   cardIdParam,
   topicIdParam,
   initialSrsStates,
+  savedCards,
   initialNowMs,
   remainingUnlearnedAfterSession,
   remainingDueAfterSession,
@@ -220,8 +235,17 @@ function VocabularyFocusSession({
   const navigate = useNavigate()
   const settings = useLiveQuery(() => getOrInitSettings(), [], null)
 
-  const activeTopic = topicIdParam ? getVocabTopicById(topicIdParam) : undefined
-  const activePoolCount = activeTopic ? activeTopic.cards.length : VOCAB_CARDS.length
+  const isSavedTopic = topicIdParam === SAVED_READING_TOPIC_ID
+  const activeTopic =
+    topicIdParam && !isSavedTopic ? getVocabTopicById(topicIdParam) : undefined
+  const activePoolCount = isSavedTopic
+    ? savedCards.length
+    : activeTopic
+      ? activeTopic.cards.length
+      : VOCAB_CARDS.length + savedCards.length
+  const exitPath = isSavedTopic
+    ? `/vocabulary?topic=${SAVED_READING_TOPIC_ID}`
+    : '/vocabulary'
 
   const [initialSession] = useState(() =>
     buildInitialQueue(
@@ -229,6 +253,7 @@ function VocabularyFocusSession({
       cardIdParam,
       topicIdParam,
       initialSrsStates,
+      savedCards,
       initialNowMs,
     ),
   )
@@ -379,7 +404,7 @@ function VocabularyFocusSession({
       }
 
       if (event.key === 'Escape') {
-        navigate('/vocabulary')
+        navigate(exitPath)
         return
       }
 
@@ -415,6 +440,7 @@ function VocabularyFocusSession({
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [
     navigate,
+    exitPath,
     isComplete,
     currentEntry,
     isFlipped,
@@ -448,7 +474,7 @@ function VocabularyFocusSession({
   if (initialTotal === 0) {
     return (
       <FocusLayout
-        exitTo="/vocabulary"
+        exitTo={exitPath}
         exitLabel="Từ vựng"
         progressPercent={100}
         progressLabel="Tiến độ phiên học từ vựng"
@@ -488,14 +514,16 @@ function VocabularyFocusSession({
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
                 <span>
-                  {activeTopic
-                    ? `Ôn luyện toàn bộ ${activePoolCount} từ của chủ đề`
-                    : `Ôn luyện toàn bộ ${activePoolCount} từ`}
+                  {isSavedTopic
+                    ? `Ôn luyện toàn bộ ${activePoolCount} từ đã lưu`
+                    : activeTopic
+                      ? `Ôn luyện toàn bộ ${activePoolCount} từ của chủ đề`
+                      : `Ôn luyện toàn bộ ${activePoolCount} từ`}
                 </span>
               </button>
             )}
             <Link
-              to="/vocabulary"
+              to={exitPath}
               className="inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-page px-5 text-sm font-medium text-ink transition-colors duration-150 hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -511,7 +539,7 @@ function VocabularyFocusSession({
   if (isComplete) {
     return (
       <FocusLayout
-        exitTo="/vocabulary"
+        exitTo={exitPath}
         exitLabel="Từ vựng"
         progressPercent={100}
         progressLabel="Hoàn thành phiên học từ vựng"
@@ -587,7 +615,7 @@ function VocabularyFocusSession({
             ) : null}
 
             <Link
-              to="/vocabulary"
+              to={exitPath}
               className={[
                 'inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                 remainingDueAfterSession === 0 &&
@@ -609,7 +637,7 @@ function VocabularyFocusSession({
 
   return (
     <FocusLayout
-      exitTo="/vocabulary"
+      exitTo={exitPath}
       exitLabel="Từ vựng"
       progressPercent={progressPercent}
       progressLabel="Tiến độ phiên học từ vựng"
@@ -622,7 +650,11 @@ function VocabularyFocusSession({
             <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">
               {MODE_LABELS[initialMode]}
             </span>
-            {activeTopic ? (
+            {isSavedTopic ? (
+              <span className="rounded-full bg-subtle px-3 py-1 text-xs font-medium text-ink-muted">
+                Từ đã lưu khi đọc
+              </span>
+            ) : activeTopic ? (
               <span className="rounded-full bg-subtle px-3 py-1 text-xs font-medium text-ink-muted">
                 Chủ đề {activeTopic.order}: {activeTopic.titleVi}
               </span>
@@ -891,12 +923,20 @@ export function VocabularyFocusPage() {
   const [sessionNonce, setSessionNonce] = useState(0)
   const srsSnapshot = useLiveQuery<{
     items: SrsReviewState[]
+    savedCards: VocabCard[]
     nowMs: number
   } | null>(
-    async () => ({
-      items: await db.srsStates.toArray(),
-      nowMs: Date.now(),
-    }),
+    async () => {
+      const [items, savedRecords] = await Promise.all([
+        db.srsStates.toArray(),
+        db.savedVocab.orderBy('savedAt').reverse().toArray(),
+      ])
+      return {
+        items,
+        savedCards: savedRecords.map(savedVocabToCard),
+        nowMs: Date.now(),
+      }
+    },
     [],
     null,
   )
@@ -911,10 +951,14 @@ export function VocabularyFocusPage() {
     for (const item of srsSnapshot.items) {
       map.set(item.cardId, item)
     }
-    const activeTopic = topicIdParam
-      ? getVocabTopicById(topicIdParam)
-      : undefined
-    const pool = activeTopic ? activeTopic.cards : VOCAB_CARDS
+    const isSavedTopic = topicIdParam === SAVED_READING_TOPIC_ID
+    const activeTopic =
+      topicIdParam && !isSavedTopic ? getVocabTopicById(topicIdParam) : undefined
+    const pool: readonly VocabCard[] = isSavedTopic
+      ? srsSnapshot.savedCards
+      : activeTopic
+        ? activeTopic.cards
+        : [...VOCAB_CARDS, ...srsSnapshot.savedCards]
     let due = 0
     let unlearned = 0
     for (const card of pool) {
@@ -956,6 +1000,7 @@ export function VocabularyFocusPage() {
       cardIdParam={cardIdParam}
       topicIdParam={topicIdParam}
       initialSrsStates={srsSnapshot.items}
+      savedCards={srsSnapshot.savedCards}
       initialNowMs={srsSnapshot.nowMs}
       remainingUnlearnedAfterSession={remainingUnlearnedCount}
       remainingDueAfterSession={remainingDueCount}
